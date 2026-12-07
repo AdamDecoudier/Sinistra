@@ -57,20 +57,22 @@ Le remappage s'applique **à tout Windows** tant que le programme tourne. Pour a
 
 Pour chaque ligne, lancez `.\sinistra-proto.exe --journal`, faites le test, puis notez le résultat : ✅ marche, ⚠️ marche en partie, ❌ ne marche pas.
 
+Résultats ci-dessous : premiers tests, faits sur **Windows 11** avec un clavier AZERTY.
+
 | # | Test | Comment | Attendu | Résultat |
 |---|---|---|---|---|
-| 1 | Bloc-notes | Taper « okml » | Le texte affiché est « zqds » | |
-| 2 | Touche maintenue | Maintenir O deux secondes | Une ligne de « z » (répétition), puis plus rien au relâchement | |
-| 3 | Touches non remappées | Taper « azerty » | Le texte est inchangé | |
-| 4 | Raccourci d'urgence | Maintenir O, appuyer sur Ctrl+Alt+F12, relâcher O, taper « o » | Les « z » s'arrêtent, aucune touche ne reste bloquée, « o » donne « o » | |
-| 5 | Réactivation | Ctrl+Alt+F12 à nouveau, taper « o » | « z » | |
-| 6 | Testeur de clavier en ligne | Ouvrir un site de test clavier dans le navigateur, appuyer sur O | Il voit la touche Z, à l'appui comme au relâchement | |
-| 7 | Touches étendues | `--map SC11D=SC01D` (Ctrl droite → Ctrl gauche), puis Ctrl droite + C dans le Bloc-notes | La copie fonctionne, le journal montre ControlRight → ControlLeft | |
-| 8 | Profil de l'outil web | Exporter en JSON depuis l'outil web, l'enregistrer dans `profil.json`, lancer avec `--profil profil.json` | Toutes les touches du profil sont listées au démarrage et fonctionnent | |
-| 9 | Jeu sans anti-triche | Un jeu gratuit quelconque, se déplacer avec OKLM | Le personnage avance, recule et se déplace sur les côtés | |
-| 10 | Programme en administrateur | Bloc-notes lancé en administrateur, prototype lancé normalement, taper « o » | Probablement ❌ (protection UIPI de Windows). Recommencer en lançant aussi le prototype en administrateur : ✅ attendu | |
-| 11 | Jeu avec anti-triche | Si vous en avez un | Simplement noter ce qui se passe | |
-| 12 | Délai | Après les tests, Ctrl+C | Noter la moyenne et le maximum affichés | moyenne : … µs, max : … µs |
+| 1 | Bloc-notes | Taper « okml » | Le texte affiché est « zqds » | ✅ |
+| 2 | Touche maintenue | Maintenir O deux secondes | Une ligne de « z » (répétition), puis plus rien au relâchement | ✅ |
+| 3 | Touches non remappées | Taper « azerty » | Le texte est inchangé | ✅ |
+| 4 | Raccourci d'urgence | Maintenir O, appuyer sur Ctrl+Alt+F12, relâcher O, taper « o » | Les « z » s'arrêtent, aucune touche ne reste bloquée, « o » donne « o » | ✅ |
+| 5 | Réactivation | Ctrl+Alt+F12 à nouveau, taper « o » | « z » | ✅ |
+| 6 | Testeur de clavier en ligne | Ouvrir un site de test clavier dans le navigateur, appuyer sur O | Il voit la touche Z, à l'appui comme au relâchement | ✅ |
+| 7 | Touches étendues | `--map SC11D=SC01D` (Ctrl droite → Ctrl gauche), puis Ctrl droite + C dans le Bloc-notes | La copie fonctionne, le journal montre ControlRight → ControlLeft | ✅ |
+| 8 | Profil de l'outil web | Exporter en JSON depuis l'outil web, l'enregistrer dans `profil.json`, lancer avec `--profil profil.json` | Toutes les touches du profil sont listées au démarrage et fonctionnent | ✅ |
+| 9 | Jeu sans anti-triche | Un jeu gratuit quelconque, se déplacer avec OKLM | Le personnage avance, recule et se déplace sur les côtés | ✅ (jeu non précisé) |
+| 10 | Programme en administrateur | Bloc-notes lancé en administrateur, prototype lancé normalement, taper « o » | Probablement ❌ (protection UIPI de Windows). Recommencer en lançant aussi le prototype en administrateur : ✅ attendu | ✅ dès le 1er essai, sans lancer le prototype en administrateur |
+| 11 | Jeu avec anti-triche | Si vous en avez un | Simplement noter ce qui se passe | Non testé (pas de jeu en ligne disponible) |
+| 12 | Délai | Après les tests, Ctrl+C | Noter la moyenne et le maximum affichés | ✅ moyenne : 58,4 µs, max : 447 µs |
 
 Pour les tests 9 et 11, notez aussi le nom du jeu dans le résultat.
 
@@ -82,12 +84,26 @@ La phase 0 est validée si :
 - le test 10 confirme que le mode administrateur règle le problème ;
 - le délai moyen reste **sous 1 ms**. Une frappe de clavier USB arrive au mieux toutes les 1 ms (8 ms sur beaucoup de claviers), donc un délai plus petit n'est pas perceptible.
 
-Les résultats seront reportés dans ce fichier, et ils décident des choix de la phase 2 (moteur complet).
+## Bilan : phase 0 validée
+
+| Critère | Résultat |
+|---|---|
+| Tests 1 à 8 | ✅ tous réussis |
+| Test 9 (jeu sans anti-triche) | ✅ |
+| Test 10 (programme en administrateur) | ✅ et même mieux qu'attendu : le remappage fonctionne sans lancer le prototype en administrateur |
+| Délai moyen sous 1 ms | ✅ 58,4 µs en moyenne (environ 17 fois moins que la limite), 447 µs au maximum |
+
+**Conséquences pour la phase 2 :**
+- **La méthode est confirmée** : hook clavier de bas niveau, puis `SendInput` en scancodes. Le moteur complet la reprend telle quelle.
+- **Délai** : même le pire cas mesuré (0,45 ms) est inférieur à l'intervalle entre deux frappes d'un clavier USB. Aucune optimisation n'est nécessaire. Le moteur garde quand même ces mesures pour détecter une dégradation.
+- **Mode administrateur** : la documentation de Microsoft annonce que `SendInput` est bloqué vers un programme de niveau supérieur (protection UIPI), mais ce n'est pas ce qu'on observe ici avec le Bloc-notes sur Windows 11. La détection des programmes en administrateur et l'option « relancer en administrateur » passent donc de « prévues » à « à faire seulement si un cas réel le demande ». Un jeu lancé en administrateur sera retesté avec le moteur complet.
+- **Anti-triche** : non testé, faute de jeu en ligne. Le risque reste ouvert, et l'export AutoHotkey et le tableau de correspondances restent des solutions de repli.
 
 ## Limites connues du prototype
 
 Ces points sont prévus pour la phase 2 :
 - pas de réinstallation automatique du hook si Windows le retire ;
-- pas de détection des programmes lancés en administrateur ;
+- pas de détection des programmes lancés en administrateur (non nécessaire d'après le test 10, voir le bilan) ;
+- un profil enregistré en « UTF-8 avec BOM » n'est pas lu. Le moteur complet devra l'accepter ;
 - pas d'activation selon la fenêtre au premier plan : le remappage vaut partout ;
 - les frappes envoyées par d'autres logiciels (AutoHotkey, macros) ne sont jamais remappées. C'est voulu, pour éviter les boucles.
