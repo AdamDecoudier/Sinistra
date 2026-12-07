@@ -441,7 +441,7 @@ function appInit(){
   document.addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='app-toggle'&&appStatus)inv('activer',{actif:!appStatus.actif});
-    else if(t.id==='prof-add'&&lastExe){const v=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.some(x=>x.toLowerCase()===lastExe))v.push(lastExe);$('#prof-progs').value=v.join(', ');appWarn();}
+    else if(t.id==='prof-add'&&lastExe){const v=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.some(x=>x.toLowerCase()===lastExe.toLowerCase()))v.push(lastExe);$('#prof-progs').value=v.join(', ');appWarn();}
     else if(t.id==='prof-new'){cur=null;delArm=null;$('#prof-nom').value='';$('#prof-progs').value='';appWarn();appMsg('Nouveau profil : réglez le clavier, puis enregistrez.');appList();}
     else if(t.id==='prof-save'){
       const programmes=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);

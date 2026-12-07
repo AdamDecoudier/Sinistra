@@ -42,7 +42,7 @@ Le workflow **« Sinistra (Rust) »** de la phase 2 vérifie toujours le moteur,
 
 1. Sur GitHub, ouvrez l'onglet **Actions**, puis le dernier passage réussi de **« Application Windows »**, sur la branche de la pull request ou sur `main` une fois celle-ci fusionnée.
 2. En bas de la page, dans **Artifacts**, téléchargez **sinistra-installeur**, puis décompressez-le.
-3. Lancez `Sinistra_0.1.0_x64-setup.exe`. L'installation se fait pour votre compte seulement, sans droits administrateur.
+3. Lancez `Sinistra_…_x64-setup.exe` (le numéro dépend de la version). L'installation se fait pour votre compte seulement, sans droits administrateur.
 
 L'installeur n'est pas signé (une signature coûte de l'argent chaque année, hors budget). Windows SmartScreen affiche donc un avertissement : cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
 
