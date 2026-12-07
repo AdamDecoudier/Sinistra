@@ -27,6 +27,7 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 - [docs/plan-application.md](docs/plan-application.md) : le plan de l'application Windows (Tauri).
 - [docs/phase-0.md](docs/phase-0.md) : le prototype du moteur clavier (`prototype/`), comment le récupérer et les tests à faire.
 - [docs/phase-1.md](docs/phase-1.md) : la bibliothèque `sinistra-core` (calcul du remappage en Rust, format des profils).
+- [docs/phase-2.md](docs/phase-2.md) : le moteur clavier complet `sinistra-engine` et l'outil de test `sinistra-cli`.
 
 ## Démarrage rapide
 

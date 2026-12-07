@@ -82,7 +82,7 @@ npx playwright install chromium
 node tools/golden.js
 ```
 
-Le workflow GitHub Actions **« Cœur (sinistra-core) »** fait deux choses :
+Le workflow GitHub Actions **« Sinistra (Rust) »** fait notamment deux choses :
 1. Sur Windows, il vérifie la mise en forme, lance clippy (avertissements bloquants) et les tests.
 2. Sur une machine séparée, il régénère le fichier de référence et échoue s'il diffère de celui du dépôt. Ainsi l'outil web et le code Rust ne peuvent pas diverger sans que ce soit visible.
 

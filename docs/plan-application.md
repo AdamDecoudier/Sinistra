@@ -34,7 +34,8 @@ sinistra/
 ├─ prototype/               # phase 0 : prototype console du moteur (voir phase-0.md)
 ├─ crates/
 │  ├─ sinistra-core/        # modèle du clavier, algorithme, profils, sans accès au système
-│  └─ sinistra-engine/      # moteur clavier Windows
+│  ├─ sinistra-engine/      # moteur clavier Windows
+│  └─ sinistra-cli/         # outil console pour tester le moteur (phase 2)
 └─ app/                     # application Tauri
    ├─ src-tauri/            # Rust : commandes, icône de notification, profils, démarrage auto
    └─ ui/                   # interface reprise de web/index.html
@@ -46,8 +47,8 @@ sinistra/
 2. **Remplacer** : si le scancode de la touche est remappé, bloquer la frappe d'origine et envoyer la touche voulue avec `SendInput`, en scancode (`KEYEVENTF_SCANCODE`). Ajouter `KEYEVENTF_EXTENDEDKEY` pour les touches étendues : Ctrl droite, Alt Gr, flèches, Entrée du pavé, etc.
 3. **Ne pas se rattraper soi-même** : chaque frappe envoyée porte une marque dans `dwExtraInfo`. Le hook laisse passer toute frappe qui porte cette marque.
 4. **Appui et relâchement par paire** : le relâchement d'une touche est toujours envoyé pour la même touche que l'appui, même si le profil change entre les deux. Sinon une touche reste « enfoncée ».
-5. **Tout relâcher** à l'arrêt, au changement de profil et à l'appui sur le raccourci d'urgence.
-6. **Rapidité** : le traitement dans le hook reste immédiat, avec une simple recherche dans une table. Windows retire silencieusement un hook qui répond trop lentement (délai `LowLevelHooksTimeout`). Le moteur vérifie donc régulièrement que son hook est toujours actif et le réinstalle si besoin.
+5. **Tout relâcher** à l'arrêt et à l'appui sur le raccourci d'urgence. Au changement de profil, une touche déjà enfoncée garde la touche envoyée (y compris pour la répétition) jusqu'à son relâchement : rien n'est relâché à la place de l'utilisateur, et rien ne reste bloqué.
+6. **Rapidité** : le traitement dans le hook reste immédiat, avec une simple recherche dans une table. Windows retire silencieusement un hook qui répond trop lentement (délai `LowLevelHooksTimeout`). Le moteur a donc un chien de garde : toutes les 2 secondes, si une saisie (clavier ou souris) a eu lieu plus de 0,5 s après le dernier appel du hook, il le réinstalle. Le nouveau hook est posé avant le retrait de l'ancien, sans interruption. Comme Windows ne permet pas de distinguer une saisie au clavier d'une saisie à la souris, ces réinstallations préventives arrivent aussi quand seule la souris bouge : elles sont sans effet visible.
 7. **Raccourci d'urgence** (par défaut Ctrl+Alt+F12) : détecté directement dans le hook. Il coupe tout remappage, même si l'interface ne répond plus.
 
 ### Application (`app/`)
@@ -67,11 +68,11 @@ Chaque étape fait l'objet d'au moins une pull request vers `main`.
 |---|---|---|---|
 | **0. Prototype du moteur** | Petit programme Rust en console : hook et `SendInput`, remappage O → Z, raccourci d'urgence, mesure du délai ajouté. Tests sur la grille ci-dessous. | Preuve que la méthode marche, résultats des tests dans [phase-0.md](phase-0.md) | 1 semaine |
 | **1. Bibliothèque commune** | Traduire en Rust le modèle du clavier et l'algorithme de `compute()` ([algorithme.md](algorithme.md)). Format de profil versionné. Tests qui comparent le résultat Rust à celui de l'outil web pour tous les modes et préréglages. | `sinistra-core` testé, voir [phase-1.md](phase-1.md) | 1 à 2 semaines |
-| **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, changement de profil selon la fenêtre active, lecture des profils « UTF-8 avec BOM ». Nouveau test avec un jeu lancé en administrateur. | `sinistra-engine` | 2 semaines |
+| **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, changement de profil selon la fenêtre active, lecture des profils « UTF-8 avec BOM ». Nouveau test avec un jeu lancé en administrateur. | `sinistra-engine`, voir [phase-2.md](phase-2.md) | 2 semaines |
 | **3. Application v0.1** | Interface Tauri reprise de l'outil web, profils, icône, démarrage avec Windows, installeur NSIS. | Première version installable | 2 à 3 semaines |
 | **4. Publication v1.0** | Compilation automatique sur GitHub Actions, publication sur GitHub Releases avec empreinte SHA-256, mises à jour automatiques, guide d'installation (avec l'avertissement SmartScreen), demande à SignPath Foundation (facultatif). | Version 1.0 publique | 1 semaine |
 
-**Avancement :** phase 0 validée sur Windows 11 (voir [phase-0.md](phase-0.md)), phase 1 livrée. Prochaine étape : phase 2.
+**Avancement :** phase 0 validée sur Windows 11 (voir [phase-0.md](phase-0.md)), phase 1 livrée, phase 2 livrée et à tester sur PC (voir [phase-2.md](phase-2.md)). Prochaine étape : phase 3.
 
 *Estimations pour une personne bénévole à temps partiel, avec l'aide de Claude pour le code.
 

@@ -1,5 +1,5 @@
 [workspace]
 resolver = "2"
-members = ["crates/sinistra-core"]
+members = ["crates/sinistra-core", "crates/sinistra-engine", "crates/sinistra-cli"]
 # Le prototype de la phase 0 reste un projet séparé, avec son propre Cargo.lock.
 exclude = ["prototype"]

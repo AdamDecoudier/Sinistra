@@ -1,4 +1,4 @@
-name: Cœur (sinistra-core)
+name: Sinistra (Rust)
 
 on:
   push:
@@ -21,8 +21,16 @@ jobs:
         run: cargo fmt --all --check
       - name: Analyse (clippy)
         run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - name: Tests
+      - name: Tests (dont le démarrage réel du moteur)
         run: cargo test --locked --workspace
+      - name: Compilation de l'outil de test
+        run: cargo build --release --locked -p sinistra-cli
+      - name: Publier l'outil de test
+        uses: actions/upload-artifact@v4
+        with:
+          name: sinistra-cli
+          path: target/release/sinistra-cli.exe
+          if-no-files-found: error
 
   reference-web:
     name: Référence à jour avec l'outil web
