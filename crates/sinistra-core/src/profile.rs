@@ -8,7 +8,7 @@ use std::collections::HashSet;
 use serde::{Deserialize, Serialize};
 
 use crate::keyboard::{scancode, Sc};
-use crate::layout::{compute, game_key, GameLayout, Mode, Settings};
+use crate::layout::{compute, game_key, GameLayout, Mode, Settings, QWERTY_GAME_KEYS};
 use crate::Error;
 
 /// Version actuelle du format.
@@ -59,7 +59,7 @@ impl Profile {
         // la touche que le jeu attend. La traduction a lieu avant de retirer les lignes sans
         // effet : une action restée en place sur A doit tout de même envoyer Q.
         let qwerty_game = s.jeu == GameLayout::Qwerty && disposition == "azerty";
-        let remappage = compute(s)?
+        let mut remappage: Vec<Row> = compute(s)?
             .into_iter()
             .map(|mut r| {
                 if qwerty_game {
@@ -75,6 +75,20 @@ impl Profile {
                 libelle: None,
             })
             .collect();
+        if qwerty_game {
+            // Les touches A Z Q W M ; restées à leur place envoient aussi leur lettre QWERTY :
+            // tout le clavier se comporte comme un clavier QWERTY pour ces lettres.
+            for c in QWERTY_GAME_KEYS {
+                if !remappage.iter().any(|r| r.nouvelle_touche == c) {
+                    remappage.push(Row {
+                        action: None,
+                        nouvelle_touche: c.into(),
+                        envoie: game_key(c).into(),
+                        libelle: None,
+                    });
+                }
+            }
+        }
         let p = Profile {
             version: VERSION,
             nom: nom.into(),
@@ -178,6 +192,14 @@ mod tests {
         assert_eq!(envoie(&p, "KeyO").as_deref(), Some("KeyZ"));
         assert_eq!(envoie(&p, "KeyK").as_deref(), Some("KeyQ"));
         assert_eq!(envoie(&p, "KeyL").as_deref(), Some("KeyS"));
+        // Les touches restées à leur place envoient aussi leur lettre QWERTY : la touche Z
+        // d'un clavier AZERTY (KeyW) donne W, la touche A (KeyQ) donne Q.
+        assert_eq!(envoie(&p, "KeyW").as_deref(), Some("KeyZ"));
+        assert_eq!(envoie(&p, "KeyQ").as_deref(), Some("KeyA"));
+        assert_eq!(envoie(&p, "KeyZ").as_deref(), Some("KeyW"));
+        // Sans l'option, ces touches ne sont pas touchées.
+        let n = Profile::from_settings("FPS", "azerty", &Settings::default()).unwrap();
+        assert_eq!(envoie(&n, "KeyW"), None);
         // Sur un clavier QWERTY, l'option ne change rien.
         let q = Profile::from_settings("FPS", "qwerty", &s).unwrap();
         let d = Profile::from_settings("FPS", "qwerty", &Settings::default()).unwrap();

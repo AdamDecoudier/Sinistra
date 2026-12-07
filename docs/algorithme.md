@@ -77,7 +77,7 @@ Milieu   : KeyA … KeyL, Semicolon
 Bas      : KeyZ … KeyM, Comma, Period, Slash
 ```
 
-La touche d'indice `i` est échangée avec celle d'indice `n − 1 − i`. Si l'option est cochée, on ajoute les échanges Maj gauche ↔ Maj droite et Ctrl gauche ↔ Ctrl droite.
+La touche d'indice `i` est échangée avec celle d'indice `n − 1 − i`, sauf **KeyA et KeyD** (gauche et droite du déplacement) : un miroir strict inverserait la gauche et la droite. KeyA prend donc la place miroir de KeyD (KeyK) et KeyD celle de KeyA (Semicolon). Les autres paires de ces positions restent celles du miroir (KeyK → KeyD, Semicolon → KeyA) : chaque touche reste accessible une seule fois, mais ces quatre lignes ne sont plus des échanges deux à deux. Si l'option est cochée, on ajoute les échanges Maj gauche ↔ Maj droite et Ctrl gauche ↔ Ctrl droite.
 
 ## Sens d'un remappage
 
@@ -89,6 +89,6 @@ Les exports produisent **« appuyer sur `dst` envoie `src` »**. Le jeu voit don
 
 ### Jeu en QWERTY sur un clavier AZERTY
 
-Avec l'option « Jeu en QWERTY » et la disposition AZERTY, le calcul ci-dessus ne change pas : il se fait sur les positions, que l'on lit alors comme un clavier QWERTY (`KeyW` est la touche W du jeu). Seule la touche envoyée change : `src` est remplacée par la touche AZERTY qui produit la même lettre, avec la table `KeyA ↔ KeyQ`, `KeyW ↔ KeyZ`, `KeyM ↔ Semicolon` (une bijection, pour que chaque touche reste accessible). La traduction a lieu **avant** de retirer les lignes `src = dst` : une action restée sur sa touche A doit quand même envoyer Q.
+Avec l'option « Jeu en QWERTY » et la disposition AZERTY, le calcul ci-dessus ne change pas : il se fait sur les positions, que l'on lit alors comme un clavier QWERTY (`KeyW` est la touche W du jeu). Seule la touche envoyée change : `src` est remplacée par la touche AZERTY qui produit la même lettre, avec la table `KeyA ↔ KeyQ`, `KeyW ↔ KeyZ`, `KeyM ↔ Semicolon` (une bijection, pour que chaque touche reste accessible). La traduction a lieu **avant** de retirer les lignes `src = dst` : une action restée sur sa touche A doit quand même envoyer Q. Ensuite, chacune des six touches `KeyQ KeyW KeyA Semicolon KeyZ KeyM` qui n'est la nouvelle touche d'aucune ligne reçoit une ligne « envoie sa lettre QWERTY » : tout le clavier se comporte comme un clavier QWERTY pour ces lettres.
 
 Cette étape est faite à l'export dans l'outil web (`exportText`) et dans `Profile::from_settings` côté Rust (`game_key`). Les deux sont comparées par 7 cas d'export dans le fichier de référence (`tools/golden.js`).
