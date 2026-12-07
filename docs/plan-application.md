@@ -23,7 +23,7 @@ Une application Windows installable. Elle propose le remappage comme l'outil web
 | Installeur | Installeur NSIS (`.exe`) généré par Tauri | 0 € |
 | Compilation automatique | GitHub Actions, machine `windows-latest` (gratuit pour un dépôt public) | 0 € |
 | Distribution | GitHub Releases | 0 € |
-| Mises à jour automatiques | Module de mise à jour de Tauri. Les mises à jour sont signées avec une clé générée par Tauri, gratuite et différente d'un certificat de signature de code. | 0 € |
+| Mises à jour | L'application signale les nouvelles versions publiées sur GitHub et ouvre la page de téléchargement (désactivable). Pas de clé secrète à conserver ; le module de mise à jour de Tauri reste possible plus tard (voir [phase-4.md](phase-4.md)). | 0 € |
 | Signature de code | **Aucun certificat payant.** En option : demande à SignPath Foundation, qui signe gratuitement certains projets open source (acceptation non garantie). | 0 € |
 
 ## Architecture
@@ -70,9 +70,9 @@ Chaque étape fait l'objet d'au moins une pull request vers `main`.
 | **1. Bibliothèque commune** | Traduire en Rust le modèle du clavier et l'algorithme de `compute()` ([algorithme.md](algorithme.md)). Format de profil versionné. Tests qui comparent le résultat Rust à celui de l'outil web pour tous les modes et préréglages. | `sinistra-core` testé, voir [phase-1.md](phase-1.md) | 1 à 2 semaines |
 | **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, changement de profil selon la fenêtre active, lecture des profils « UTF-8 avec BOM ». Nouveau test avec un jeu lancé en administrateur. | `sinistra-engine`, voir [phase-2.md](phase-2.md) | 2 semaines |
 | **3. Application v0.1** | Interface Tauri reprise de l'outil web, profils, icône, démarrage avec Windows, installeur NSIS. | Première version installable, voir [phase-3.md](phase-3.md) | 2 à 3 semaines |
-| **4. Publication v1.0** | Compilation automatique sur GitHub Actions, publication sur GitHub Releases avec empreinte SHA-256, mises à jour automatiques, guide d'installation (avec l'avertissement SmartScreen), demande à SignPath Foundation (facultatif). | Version 1.0 publique | 1 semaine |
+| **4. Publication v1.0** | Compilation automatique sur GitHub Actions, publication sur GitHub Releases avec empreinte SHA-256, signalement des mises à jour, guide d'installation (avec l'avertissement SmartScreen), demande à SignPath Foundation (facultatif). | Version 1.0 publique, voir [phase-4.md](phase-4.md) | 1 semaine |
 
-**Avancement :** phase 0 validée sur Windows 11 (voir [phase-0.md](phase-0.md)), phase 1 livrée, phase 2 livrée et à tester sur PC (voir [phase-2.md](phase-2.md)), phase 3 livrée et à tester sur PC (voir [phase-3.md](phase-3.md)).
+**Avancement :** phase 0 validée sur Windows 11 (voir [phase-0.md](phase-0.md)), phase 1 livrée, phase 2 livrée et à tester sur PC (voir [phase-2.md](phase-2.md)), phase 3 livrée et à tester sur PC (voir [phase-3.md](phase-3.md)), phase 4 livrée : la version 1.0 sera publiée après les tests sur PC (voir [phase-4.md](phase-4.md)).
 
 *Estimations pour une personne bénévole à temps partiel, avec l'aide de Claude pour le code.
 
@@ -92,7 +92,7 @@ Chaque version est testée sur ces catégories :
 
 | Risque | Parade |
 |---|---|
-| **Pas de signature de code (budget 0 €)** : Windows SmartScreen affiche « Windows a protégé votre ordinateur » au premier lancement | Guide d'installation avec capture : « Informations complémentaires » → « Exécuter quand même ». Code ouvert et compilé publiquement par GitHub Actions. Empreinte SHA-256 publiée. Demande gratuite à SignPath Foundation. |
+| **Pas de signature de code (budget 0 €)** : Windows SmartScreen affiche « Windows a protégé votre ordinateur » au premier lancement | Guide d'installation ([installation.md](installation.md)) : « Informations complémentaires » → « Exécuter quand même ». Code ouvert et compilé publiquement par GitHub Actions. Empreinte SHA-256 publiée. Demande gratuite à SignPath Foundation. |
 | **Faux positif antivirus** : un programme qui intercepte le clavier ressemble à un enregistreur de frappe | Aucun enregistrement ni envoi réseau des frappes. Envoi gratuit du fichier à Microsoft pour analyse (portail Microsoft Security Intelligence) si Defender le signale. |
 | **Anti-triche** : certains jeux ignorent ou bloquent les touches envoyées par un logiciel | Pas de pilote système (plus souvent banni). Le tableau « avant / après » reste disponible comme fiche pour réassigner les touches dans les options du jeu. Les résultats connus sont listés dans la doc. |
 | **Touche bloquée** | Appui et relâchement par paire, tout relâcher, raccourci d'urgence (voir le moteur). |

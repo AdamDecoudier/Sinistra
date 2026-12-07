@@ -1,0 +1,91 @@
+name: Publier une version
+
+# Lancement manuel uniquement : Actions > « Publier une version » > Run workflow (branche main).
+# Crée un brouillon de version (Release) avec l'installeur et son empreinte SHA-256.
+# Rien n'est public tant que le brouillon n'a pas été publié à la main sur GitHub.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publier-une-version
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    name: Installeur et brouillon de version
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Vérifier la branche
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo "::error::Une version se publie depuis la branche main (branche choisie : ${GITHUB_REF})."
+          exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lire le numéro de version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./app/src-tauri/tauri.conf.json').version")
+          C=$(sed -n 's/^version = "\(.*\)"$/\1/p' app/src-tauri/Cargo.toml | head -n 1)
+          if [ "$V" != "$C" ]; then
+            echo "::error::Numéros de version différents : tauri.conf.json $V, Cargo.toml $C."
+            exit 1
+          fi
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+             || git ls-remote --exit-code --tags origin "refs/tags/v$V" >/dev/null; then
+            echo "::error::La version v$V existe déjà (ou un brouillon). Augmentez le numéro de version."
+            exit 1
+          fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+      - name: Tests du moteur et de la bibliothèque
+        run: cargo test --locked
+      - name: Tests de l'application
+        working-directory: app/src-tauri
+        run: cargo test --locked
+      - name: Construire l'installeur
+        working-directory: app/src-tauri
+        run: npx --yes @tauri-apps/cli@2.13.0 build --ci
+      - name: Empreinte SHA-256 et notes
+        id: fichiers
+        env:
+          V: ${{ steps.version.outputs.version }}
+        run: |
+          DIR=app/src-tauri/target/release/bundle/nsis
+          F="Sinistra_${V}_x64-setup.exe"
+          test -f "$DIR/$F" || { echo "::error::Installeur introuvable : $DIR/$F"; ls "$DIR"; exit 1; }
+          H=$(sha256sum "$DIR/$F" | cut -d' ' -f1)
+          echo "$H  $F" > "$DIR/$F.sha256"
+          {
+            echo "Remappage clavier pour gauchers : souris à gauche, main droite sur le clavier."
+            echo
+            echo "**Installation :** téléchargez \`$F\` ci-dessous et lancez-le. Le guide pas à pas,"
+            echo "avec l'avertissement Windows SmartScreen, est ici :"
+            echo "https://github.com/${GITHUB_REPOSITORY}/blob/v${V}/docs/installation.md"
+            echo
+            echo "**Empreinte SHA-256** de \`$F\` :"
+            echo
+            echo "\`$H\`"
+            echo
+            echo "Installeur compilé par GitHub Actions à partir du code de ce dépôt (commit ${GITHUB_SHA})."
+          } > notes.md
+          echo "installeur=$DIR/$F" >> "$GITHUB_OUTPUT"
+      - name: Créer le brouillon de version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ steps.version.outputs.version }}
+          F: ${{ steps.fichiers.outputs.installeur }}
+        run: |
+          gh release create "v$V" "$F" "$F.sha256" \
+            --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+            --title "Sinistra $V" --notes-file notes.md
+          echo "Brouillon créé : ouvrez la page Releases du dépôt pour le vérifier et le publier." >> "$GITHUB_STEP_SUMMARY"
