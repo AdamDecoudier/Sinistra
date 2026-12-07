@@ -79,7 +79,9 @@ impl Profile {
     }
 
     /// Lit et vérifie un profil JSON (profil v1 ou export de l'outil web).
+    /// Une marque d'ordre des octets (BOM, ajoutée par certains éditeurs en « UTF-8 avec BOM ») est acceptée.
     pub fn parse(json: &str) -> Result<Profile, Error> {
+        let json = json.strip_prefix('\u{feff}').unwrap_or(json);
         let p: Profile =
             serde_json::from_str(json).map_err(|e| Error(format!("profil JSON invalide : {e}")))?;
         p.validate()?;
@@ -142,6 +144,15 @@ mod tests {
         let back = Profile::parse(&p.to_json()).unwrap();
         assert_eq!(back, p);
         assert_eq!(back.scancodes()[0], (0x018, 0x011)); // O envoie Z
+    }
+
+    #[test]
+    fn accepte_le_bom_utf8() {
+        let p = Profile::parse(
+            "\u{feff}{\"remappage\":[{\"nouvelle_touche\":\"KeyO\",\"envoie\":\"KeyW\"}]}",
+        )
+        .unwrap();
+        assert_eq!(p.scancodes(), vec![(0x018, 0x011)]);
     }
 
     #[test]

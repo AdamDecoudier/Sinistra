@@ -1,0 +1,14 @@
+[package]
+name = "sinistra-cli"
+version = "0.1.0"
+edition = "2021"
+description = "Sinistra : outil console pour tester le moteur de la phase 2 sur Windows"
+license = "MIT"
+publish = false
+
+[dependencies]
+sinistra-core = { path = "../sinistra-core" }
+sinistra-engine = { path = "../sinistra-engine" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_System_Console"] }
