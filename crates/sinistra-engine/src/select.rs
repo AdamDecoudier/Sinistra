@@ -31,6 +31,15 @@ pub fn select_profile(profiles: &[Profile], exe: &str) -> Option<usize> {
     profiles.iter().position(|p| p.programmes.is_empty())
 }
 
+/// Comme [`select_profile`], mais les programmes de `excluded` ne sont jamais remappés.
+pub fn choose_profile(profiles: &[Profile], exe: &str, excluded: &[String]) -> Option<usize> {
+    let name = exe_name(exe);
+    if !name.is_empty() && excluded.iter().any(|x| exe_name(x) == name) {
+        return None;
+    }
+    select_profile(profiles, exe)
+}
+
 /// Remappage en scancodes d'un profil.
 pub fn mapping(profile: &Profile) -> HashMap<Sc, Sc> {
     profile.scancodes().into_iter().collect()
@@ -83,6 +92,22 @@ mod tests {
         assert_eq!(select_profile(&ps, "chrome.exe"), None);
         assert_eq!(select_profile(&ps, ""), None);
         assert_eq!(select_profile(&[], "monjeu.exe"), None);
+    }
+
+    #[test]
+    fn programmes_exclus() {
+        let ps = vec![
+            profile("Partout", &[]),
+            profile("Sinistra", &["sinistra.exe"]),
+        ];
+        let ex = vec!["Sinistra.exe".to_string()];
+        assert_eq!(
+            choose_profile(&ps, r"C:\Program Files\Sinistra\sinistra.exe", &ex),
+            None
+        );
+        assert_eq!(choose_profile(&ps, "chrome.exe", &ex), Some(0));
+        assert_eq!(choose_profile(&ps, "", &ex), Some(0));
+        assert_eq!(choose_profile(&ps, "sinistra.exe", &[]), Some(1));
     }
 
     #[test]

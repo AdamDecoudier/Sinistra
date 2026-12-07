@@ -1,3 +1,5 @@
 /prototype/target/
 /target/
 node_modules/
+/app/src-tauri/target/
+/app/src-tauri/gen/

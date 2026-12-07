@@ -36,7 +36,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 use crate::remap::{Action, Remapper, Stats};
-use crate::select::{display_name, exe_name, mapping, select_profile};
+use crate::select::{choose_profile, display_name, exe_name, mapping};
 use crate::{Command, Event};
 
 /// Marque posée sur nos propres frappes envoyées (« SNST »), pour ne jamais les retraiter.
@@ -49,6 +49,7 @@ const GRACE_MS: u32 = 500;
 struct Ctx {
     remap: Remapper,
     profiles: Vec<Profile>,
+    excluded: Vec<String>,
     active: Option<usize>,
     exe: String,
     events: Sender<Event>,
@@ -167,6 +168,7 @@ fn run(
             *c.borrow_mut() = Some(Ctx {
                 remap: Remapper::default(),
                 profiles,
+                excluded: Vec::new(),
                 active: None,
                 exe: String::new(),
                 events,
@@ -251,6 +253,10 @@ fn handle_command(c: Command) {
         Command::SetJournal(on) => {
             with_ctx(|ctx| ctx.journal = on);
         }
+        Command::SetExcluded(list) => {
+            with_ctx(|ctx| ctx.excluded = list);
+            unsafe { apply_foreground(GetForegroundWindow(), true) };
+        }
     }
 }
 
@@ -286,7 +292,7 @@ fn process_path(hwnd: HWND) -> String {
 fn apply_foreground(hwnd: HWND, force: bool) {
     let exe = exe_name(&process_path(hwnd));
     with_ctx(|ctx| {
-        let active = select_profile(&ctx.profiles, &exe);
+        let active = choose_profile(&ctx.profiles, &exe, &ctx.excluded);
         if !force && active == ctx.active && exe == ctx.exe {
             return;
         }

@@ -51,4 +51,7 @@ pub enum Command {
     SetEnabled(bool),
     /// Active ou coupe le journal des frappes ([`Event::Key`]).
     SetJournal(bool),
+    /// Programmes jamais remappés, quel que soit le profil (par exemple l'application
+    /// Sinistra elle-même, pour pouvoir y taper normalement).
+    SetExcluded(Vec<String>),
 }

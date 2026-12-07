@@ -1,5 +1,6 @@
 [workspace]
 resolver = "2"
 members = ["crates/sinistra-core", "crates/sinistra-engine", "crates/sinistra-cli"]
-# Le prototype de la phase 0 reste un projet séparé, avec son propre Cargo.lock.
-exclude = ["prototype"]
+# Le prototype de la phase 0 et l'application Tauri sont des projets séparés,
+# avec leur propre Cargo.lock (l'application est longue à compiler).
+exclude = ["prototype", "app/src-tauri"]
