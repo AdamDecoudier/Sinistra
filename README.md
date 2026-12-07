@@ -6,7 +6,7 @@ Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavie
 
 - Démo en ligne : https://claude.ai/artifact/51NZBsUJyzucb4sRXMXxai
 - Code de l'outil : [`web/index.html`](web/index.html). C'est une seule page HTML, sans dépendance ni compilation. Ouvrez-la dans un navigateur.
-- **En préparation** : une application Windows qui appliquera le remappage elle-même, sans AutoHotkey. Voir [docs/plan-application.md](docs/plan-application.md).
+- **Application Windows** (version 0.1, en test) : elle applique le remappage elle-même, sans AutoHotkey, avec des profils par programme. Installation et tests : [docs/phase-3.md](docs/phase-3.md). Plan : [docs/plan-application.md](docs/plan-application.md).
 
 ## Les trois modes
 
@@ -28,6 +28,7 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 - [docs/phase-0.md](docs/phase-0.md) : le prototype du moteur clavier (`prototype/`), comment le récupérer et les tests à faire.
 - [docs/phase-1.md](docs/phase-1.md) : la bibliothèque `sinistra-core` (calcul du remappage en Rust, format des profils).
 - [docs/phase-2.md](docs/phase-2.md) : le moteur clavier complet `sinistra-engine` et l'outil de test `sinistra-cli`.
+- [docs/phase-3.md](docs/phase-3.md) : l'application Windows (`app/`), son installation et les tests à faire.
 
 ## Démarrage rapide
 

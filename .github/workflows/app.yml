@@ -1,0 +1,39 @@
+name: Application Windows
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", "crates/**", "web/index.html", ".github/workflows/app.yml"]
+  pull_request:
+    paths: ["app/**", "crates/**", "web/index.html", ".github/workflows/app.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  installeur:
+    name: Tests et installeur (Windows)
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: app/src-tauri
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Vérifier la mise en forme
+        run: cargo fmt --check
+      - name: Analyse (clippy)
+        run: cargo clippy --locked --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --locked
+      - name: Construire l'installeur
+        run: npx --yes @tauri-apps/cli@2.13.0 build --ci
+      - name: Publier l'installeur
+        uses: actions/upload-artifact@v4
+        with:
+          name: sinistra-installeur
+          path: app/src-tauri/target/release/bundle/nsis/*.exe
+          if-no-files-found: error

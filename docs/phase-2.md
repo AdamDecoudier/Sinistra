@@ -33,6 +33,7 @@ let moteur = sinistra_engine::start(profils, tx)?;    // fil dédié, hook insta
 moteur.send(Command::SetProfiles(nouveaux_profils));  // changement à chaud
 moteur.send(Command::SetEnabled(false));              // couper
 moteur.send(Command::SetJournal(true));               // événements Key pour chaque frappe
+moteur.send(Command::SetExcluded(vec!["sinistra.exe".into()])); // jamais remappés
 // rx reçoit : Event::Foreground { exe, profile }, Event::Enabled(bool), Event::Key { … }
 let mesures = moteur.stop();                          // relâche tout, retire les hooks
 ```
@@ -94,6 +95,6 @@ Pour connaître le nom de l'exécutable d'un jeu : lancez l'outil, mettez le jeu
 ## Limites connues
 
 Ces points sont prévus pour la phase 3 ou ensuite :
-- pas d'interface : la configuration se fait en ligne de commande ;
-- les profils ne sont pas encore enregistrés dans un dossier de l'application ;
+- pas d'interface : la configuration se fait en ligne de commande (l'application de la [phase 3](phase-3.md) règle ce point) ;
+- les profils ne sont pas encore enregistrés dans un dossier de l'application (idem) ;
 - la détection des programmes lancés en administrateur n'est pas faite. D'après la phase 0, elle n'est pas nécessaire ; le test 8 permettra de le confirmer avec un jeu.

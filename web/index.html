@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clavier gaucher</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// Polices Google : seulement dans le navigateur. L'application Sinistra ne fait aucune requête réseau.
+if(!window.__TAURI__){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap';document.head.appendChild(l);}
+</script>
 <style>
 /* VOICE everyday tool, precise, workshop-bench calm
    IDEA a mechanical keyboard on the bench, keycaps recoloured and re-routed for the right hand
@@ -85,6 +86,22 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
 .tips b{display:block;font-size:16px}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){th,td{padding:5px 4px}.top{align-items:flex-start}}
+[hidden]{display:none!important}
+.appbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--panel);border-block:1px solid var(--line);padding-block:14px}
+.appbar p{margin:0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9aa0ad;margin-right:8px;vertical-align:0}
+.dot.on{background:#20b26b}.dot.off{background:var(--mv)}
+.pgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px 48px;align-items:start}
+.field{display:block;margin:0 0 14px}
+.field span{display:block;font-weight:600;margin-bottom:4px}
+.field input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+.plist{display:grid;gap:10px}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.pcard.cur{border-color:var(--act);background:var(--actl)}
+.pcard b{font-size:17px}
+.msg{min-height:1.5em;margin:8px 0 0}
+.msg.err{color:var(--mv)}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.k.pk>span{animation:none}.k>span{transition:none}}
 </style>
 </head>
@@ -106,6 +123,14 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
     </div>
   </div>
 </header>
+<section class="band appbar" id="appbar" hidden aria-live="polite">
+  <p><span class="dot" id="app-dot"></span><b id="app-etat">Démarrage du moteur…</b> <span class="mute" id="app-detail"></span></p>
+  <div class="row">
+    <button class="btn" id="app-toggle">Couper le remappage</button>
+    <label class="opt" style="margin:0;align-items:center"><input type="checkbox" id="app-auto"><span>Démarrer avec Windows</span></label>
+  </div>
+  <p class="mute" style="flex-basis:100%;font-size:14px">Fermer la fenêtre laisse Sinistra actif près de l'horloge. Ctrl+Alt+F12 coupe ou réactive le remappage à tout moment. Dans cette fenêtre, vous tapez toujours normalement.</p>
+</section>
 <section class="kbband" aria-label="Clavier">
   <div id="wrap"><div id="kb"></div></div>
   <p id="info"></p>
@@ -114,6 +139,24 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
   <aside class="panel" id="side"></aside>
   <section id="tbl"></section>
 </main>
+<section class="band" id="profils" hidden style="padding-top:0">
+  <h2>Mes profils</h2>
+  <div class="pgrid">
+    <div class="panel">
+      <label class="field"><span>Nom du profil</span><input type="text" id="prof-nom" placeholder="Par exemple : Mon jeu de tir" maxlength="80"></label>
+      <label class="field"><span>Programmes (séparés par des virgules)</span><input type="text" id="prof-progs" placeholder="Par exemple : MonJeu.exe"></label>
+      <p class="mute" id="prof-last" style="font-size:15px"></p>
+      <p class="mute" id="prof-warn" style="font-size:15px"></p>
+      <div class="row"><button class="btn" id="prof-save">Enregistrer le profil</button><button class="btn" id="prof-new">Nouveau profil</button></div>
+      <p class="msg" id="prof-msg" role="status"></p>
+    </div>
+    <div>
+      <p class="mute" style="font-size:15px">Le profil enregistré reprend le réglage affiché au-dessus. Pour un programme donné, Sinistra applique le premier profil qui le cite, sinon le premier profil sans programme, sinon aucun.</p>
+      <div class="plist" id="prof-list"></div>
+      <p class="mute" id="prof-dir" style="font-size:14px;overflow-wrap:anywhere"></p>
+    </div>
+  </div>
+</section>
 <section class="band" style="padding-top:0">
   <div class="exp">
     <h2 style="margin:0">Exporter le remappage</h2>
@@ -129,7 +172,7 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
   <div class="tips">
     <p><b>D'abord dans le jeu</b>Le tableau sert aussi de fiche : réassigner les touches dans les options du jeu est le plus sûr. Certains jeux compétitifs avec anti-triche n'aiment pas les outils de remappage.</p>
     <p><b>Windows</b>Installez AutoHotkey v2, collez le script dans un fichier .ahk et lancez-le. Décommentez la ligne #HotIf pour que le remappage ne vale que dans votre jeu.</p>
-    <p><b>JSON</b>Le même remappage sous forme de données, avec les codes physiques des touches. C'est le format prévu pour les profils de la future application Windows.</p>
+    <p><b>JSON</b>Le même remappage sous forme de données, avec les codes physiques des touches. C'est aussi le format des profils de l'application Windows Sinistra.</p>
   </div>
 </section>
 <script>
@@ -361,6 +404,60 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='Escape'){sel=null;pick=null;note='';render();}
 });
 
+// ---------- Application Windows (Tauri) : profils et état du moteur ----------
+const TA=window.__TAURI__;
+let cur=null,lastExe='',delArm=null,appStatus=null;
+function appMsg(t,err){const m=$('#prof-msg');m.textContent=t||'';m.classList.toggle('err',!!err);}
+function appWarn(){const p=$('#prof-progs').value.trim();$('#prof-warn').textContent=p?'':'Sans programme, ce profil s\'applique partout, y compris quand vous écrivez dans les autres logiciels.';}
+function appShow(s){
+  appStatus=s;lastExe=s.dernier_programme||'';
+  const dot=$('#app-dot');dot.className='dot '+(s.erreur?'':s.actif?'on':'off');
+  $('#app-etat').textContent=s.erreur?'Moteur arrêté':s.actif?'Remappage actif':'Remappage coupé';
+  $('#app-detail').textContent=s.erreur?s.erreur:` · Premier plan : ${s.programme||'—'} · ${s.profil?'profil « '+s.profil+' »':'aucun profil'}`;
+  $('#app-toggle').textContent=s.actif?'Couper le remappage':'Réactiver le remappage';
+  $('#app-toggle').disabled=!s.moteur;
+  $('#prof-last').innerHTML=lastExe?`Dernier programme détecté : <b>${esc(lastExe)}</b> <button class="btn" id="prof-add" style="min-height:36px;margin-left:6px">Ajouter</button>`:'Astuce : ouvrez votre jeu, puis revenez ici pour l\'ajouter en un clic.';
+}
+function appList(){
+  TA.core.invoke('profils').then(r=>{
+    $('#prof-dir').textContent='Dossier des profils : '+r.dossier;
+    const items=r.profils.map(p=>`<div class="pcard ${p.id===cur?'cur':''}"><div><b>${esc(p.nom)}</b><br><span class="mute">${p.programmes.length?'pour '+esc(p.programmes.join(', ')):'partout'} · ${p.touches} touches</span></div>
+      <div class="row">${p.modifiable?`<button class="btn" data-pload="${esc(p.id)}">Modifier</button>`:''}<button class="btn" data-pdel="${esc(p.id)}">${delArm===p.id?'Confirmer la suppression':'Supprimer'}</button></div></div>`);
+    const errs=r.erreurs.map(e=>`<p class="msg err">Fichier ignoré : ${esc(e)}</p>`);
+    $('#prof-list').innerHTML=(items.join('')||'<p class="mute">Aucun profil enregistré : tant qu\'il n\'y en a pas, aucune touche n\'est remappée.</p>')+errs.join('');
+  }).catch(e=>appMsg(String(e),true));
+}
+function appInit(){
+  if(!TA)return;
+  document.querySelector('h1').textContent='Sinistra';document.title='Sinistra';
+  $('#appbar').hidden=false;$('#profils').hidden=false;
+  const inv=TA.core.invoke;
+  TA.event.listen('etat',e=>appShow(e.payload));
+  inv('etat').then(appShow);
+  inv('demarrage_auto').then(v=>{$('#app-auto').checked=v;});
+  appWarn();appList();
+  $('#prof-progs').addEventListener('input',appWarn);
+  $('#app-auto').addEventListener('change',e=>inv('regler_demarrage_auto',{actif:e.target.checked}).then(v=>{e.target.checked=v;}).catch(err=>{e.target.checked=!e.target.checked;appMsg(String(err),true);}));
+  document.addEventListener('click',e=>{
+    const t=e.target.closest('button');if(!t)return;
+    if(t.id==='app-toggle'&&appStatus)inv('activer',{actif:!appStatus.actif});
+    else if(t.id==='prof-add'&&lastExe){const v=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.some(x=>x.toLowerCase()===lastExe.toLowerCase()))v.push(lastExe);$('#prof-progs').value=v.join(', ');appWarn();}
+    else if(t.id==='prof-new'){cur=null;delArm=null;$('#prof-nom').value='';$('#prof-progs').value='';appWarn();appMsg('Nouveau profil : réglez le clavier, puis enregistrez.');appList();}
+    else if(t.id==='prof-save'){
+      const programmes=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);
+      inv('enregistrer_profil',{id:cur,nom:$('#prof-nom').value,programmes,disposition:S.layout,reglages:{mode:S.mode,move:S.move,mirror:S.mirror,keep:S.keep,mods:S.mods,acts:S.acts,ov:S.ov}})
+        .then(id=>{cur=id;appMsg('Profil enregistré, actif immédiatement.');appList();}).catch(err=>appMsg(String(err),true));
+    }
+    else if(t.dataset.pload){const id=t.dataset.pload;inv('profil',{id}).then(p=>{
+        commit(()=>{S=Object.assign(def(),p.reglages,{layout:p.disposition==='qwerty'?'qwerty':'azerty',fmt:S.fmt});});
+        cur=id;delArm=null;$('#prof-nom').value=p.nom;$('#prof-progs').value=p.programmes.join(', ');appWarn();appMsg(`Profil « ${p.nom} » chargé : modifiez le clavier, puis enregistrez.`);appList();
+      }).catch(err=>appMsg(String(err),true));}
+    else if(t.dataset.pdel){const id=t.dataset.pdel;
+      if(delArm!==id){delArm=id;appList();return;}
+      inv('supprimer_profil',{id}).then(()=>{if(cur===id)cur=null;delArm=null;appMsg('Profil supprimé.');appList();}).catch(err=>appMsg(String(err),true));}
+  });
+}
+
 function start(d){
   let st=d&&d.S;
   if(!st){try{st=JSON.parse(localStorage.getItem(STORE))}catch(e){}}
@@ -369,6 +466,7 @@ function start(d){
   if(!['ahk','json'].includes(S.fmt))S.fmt='ahk';
   render();
   const ro=new ResizeObserver(()=>renderKb());ro.observe($('#wrap'));
+  appInit();
 }
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

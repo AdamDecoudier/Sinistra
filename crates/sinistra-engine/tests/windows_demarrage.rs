@@ -37,6 +37,21 @@ fn demarre_change_de_profil_et_s_arrete() {
     let e = attendre(&rx, |e| matches!(e, Event::Foreground { .. }));
     assert!(matches!(e, Event::Foreground { profile: None, .. }));
 
+    // Programme exclu : le programme au premier plan n'est plus remappé, même par un profil « partout ».
+    let mut partout2 = Profile::from_settings("Partout", "azerty", &Settings::default()).unwrap();
+    partout2.programmes.clear();
+    assert!(engine.send(Command::SetProfiles(vec![partout2])));
+    let e = attendre(&rx, |e| matches!(e, Event::Foreground { .. }));
+    let Event::Foreground { exe, profile } = e else {
+        unreachable!()
+    };
+    assert_eq!(profile.as_deref(), Some("Partout"));
+    if !exe.is_empty() {
+        assert!(engine.send(Command::SetExcluded(vec![exe])));
+        let e = attendre(&rx, |e| matches!(e, Event::Foreground { .. }));
+        assert!(matches!(e, Event::Foreground { profile: None, .. }));
+    }
+
     assert!(engine.send(Command::SetEnabled(false)));
     assert_eq!(
         attendre(&rx, |e| matches!(e, Event::Enabled(_))),
