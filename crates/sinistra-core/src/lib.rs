@@ -9,7 +9,7 @@ pub mod layout;
 pub mod profile;
 
 pub use keyboard::{Key, Sc};
-pub use layout::{compute, Act, Mode, Movement, Remap, Settings};
+pub use layout::{compute, game_key, Act, GameLayout, Mode, Movement, Remap, Settings};
 pub use profile::Profile;
 
 /// Erreur lisible, en français.

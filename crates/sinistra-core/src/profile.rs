@@ -8,7 +8,7 @@ use std::collections::HashSet;
 use serde::{Deserialize, Serialize};
 
 use crate::keyboard::{scancode, Sc};
-use crate::layout::{compute, Mode, Settings};
+use crate::layout::{compute, game_key, GameLayout, Mode, Settings};
 use crate::Error;
 
 /// Version actuelle du format.
@@ -55,8 +55,18 @@ pub struct Profile {
 impl Profile {
     /// Construit un profil à partir de réglages. Les touches qui ne bougent pas ne sont pas incluses.
     pub fn from_settings(nom: &str, disposition: &str, s: &Settings) -> Result<Profile, Error> {
+        // Jeu en QWERTY sur clavier AZERTY : la touche envoyée est celle qui produit, en AZERTY,
+        // la touche que le jeu attend. La traduction a lieu avant de retirer les lignes sans
+        // effet : une action restée en place sur A doit tout de même envoyer Q.
+        let qwerty_game = s.jeu == GameLayout::Qwerty && disposition == "azerty";
         let remappage = compute(s)?
             .into_iter()
+            .map(|mut r| {
+                if qwerty_game {
+                    r.src = game_key(&r.src).to_string();
+                }
+                r
+            })
             .filter(|r| r.src != r.dst)
             .map(|r| Row {
                 action: (!r.name.is_empty()).then_some(r.name),
@@ -136,6 +146,49 @@ impl Profile {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn jeu_en_qwerty_sur_clavier_azerty() {
+        // La table est une bijection : chaque touche reste accessible.
+        let codes = [
+            "KeyA",
+            "KeyQ",
+            "KeyW",
+            "KeyZ",
+            "KeyM",
+            "Semicolon",
+            "KeyE",
+            "Space",
+        ];
+        for c in codes {
+            assert_eq!(game_key(game_key(c)), c);
+        }
+        let envoie = |p: &Profile, dst: &str| {
+            p.remappage
+                .iter()
+                .find(|r| r.nouvelle_touche == dst)
+                .map(|r| r.envoie.clone())
+        };
+        let s = Settings {
+            jeu: GameLayout::Qwerty,
+            ..Settings::default()
+        };
+        let p = Profile::from_settings("FPS", "azerty", &s).unwrap();
+        // O avance : le jeu attend W, produit en AZERTY par la touche physique KeyZ.
+        assert_eq!(envoie(&p, "KeyO").as_deref(), Some("KeyZ"));
+        assert_eq!(envoie(&p, "KeyK").as_deref(), Some("KeyQ"));
+        assert_eq!(envoie(&p, "KeyL").as_deref(), Some("KeyS"));
+        // Sur un clavier QWERTY, l'option ne change rien.
+        let q = Profile::from_settings("FPS", "qwerty", &s).unwrap();
+        let d = Profile::from_settings("FPS", "qwerty", &Settings::default()).unwrap();
+        assert_eq!(q.remappage, d.remappage);
+        // Les réglages sans le champ « jeu » (profils déjà enregistrés) restent lisibles.
+        let ancien: Settings = serde_json::from_str(r#"{"mode":"auto"}"#).unwrap();
+        assert_eq!(ancien.jeu, GameLayout::Clavier);
+        let nouveau: Settings = serde_json::from_str(r#"{"jeu":"qwerty"}"#).unwrap();
+        assert_eq!(nouveau.jeu, GameLayout::Qwerty);
+        assert!(serde_json::from_str::<Settings>(r#"{"jeu":"dvorak"}"#).is_err());
+    }
 
     #[test]
     fn aller_retour_json() {

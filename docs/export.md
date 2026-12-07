@@ -54,6 +54,10 @@ Scancodes utilisés (jeu 1), par exemple :
 - C'est le format prévu pour les profils de la future application Windows (voir [plan-application.md](plan-application.md)).
 - Il peut aussi servir de fiche de référence pour réassigner les touches dans les options d'un jeu.
 
+## Jeu en QWERTY
+
+Avec l'option « Jeu en QWERTY » (voir [modes.md](modes.md)), la première ligne du script AutoHotkey l'indique, et la touche envoyée (`envoie` en JSON, partie droite de `SCxxx::SCyyy` en AutoHotkey) est déjà traduite : c'est la touche qui produit, en AZERTY, la lettre QWERTY attendue par le jeu. Les commentaires et le champ `libelle` donnent la lettre vue par le jeu, par exemple `O → W`.
+
 ## Conseil
 
 Le plus sûr reste de **réassigner les touches dans les options du jeu**, en suivant le tableau de l'outil. Certains anti-triche de jeux compétitifs peuvent signaler ou bloquer les outils de remappage comme AutoHotkey.

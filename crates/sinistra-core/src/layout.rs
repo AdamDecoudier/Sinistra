@@ -104,6 +104,33 @@ pub const DEFAULT_ACTS: &[(&str, &str)] = &[
     ("AltLeft", "Marcher"),
 ];
 
+/// Disposition attendue par le jeu.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum GameLayout {
+    /// Le jeu lit les touches comme le clavier (cas habituel).
+    #[default]
+    Clavier,
+    /// Le jeu attend les lettres d'un clavier QWERTY. Ne change rien si le clavier est en
+    /// QWERTY ; sur un clavier AZERTY, voir [`game_key`].
+    Qwerty,
+}
+
+/// Jeu en QWERTY sur un clavier AZERTY : touche physique AZERTY qui produit la touche `code`
+/// d'un clavier QWERTY. Échanges A ↔ Q, Z ↔ W et M ↔ ; (une bijection : chaque touche reste
+/// accessible). Les autres touches sont identiques. Même table que `GAME_QW` de l'outil web.
+pub fn game_key(code: &str) -> &str {
+    match code {
+        "KeyA" => "KeyQ",
+        "KeyQ" => "KeyA",
+        "KeyW" => "KeyZ",
+        "KeyZ" => "KeyW",
+        "KeyM" => "Semicolon",
+        "Semicolon" => "KeyM",
+        c => c,
+    }
+}
+
 /// Réglages : les mêmes champs que l'état de l'outil web.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -121,6 +148,8 @@ pub struct Settings {
     pub acts: Vec<Act>,
     /// Retouches manuelles : touche d'origine d'une action → nouvelle touche.
     pub ov: HashMap<String, String>,
+    /// Disposition attendue par le jeu (option « Jeu en QWERTY »).
+    pub jeu: GameLayout,
 }
 
 impl Default for Settings {
@@ -140,6 +169,7 @@ impl Default for Settings {
                 })
                 .collect(),
             ov: HashMap::new(),
+            jeu: GameLayout::Clavier,
         }
     }
 }

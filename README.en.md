@@ -27,7 +27,7 @@ The app and the web tool are in French.
 | **My movement keys** ("Mes touches de déplacement") | The 4 keys for Up, Left, Down, Right | The actions are placed around your keys, mirrored or simply shifted. |
 | **Full mirror** ("Miroir complet") | Swap Shift and Ctrl (option) | Each keyboard row is flipped around its centre (Q ↔ P, A ↔ ;, 1 ↔ 0…). |
 
-You can then click a key, then another, to move an action by hand. Every key can be remapped, including Esc and F1 to F12 ("Tout le clavier", Whole keyboard, button). Details (French): [docs/modes.md](docs/modes.md).
+You can then click a key, then another, to move an action by hand. Every key can be remapped, including Esc and F1 to F12 ("Tout le clavier", Whole keyboard, button). With an AZERTY keyboard and a game that reads letters in QWERTY (W to move forward), tick "Jeu en QWERTY" (QWERTY game). Details (French): [docs/modes.md](docs/modes.md).
 
 ## Quick start
 

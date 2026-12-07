@@ -123,6 +123,7 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
       <button data-lay="azerty">AZERTY</button>
       <button data-lay="qwerty">QWERTY</button>
     </div>
+    <label class="opt" id="jeu-opt" style="margin:0;align-items:center" title="Pour les jeux qui lisent les lettres : W pour avancer, A, S, D… Sinistra envoie alors au jeu les lettres QWERTY qu'il attend."><input type="checkbox" id="opt-jeu"><span>Jeu en QWERTY</span></label>
   </div>
 </header>
 <section class="band appbar" id="appbar" hidden aria-live="polite">
@@ -219,11 +220,19 @@ const BAN=new Set(['MetaLeft','MetaRight','NumLock']);
 const FROW=new Set(['Escape',...Array.from({length:12},(_,i)=>'F'+(i+1))]);
 const MOD=new Set(['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight']);
 const STORE='clavier-gaucher-v1';
-const def=()=>({mode:'auto',layout:'azerty',move:{...PRESETS.ijkl.m},mirror:true,keep:true,mods:true,acts:ACT0.map(([src,name])=>({src,name,on:true})),ov:{},fmt:'ahk'});
+const def=()=>({mode:'auto',layout:'azerty',jeu:'clavier',move:{...PRESETS.ijkl.m},mirror:true,keep:true,mods:true,acts:ACT0.map(([src,name])=>({src,name,on:true})),ov:{},fmt:'ahk'});
 let S,pick=null,sel=null,hov=null,note='';const U=[];
 
-const lab=c=>LAY[S.layout][c]??NAMES[c]??(c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?c.slice(6):c);
-const labL=c=>{let t=lab(c);if(c.startsWith('Numpad'))t='Pavé '+t;else if(MOD.has(c)||/^(Control|Meta)/.test(c))t+=c.endsWith('Right')?' (droite)':' (gauche)';return t;};
+const labIn=(ly,c)=>LAY[ly][c]??NAMES[c]??(c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?c.slice(6):c);
+const labLIn=(ly,c)=>{let t=labIn(ly,c);if(c.startsWith('Numpad'))t='Pavé '+t;else if(MOD.has(c)||/^(Control|Meta)/.test(c))t+=c.endsWith('Right')?' (droite)':' (gauche)';return t;};
+const lab=c=>labIn(S.layout,c),labL=c=>labLIn(S.layout,c);
+// Jeu en QWERTY sur un clavier AZERTY : les touches du jeu (src) sont lues en QWERTY, et la touche
+// envoyée est celle qui produit cette lettre en AZERTY. Échanges A↔Q, Z↔W et M↔; (bijection).
+const GAME_QW={KeyA:'KeyQ',KeyQ:'KeyA',KeyW:'KeyZ',KeyZ:'KeyW',KeyM:'Semicolon',Semicolon:'KeyM'};
+const jeuQ=()=>S.layout==='azerty'&&S.jeu==='qwerty';
+const sendOf=c=>jeuQ()?(GAME_QW[c]||c):c;
+const labG=c=>jeuQ()?labIn('qwerty',c):lab(c),labGL=c=>jeuQ()?labLIn('qwerty',c):labL(c);
+const kcG=(c,cls='')=>`<span class="kc ${cls}">${esc(labGL(c))}</span>`;
 const kc=(c,cls='')=>`<span class="kc ${cls}">${esc(labL(c))}</span>`;
 const centre=l=>({x:l.reduce((s,c)=>s+KM[c].cx,0)/l.length,y:l.reduce((s,c)=>s+KM[c].cy,0)/l.length});
 const target=()=>S.mode==='auto'?PRESETS.oklm.m:S.move;
@@ -295,9 +304,9 @@ function renderKb(){
 }
 
 function describe(c){
-  const r=byDst[c],s=bySrc[c],n=x=>x.name?`« ${esc(x.name)} »`:`envoie ${esc(labL(x.src))}`;
+  const r=byDst[c],s=bySrc[c],n=x=>x.name?`« ${esc(x.name)} »`:`envoie ${esc(labGL(x.src))}`;
   let t=`<b>${esc(labL(c))}</b> : `;
-  if(r&&r.src!==r.dst)t+=`${n(r)}, avant sur ${esc(labL(r.src))}`;
+  if(r&&r.src!==r.dst)t+=`${n(r)}, avant sur ${esc(labGL(r.src))}`;
   else if(r)t+=r.name?`« ${esc(r.name)} », reste en place`:'reste en place';
   else if(s)t+=`libérée, ${s.name?`« ${esc(s.name)} »`:'sa fonction'} part sur ${esc(labL(s.dst))}`;
   else t+='libre';
@@ -317,7 +326,7 @@ function renderSide(){
   let h='';
   if(S.mode==='auto'){
     h=`<h2>Proposition automatique</h2>
-    <p>${['KeyW','KeyA','KeyS','KeyD'].map(c=>lab(c)).join('')} devient <span class="kc mv">${esc(cl)}</span> : la même forme, posée sous l'index, le majeur et l'annulaire droits.</p>
+    <p>${['KeyW','KeyA','KeyS','KeyD'].map(c=>labG(c)).join('')} devient <span class="kc mv">${esc(cl)}</span> : la même forme, posée sous l'index, le majeur et l'annulaire droits.</p>
     <p class="mute">Le reste est placé en miroir autour : ce que faisait l'auriculaire gauche (Maj, Ctrl, Tab, Verr.) revient à l'auriculaire droit, l'index garde ses voisins, le pouce garde Espace.</p>
     <button class="btn" data-go="move">Partir de mes propres touches</button>`;
   }else if(S.mode==='move'){
@@ -334,6 +343,7 @@ function renderSide(){
     <label class="opt"><input type="checkbox" id="opt-mods" ${S.mods?'checked':''}><span>Inverser aussi Maj et Ctrl gauche / droite</span></label>
     <p class="mute">Pour écrire du texte, ce mode oblige à réapprendre la frappe : réservez-le au jeu (ligne #HotIf du script).</p>`;
   }
+  if(jeuQ())h+=`<p class="mute"><b>Jeu en QWERTY :</b> le tableau donne les touches du jeu en QWERTY (${['KeyW','KeyA','KeyS','KeyD'].map(labG).join(' ')}…). Sinistra envoie au jeu les lettres qu'il attend, même si votre clavier est en AZERTY.</p>`;
   h+=`<div class="legend"><span><i style="background:var(--mv)"></i>Déplacement</span><span><i style="background:var(--act)"></i>Action déplacée</span>${S.mode==='mirror'?'<span><i style="background:#b9c8ff"></i>Touche échangée</span>':'<span><i style="border:2px solid #6b7180"></i>Ancienne touche libérée</span>'}</div>
   <div class="row"><button class="btn" id="undo" ${U.length?'':'disabled'}>Annuler</button><button class="btn" id="reset">Réinitialiser</button></div>`;
   $('#side').innerHTML=h;
@@ -348,11 +358,11 @@ function renderTable(){
   const moved=R.filter(r=>r.src!==r.dst).length;
   $('#tbl').innerHTML=`<h2>Vos actions · ${moved} touches déplacées</h2>
   <p class="mute">Renommez les actions selon votre jeu, décochez celles qui ne servent pas. Exemple de jeu de tir, à adapter.</p>
-  <table><thead><tr><th style="width:44px"><span class="sr">Actif</span></th><th>Action</th><th>Avant</th><th>Après</th><th style="width:44px"><span class="sr">Retirer</span></th></tr></thead><tbody>
+  <table><thead><tr><th style="width:44px"><span class="sr">Actif</span></th><th>Action</th><th>${jeuQ()?'Touche du jeu (QWERTY)':'Avant'}</th><th>Après</th><th style="width:44px"><span class="sr">Retirer</span></th></tr></thead><tbody>
   ${S.acts.map((a,i)=>{const r=bySrc[a.src],mv=MVS.includes(a.src);return `<tr class="${a.on?'':'off'} ${sel===a.src?'cur':''}">
     <td><input type="checkbox" data-on="${i}" aria-label="Activer ${esc(a.name)}" ${a.on?'checked':''} ${mv?'disabled':''}></td>
     <td><input type="text" id="act-${i}" data-name="${i}" value="${esc(a.name)}" placeholder="${esc('Touche '+labL(a.src))}" aria-label="Nom de l'action"></td>
-    <td>${kc(a.src)}</td><td>${r&&a.on?kc(r.dst,mv?'mv':'act'):'<span class="mute">—</span>'}</td>
+    <td>${kcG(a.src)}</td><td>${r&&a.on?kc(r.dst,mv?'mv':'act'):'<span class="mute">—</span>'}</td>
     <td>${ACT_DEF.has(a.src)?'':`<button class="btn mini" data-del="${i}" aria-label="Retirer ${esc(labL(a.src))}" title="Retirer">✕</button>`}</td></tr>`;}).join('')}
   </tbody></table>
   ${(()=>{const av=addable(),added=S.acts.filter(a=>!ACT_DEF.has(a.src)).length,lost=S.acts.filter(a=>a.on&&!bySrc[a.src]).length;
@@ -363,16 +373,18 @@ function renderTable(){
 }
 
 function exportText(){
-  const rows=R.filter(r=>r.src!==r.dst),mode={auto:'proposition auto',move:'touches choisies',mirror:'miroir complet'}[S.mode];
-  const cmt=r=>`${r.name?r.name+' : ':''}${labL(r.dst)} envoie ${labL(r.src)}`;
-  if(S.fmt==='ahk')return [`#Requires AutoHotkey v2.0`,`; Clavier gaucher, ${mode} (${S.layout.toUpperCase()})`,`; Appuyer sur la nouvelle touche envoie l'ancienne : le jeu n'y voit que du feu.`,`; #HotIf WinActive("ahk_exe VotreJeu.exe")  ; décommentez pour limiter au jeu`,'',...rows.map(r=>`SC${SC[r.dst]}::SC${SC[r.src]}  ; ${cmt(r)}`)].join('\n');
-  return JSON.stringify({disposition:S.layout,mode:S.mode,remappage:rows.map(r=>({action:r.name||null,nouvelle_touche:r.dst,envoie:r.src,libelle:`${labL(r.dst)} → ${labL(r.src)}`}))},null,2);
+  // Touche envoyée = touche du jeu, traduite si le jeu est en QWERTY ; les lignes sans effet sont retirées.
+  const rows=R.map(r=>({...r,send:sendOf(r.src)})).filter(r=>r.send!==r.dst),mode={auto:'proposition auto',move:'touches choisies',mirror:'miroir complet'}[S.mode];
+  const cmt=r=>`${r.name?r.name+' : ':''}${labL(r.dst)} envoie ${labGL(r.src)}`;
+  if(S.fmt==='ahk')return [`#Requires AutoHotkey v2.0`,`; Clavier gaucher, ${mode} (${S.layout.toUpperCase()}${jeuQ()?', jeu en QWERTY':''})`,`; Appuyer sur la nouvelle touche envoie l'ancienne : le jeu n'y voit que du feu.`,`; #HotIf WinActive("ahk_exe VotreJeu.exe")  ; décommentez pour limiter au jeu`,'',...rows.map(r=>`SC${SC[r.dst]}::SC${SC[r.send]}  ; ${cmt(r)}`)].join('\n');
+  return JSON.stringify({disposition:S.layout,mode:S.mode,remappage:rows.map(r=>({action:r.name||null,nouvelle_touche:r.dst,envoie:r.send,libelle:`${labL(r.dst)} → ${labGL(r.src)}`}))},null,2);
 }
 
 function render(){
   R=compute();byDst={};bySrc={};R.forEach(r=>{byDst[r.dst]=r;bySrc[r.src]=r;});
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
   document.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===S.layout));
+  $('#jeu-opt').hidden=S.layout!=='azerty';$('#opt-jeu').checked=S.jeu==='qwerty';
   document.querySelectorAll('[data-fmt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fmt===S.fmt));
   renderKb();renderInfo();renderSide();renderTable();$('#out').textContent=exportText();
 }
@@ -420,7 +432,7 @@ document.addEventListener('click',e=>{
   else if(t.id==='add-all'){sel=null;addKeys(addable());}
   else if(t.id==='add-clear'){sel=null;commit(()=>{S.acts=S.acts.filter(a=>ACT_DEF.has(a.src));for(const k of Object.keys(S.ov))if(!ACT_DEF.has(k))delete S.ov[k];});}
   else if(t.id==='undo'&&U.length){S=JSON.parse(U.pop());sel=null;save();render();}
-  else if(t.id==='reset'){const m=S.mode,l=S.layout;commit(()=>{S=Object.assign(def(),{mode:m,layout:l});});sel=null;}
+  else if(t.id==='reset'){const m=S.mode,l=S.layout,j=S.jeu;commit(()=>{S=Object.assign(def(),{mode:m,layout:l,jeu:j});});sel=null;}
   else if(t.id==='copy'){const txt=$('#out').textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{t.textContent='Copié';setTimeout(()=>t.textContent='Copier',1500);}).catch(()=>{const r=document.createRange();r.selectNodeContents($('#out'));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent='Sélectionné : Ctrl+C';});}
 });
 document.addEventListener('change',e=>{
@@ -429,6 +441,7 @@ document.addEventListener('change',e=>{
   else if(t.id==='opt-mirror')commit(()=>{S.mirror=t.checked;S.ov={};});
   else if(t.id==='opt-keep')commit(()=>S.keep=t.checked);
   else if(t.id==='opt-mods')commit(()=>S.mods=t.checked);
+  else if(t.id==='opt-jeu')commit(()=>S.jeu=t.checked?'qwerty':'clavier');
 });
 document.addEventListener('input',e=>{const d=e.target.dataset;if(d.name){S.acts[+d.name].name=e.target.value;save();R=compute();byDst={};bySrc={};R.forEach(r=>{byDst[r.dst]=r;bySrc[r.src]=r;});$('#out').textContent=exportText();renderKb();}});
 $('#kb').addEventListener('mouseover',e=>{const k=e.target.closest('[data-k]');const c=k?k.dataset.k:null;if(c!==hov){hov=c;note='';renderKb();renderInfo();}});
@@ -519,7 +532,7 @@ function appInit(){
     else if(t.id==='prof-new'){cur=null;delArm=null;$('#prof-nom').value='';$('#prof-progs').value='';appWarn();appMsg('Nouveau profil : réglez le clavier, puis enregistrez.');appList();}
     else if(t.id==='prof-save'){
       const programmes=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);
-      inv('enregistrer_profil',{id:cur,nom:$('#prof-nom').value,programmes,disposition:S.layout,reglages:{mode:S.mode,move:S.move,mirror:S.mirror,keep:S.keep,mods:S.mods,acts:S.acts,ov:S.ov}})
+      inv('enregistrer_profil',{id:cur,nom:$('#prof-nom').value,programmes,disposition:S.layout,reglages:{mode:S.mode,move:S.move,mirror:S.mirror,keep:S.keep,mods:S.mods,acts:S.acts,ov:S.ov,jeu:S.jeu}})
         .then(id=>{cur=id;appMsg('Profil enregistré, actif immédiatement.');appList();}).catch(err=>appMsg(String(err),true));
     }
     else if(t.dataset.pload){const id=t.dataset.pload;inv('profil',{id}).then(p=>{
@@ -538,6 +551,7 @@ function start(d){
   S=Object.assign(def(),st&&Array.isArray(st.acts)?st:{});
   if(!LAY[S.layout])S.layout='azerty';
   if(!['ahk','json'].includes(S.fmt))S.fmt='ahk';
+  if(S.jeu!=='qwerty')S.jeu='clavier';
   render();
   const ro=new ResizeObserver(()=>renderKb());ro.observe($('#wrap'));
   appInit();
