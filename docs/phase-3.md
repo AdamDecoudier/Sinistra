@@ -12,7 +12,7 @@ Le code est dans [`app/src-tauri/`](../app/src-tauri). L'interface est la même 
 | Profils | « Enregistrer le profil » garde le réglage affiché, avec un nom et une liste de programmes (`MonJeu.exe`). Les profils se rouvrent, se modifient et se suppriment (suppression en deux clics, pour éviter les erreurs). |
 | Choix du profil | Comme en phase 2 : le premier profil qui cite le programme au premier plan, sinon le premier profil sans programme, sinon aucun. L'ordre est celui de création. |
 | Dernier programme | L'application affiche le dernier programme utilisé avant elle, avec un bouton « Ajouter » pour le mettre dans le profil : plus besoin de chercher le nom de l'exécutable. |
-| Barre d'état | Moteur actif ou coupé, programme au premier plan, profil appliqué, erreur éventuelle. |
+| Barre d'état | Remappage actif ou coupé, ou « Aucun profil enregistré » tant qu'il n'y a pas de profil. Indique le profil appliqué dans le dernier programme utilisé (« Dans notepad.exe : profil « Jeu » »), ou une erreur. |
 | Icône près de l'horloge | Clic gauche : ouvrir la fenêtre. Clic droit : couper ou réactiver le remappage, ouvrir, quitter. Fermer la fenêtre ne quitte pas l'application. |
 | Raccourci d'urgence | **Ctrl+Alt+F12**, comme en phase 2. La barre d'état et le menu de l'icône suivent. |
 | Fenêtre Sinistra | Jamais remappée : vous y tapez toujours normalement, même si un profil s'applique « partout ». |
@@ -54,7 +54,7 @@ Fermez d'abord `sinistra-cli` s'il tourne encore (deux remappages en même temps
 
 | # | Test | Comment | Attendu | Résultat |
 |---|---|---|---|---|
-| 1 | Installation | Lancer l'installeur | Sinistra s'installe et s'ouvre ; la barre d'état indique le moteur actif, sans profil | |
+| 1 | Installation | Lancer l'installeur | Sinistra s'installe et s'ouvre ; la barre d'état indique « Aucun profil enregistré : aucune touche n'est remappée » (point orange) | |
 | 2 | Rien par défaut | Taper `okml` dans le Bloc-notes | `okml` : aucun profil, touches normales | |
 | 3 | Profil partout | Proposition automatique, nom « Test », programmes vides, « Enregistrer le profil ». Taper `okml` dans le Bloc-notes | `zqds` | |
 | 4 | Fenêtre Sinistra | Taper dans le champ « Nom du profil » | Texte normal, jamais remappé | |
