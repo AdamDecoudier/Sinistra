@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier gaucher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, precise, workshop-bench calm
+   IDEA a mechanical keyboard on the bench, keycaps recoloured and re-routed for the right hand
+   PICTURE the whole keyboard drawn large: orange movement caps, blue action caps, arcs from old key to new key
+   COLOUR white / near-black ground, charcoal case band edge to edge, ivory caps, signal orange, cobalt blue
+   TYPE Barlow Semi Condensed 700 + Barlow (DIN-like keycap lettering)
+   LAYOUT title + mode switch, keyboard band full width, then settings | mapping table, then export; phone stacks, keyboard scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111216);--ink:light-dark(#15171c,#ecebe6);--mute:light-dark(#5c616d,#a0a5b0);--line:light-dark(#e2e0da,#2c2f36);--panel:light-dark(#f5f4f0,#1a1c21);--case:#1d2026;--cap:#ecebe6;--capink:#1b1d22;--mv:#ff5a1f;--act:#3d6bff;--mvl:light-dark(#ffe6db,#3d2015);--actl:light-dark(#e4eaff,#1c2647)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:'Barlow Semi Condensed',Barlow,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,4.6vw,50px);text-wrap:balance}
+h2{font-size:26px;margin-bottom:10px}
+p{margin:0 0 12px}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-end;justify-content:space-between;padding-bottom:22px}
+.top p{margin:8px 0 0;max-width:62ch;color:var(--mute)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+button{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid transparent;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border-color:var(--line);background:var(--bg)}
+.btn:hover,.seg button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.kbband{background:var(--case);padding:14px max(5vw,16px) 14px}
+#wrap{overflow-x:auto;overflow-y:hidden}
+#kb{position:relative;margin-inline:auto}
+#ar{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.k{position:absolute;padding:2px;cursor:pointer}
+.k>span{display:block;height:100%;border-radius:6px;background:var(--cap);color:var(--capink);font:600 14px/1.1 Barlow,sans-serif;padding:5px 6px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2);overflow:hidden;white-space:nowrap;transition:transform .12s}
+.k:hover>span{transform:translateY(1px)}
+.k.mv>span{background:var(--mv);color:#fff}
+.k.act>span{background:var(--act);color:#fff}
+.k.sw>span{background:#b9c8ff}
+.k.old>span{background:transparent;color:#c9ccd3;box-shadow:inset 0 0 0 2px #6b7180;border:0;background-image:repeating-linear-gradient(135deg,transparent 0 5px,rgba(255,255,255,.07) 5px 10px)}
+.k.dim>span{opacity:.55}
+.k.sel>span,.k.hot>span{box-shadow:0 0 0 3px #fff}
+.k.pk>span{box-shadow:0 0 0 3px var(--mv);animation:pk 1s ease-in-out infinite}
+@keyframes pk{50%{box-shadow:0 0 0 6px rgba(255,90,31,.35)}}
+#info{color:#d9dce2;margin:10px 0 0;min-height:1.55em;font-size:15px}
+#info b{color:#fff}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px 48px;align-items:start}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.mute{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kc{display:inline-block;min-width:2em;text-align:center;padding:1px 8px;border-radius:6px;background:var(--panel);border:1px solid var(--line);font-weight:600;white-space:nowrap}
+.kc.mv{background:var(--mvl);border-color:var(--mv)}
+.kc.act{background:var(--actl);border-color:var(--act)}
+.dpad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:260px;margin:4px 0 14px}
+.dpad button{border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:58px;line-height:1.15}
+.dpad button small{color:var(--mute);font-size:13px}
+.dpad button strong{font-size:18px}
+.dpad button[aria-pressed=true]{border:2px solid var(--mv);background:var(--mvl)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+label.opt{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;cursor:pointer}
+label.opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--act);flex:none}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 14px;font-size:14px}
+.legend i{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:14px;font-weight:600;color:var(--mute);padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:1px solid transparent;border-radius:6px;padding:6px 8px}
+td input[type=text]:hover{border-color:var(--line)}
+td input[type=checkbox]{width:20px;height:20px;accent-color:var(--act)}
+tr.off td{opacity:.45}
+tr.cur td{background:var(--actl)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.pairs div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.exp{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;max-height:420px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 32px;margin-top:20px}
+.tips p{font-size:15px}
+.tips b{display:block;font-size:16px}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){th,td{padding:5px 4px}.top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.k.pk>span{animation:none}.k>span{transition:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div>
+    <h1>Clavier gaucher</h1>
+    <p>Souris à gauche, main droite sur le clavier : l'outil déplace vos touches de jeu sous la main droite, en proposition automatique, autour de vos propres touches de déplacement, ou en miroir complet.</p>
+  </div>
+  <div class="ctl">
+    <div class="seg" id="modes" role="group" aria-label="Mode">
+      <button data-mode="auto">Proposition auto</button>
+      <button data-mode="move">Mes touches</button>
+      <button data-mode="mirror">Miroir complet</button>
+    </div>
+    <div class="seg" id="lays" role="group" aria-label="Disposition">
+      <button data-lay="azerty">AZERTY</button>
+      <button data-lay="qwerty">QWERTY</button>
+    </div>
+  </div>
+</header>
+<section class="kbband" aria-label="Clavier">
+  <div id="wrap"><div id="kb"></div></div>
+  <p id="info"></p>
+</section>
+<main class="band grid">
+  <aside class="panel" id="side"></aside>
+  <section id="tbl"></section>
+</main>
+<section class="band" style="padding-top:0">
+  <div class="exp">
+    <h2 style="margin:0">Exporter le remappage</h2>
+    <div class="row">
+      <div class="seg" role="group" aria-label="Format">
+        <button data-fmt="ahk">AutoHotkey v2</button>
+        <button data-fmt="keyd">keyd (Linux)</button>
+        <button data-fmt="json">JSON</button>
+      </div>
+      <button class="btn" id="copy">Copier</button>
+    </div>
+  </div>
+  <pre id="out"></pre>
+  <div class="tips">
+    <p><b>D'abord dans le jeu</b>Le tableau sert aussi de fiche : réassigner les touches dans les options du jeu est le plus sûr. Certains jeux compétitifs avec anti-triche n'aiment pas les outils de remappage.</p>
+    <p><b>Windows</b>Installez AutoHotkey v2, collez le script dans un fichier .ahk et lancez-le. Décommentez la ligne #HotIf pour que le remappage ne vale que dans votre jeu.</p>
+    <p><b>Linux</b>Collez la config keyd dans /etc/keyd/default.conf puis lancez sudo keyd reload. Sur macOS, reportez le JSON dans Karabiner-Elements.</p>
+  </div>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K=[],KM={};
+function row(y,x,list){for(const it of list){const [c,w=1,h=1]=Array.isArray(it)?it:[it];const k={c,x,y,w,h,cx:x+w/2,cy:y+h/2};K.push(k);KM[c]=k;x+=w;}}
+const L=s=>s.split(' ').map(ch=>'Key'+ch);
+const DIG='1234567890'.split('').map(d=>'Digit'+d);
+row(0,0,['Backquote',...DIG,'Minus','Equal',['Backspace',2]]);
+row(1,0,[['Tab',1.5],...L('Q W E R T Y U I O P'),'BracketLeft','BracketRight',['Enter',1.5,2]]);
+row(2,0,[['CapsLock',1.75],...L('A S D F G H J K L'),'Semicolon','Quote',['Backslash',.75]]);
+row(3,0,[['ShiftLeft',1.25],'IntlBackslash',...L('Z X C V B N M'),'Comma','Period','Slash',['ShiftRight',2.75]]);
+row(4,0,[['ControlLeft',1.25],['MetaLeft',1.25],['AltLeft',1.25],['Space',6.25],['AltRight',1.25],['MetaRight',1.25],['ContextMenu',1.25],['ControlRight',1.25]]);
+row(0,15.5,['Insert','Home','PageUp']);row(1,15.5,['Delete','End','PageDown']);row(3,16.5,['ArrowUp']);row(4,15.5,['ArrowLeft','ArrowDown','ArrowRight']);
+row(0,19,['NumLock','NumpadDivide','NumpadMultiply','NumpadSubtract']);row(1,19,['Numpad7','Numpad8','Numpad9',['NumpadAdd',1,2]]);row(2,19,['Numpad4','Numpad5','Numpad6']);row(3,19,['Numpad1','Numpad2','Numpad3',['NumpadEnter',1,2]]);row(4,19,[['Numpad0',2],'NumpadDecimal']);
+
+const NAMES={Backspace:'⌫',Tab:'Tab',Enter:'Entrée',CapsLock:'Verr.',ShiftLeft:'Maj',ShiftRight:'Maj',ControlLeft:'Ctrl',ControlRight:'Ctrl',MetaLeft:'Win',MetaRight:'Win',AltLeft:'Alt',AltRight:'Alt Gr',Space:'Espace',ContextMenu:'Menu',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Insert:'Inser',Home:'Début',PageUp:'Pg↑',Delete:'Suppr',End:'Fin',PageDown:'Pg↓',NumLock:'Num',NumpadDivide:'/',NumpadMultiply:'*',NumpadSubtract:'−',NumpadAdd:'+',NumpadEnter:'Entr',NumpadDecimal:'.'};
+const LAY={azerty:{Backquote:'²',Minus:')',Equal:'=',KeyQ:'A',KeyW:'Z',KeyA:'Q',KeyZ:'W',Semicolon:'M',KeyM:',',Comma:';',Period:':',Slash:'!',BracketLeft:'^',BracketRight:'$',Quote:'ù',Backslash:'*',IntlBackslash:'<'},
+  qwerty:{Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Backslash:'\\',Comma:',',Period:'.',Slash:'/',IntlBackslash:'\\'}};
+const SC={Backquote:'029',Minus:'00C',Equal:'00D',Backspace:'00E',Tab:'00F',BracketLeft:'01A',BracketRight:'01B',Enter:'01C',ControlLeft:'01D',Semicolon:'027',Quote:'028',ShiftLeft:'02A',Backslash:'02B',Comma:'033',Period:'034',Slash:'035',ShiftRight:'036',NumpadMultiply:'037',AltLeft:'038',Space:'039',CapsLock:'03A',NumLock:'145',NumpadDivide:'135',NumpadSubtract:'04A',NumpadAdd:'04E',NumpadDecimal:'053',IntlBackslash:'056',NumpadEnter:'11C',ControlRight:'11D',AltRight:'138',Home:'147',ArrowUp:'148',PageUp:'149',ArrowLeft:'14B',ArrowRight:'14D',End:'14F',ArrowDown:'150',PageDown:'151',Insert:'152',Delete:'153',MetaLeft:'15B',MetaRight:'15C',ContextMenu:'15D'};
+const hx=n=>n.toString(16).toUpperCase().padStart(3,'0');
+DIG.forEach((c,i)=>SC[c]=hx(i+2));
+[['QWERTYUIOP',0x10],['ASDFGHJKL',0x1E],['ZXCVBNM',0x2C]].forEach(([s,b])=>s.split('').forEach((ch,i)=>SC['Key'+ch]=hx(b+i)));
+Object.entries({7:0x47,8:0x48,9:0x49,4:0x4B,5:0x4C,6:0x4D,1:0x4F,2:0x50,3:0x51,0:0x52}).forEach(([d,v])=>SC['Numpad'+d]=hx(v));
+const KD={Backquote:'grave',Minus:'minus',Equal:'equal',Backspace:'backspace',Tab:'tab',BracketLeft:'leftbrace',BracketRight:'rightbrace',Enter:'enter',ControlLeft:'leftcontrol',Semicolon:'semicolon',Quote:'apostrophe',ShiftLeft:'leftshift',Backslash:'backslash',Comma:'comma',Period:'dot',Slash:'slash',ShiftRight:'rightshift',AltLeft:'leftalt',Space:'space',CapsLock:'capslock',IntlBackslash:'102nd',ControlRight:'rightcontrol',AltRight:'rightalt',MetaLeft:'leftmeta',MetaRight:'rightmeta',ContextMenu:'compose',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Insert:'insert',Delete:'delete',Home:'home',End:'end',PageUp:'pageup',PageDown:'pagedown',NumLock:'numlock',NumpadDivide:'kpslash',NumpadMultiply:'kpasterisk',NumpadSubtract:'kpminus',NumpadAdd:'kpplus',NumpadEnter:'kpenter',NumpadDecimal:'kpdot'};
+const kd=c=>KD[c]??(c.startsWith('Key')?c.slice(3).toLowerCase():c.startsWith('Digit')?c.slice(5):'kp'+c.slice(6));
+
+const ACT0=[['KeyW','Avancer'],['KeyA','Aller à gauche'],['KeyS','Reculer'],['KeyD','Aller à droite'],['Space','Sauter'],['ShiftLeft','Courir'],['ControlLeft',"S'accroupir"],['KeyE','Interagir'],['KeyR','Recharger'],['KeyQ','Capacité 1'],['KeyF','Capacité 2'],['KeyC','Glissade'],['KeyG','Grenade'],['KeyV','Mêlée'],['KeyX','Marqueur (ping)'],['KeyZ','Émote'],['KeyT','Chat'],['KeyB','Boutique'],['Tab','Carte / scores'],['CapsLock','Micro (push-to-talk)'],['Digit1','Arme 1'],['Digit2','Arme 2'],['Digit3','Arme 3'],['Digit4','Objet 4'],['Digit5','Objet 5'],['AltLeft','Marcher']];
+const DIRS=['up','left','down','right'],DIRN={up:'Haut',left:'Gauche',down:'Bas',right:'Droite'};
+const SRC_MV={up:'KeyW',left:'KeyA',down:'KeyS',right:'KeyD'},MVS=Object.values(SRC_MV);
+const PRESETS={oklm:{m:{up:'KeyO',left:'KeyK',down:'KeyL',right:'Semicolon'}},ijkl:{m:{up:'KeyI',left:'KeyJ',down:'KeyK',right:'KeyL'}},arrows:{n:'Flèches',m:{up:'ArrowUp',left:'ArrowLeft',down:'ArrowDown',right:'ArrowRight'}},pad:{n:'Pavé 8 4 5 6',m:{up:'Numpad8',left:'Numpad4',down:'Numpad5',right:'Numpad6'}}};
+const MROWS=[DIG,L('Q W E R T Y U I O P'),[...L('A S D F G H J K L'),'Semicolon'],[...L('Z X C V B N M'),'Comma','Period','Slash']];
+const BAN=new Set(['MetaLeft','MetaRight','NumLock']);
+const MOD=new Set(['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight']);
+const STORE='clavier-gaucher-v1';
+const def=()=>({mode:'auto',layout:'azerty',move:{...PRESETS.ijkl.m},mirror:true,keep:true,mods:true,acts:ACT0.map(([src,name])=>({src,name,on:true})),ov:{},fmt:'ahk'});
+let S,pick=null,sel=null,hov=null,note='';const U=[];
+
+const lab=c=>LAY[S.layout][c]??NAMES[c]??(c.startsWith('Key')?c.slice(3):c.startsWith('Digit')?c.slice(5):c.startsWith('Numpad')?c.slice(6):c);
+const labL=c=>{let t=lab(c);if(c.startsWith('Numpad'))t='Pavé '+t;else if(MOD.has(c)||/^(Control|Meta)/.test(c))t+=c.endsWith('Right')?' (droite)':' (gauche)';return t;};
+const kc=(c,cls='')=>`<span class="kc ${cls}">${esc(labL(c))}</span>`;
+const centre=l=>({x:l.reduce((s,c)=>s+KM[c].cx,0)/l.length,y:l.reduce((s,c)=>s+KM[c].cy,0)/l.length});
+const target=()=>S.mode==='auto'?PRESETS.oklm.m:S.move;
+
+function compute(){
+  const out=[];
+  if(S.mode==='mirror'){
+    const nm=Object.fromEntries(S.acts.filter(a=>a.on).map(a=>[a.src,a.name]));
+    const pairs=[];MROWS.forEach(r=>r.forEach((c,i)=>pairs.push([c,r[r.length-1-i]])));
+    if(S.mods)[['ShiftLeft','ShiftRight'],['ControlLeft','ControlRight']].forEach(([a,b])=>pairs.push([a,b],[b,a]));
+    pairs.forEach(([a,b])=>out.push({src:a,dst:b,name:nm[a]||'',mv:MVS.includes(a)}));
+    return out;
+  }
+  const tm=target(),used=new Set(),res={};
+  DIRS.forEach(d=>{const a=S.acts.find(x=>x.src===SRC_MV[d]);out.push({src:SRC_MV[d],dst:tm[d],name:a?a.name:DIRN[d],mv:true});used.add(tm[d]);});
+  const rest=S.acts.filter(a=>a.on&&!MVS.includes(a.src));
+  const mir=S.mode==='auto'||S.mirror,keep=S.mode==='auto'||S.keep;
+  if(keep&&!S.ov.Space&&rest.some(a=>a.src==='Space')&&!used.has('Space')){res.Space='Space';used.add('Space');}
+  rest.forEach(a=>{const t=S.ov[a.src];if(t&&!res[a.src]&&!used.has(t)&&KM[t]){res[a.src]=t;used.add(t);}});
+  const cs=centre(MVS),ct=centre(DIRS.map(d=>tm[d]));
+  const dd=c=>Math.hypot(KM[c].cx-cs.x,KM[c].cy-cs.y);
+  rest.filter(a=>!res[a.src]).sort((a,b)=>dd(a.src)-dd(b.src)).forEach(a=>{
+    const k=KM[a.src],dx=k.cx-cs.x,dy=k.cy-cs.y,wx=ct.x+(mir?-dx:dx),wy=ct.y+dy;let best=null,bc=1e9;
+    for(const q of K){if(used.has(q.c)||BAN.has(q.c))continue;let c=Math.hypot(q.cx-wx,(q.cy-wy)*1.3);
+      if(MOD.has(q.c)&&MOD.has(a.src))c-=1.2;else if(MOD.has(q.c)!==MOD.has(a.src))c+=.4;
+      if(c<bc){bc=c;best=q.c;}}
+    if(best){res[a.src]=best;used.add(best);}
+  });
+  rest.forEach(a=>{if(res[a.src])out.push({src:a.src,dst:res[a.src],name:a.name,mv:false});});
+  return out;
+}
+
+function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
+function commit(fn){U.push(JSON.stringify(S));if(U.length>60)U.shift();fn();save();render();}
+let R=[],byDst={},bySrc={};
+
+function renderKb(){
+  const wrap=$('#wrap'),kb=$('#kb'),u=Math.max(30,Math.min(54,Math.floor(wrap.clientWidth/23))),top=.9*u;
+  kb.style.width=23*u+'px';kb.style.height=5*u+top+'px';
+  const tm=target(),focus=hov&&(byDst[hov]||bySrc[hov]);
+  const keys=K.map(k=>{
+    const r=byDst[k.c],s=bySrc[k.c];let cls='k';
+    if(S.mode==='mirror'){if(r&&r.src!==r.dst)cls+=r.mv?' mv':r.name?' act':' sw';}
+    else if(r)cls+=r.mv?' mv':' act';else if(s&&s.dst!==k.c)cls+=' old';
+    if(sel&&r&&r.src===sel)cls+=' sel';
+    if(pick&&S.mode==='move'&&tm[pick]===k.c)cls+=' pk';
+    if(focus&&(k.c===focus.src||k.c===focus.dst))cls+=' hot';
+    const tip=r&&r.name?`${labL(k.c)} : ${r.name}`:labL(k.c);
+    return `<div class="${cls}" data-k="${k.c}" title="${esc(tip)}" style="left:${k.x*u}px;top:${k.y*u+top}px;width:${k.w*u}px;height:${k.h*u}px"><span>${esc(lab(k.c))}</span></div>`;
+  }).join('');
+  const P=c=>[KM[c].cx*u,KM[c].cy*u+top];
+  const arcs=R.filter(r=>r.src!==r.dst&&(S.mode!=='mirror'||KM[r.src].cx<KM[r.dst].cx)).map(r=>{
+    const [x1,y1]=P(r.src),[x2,y2]=P(r.dst),dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1;
+    let nx=-dy/d,ny=dx/d;if(ny>0){nx=-nx;ny=-ny;}
+    const lift=Math.min(1.6*u,.25*d),cx=(x1+x2)/2+nx*lift,cy=(y1+y2)/2+ny*lift;
+    const tx=x2-cx,ty=y2-cy,tl=Math.hypot(tx,ty)||1,ex=x2-tx/tl*.3*u,ey=y2-ty/tl*.3*u;
+    const on=focus?(focus.src===r.src):1,col=r.mv?'mv':'act';
+    const op=focus?(on?1:.15):(r.mv?.95:S.mode==='mirror'?.4:.6);
+    const sx=S.mode==='mirror'?x1+(cx-x1)/Math.hypot(cx-x1,cy-y1)*.3*u:x1,sy=S.mode==='mirror'?y1+(cy-y1)/Math.hypot(cx-x1,cy-y1)*.3*u:y1;
+    return `<path d="M${sx},${sy}Q${cx},${cy} ${ex},${ey}" fill="none" class="${col}" stroke-width="${on&&focus?3:2}" opacity="${op}" marker-end="url(#h${col})" ${S.mode==='mirror'?`marker-start="url(#h${col})"`:''}/>${S.mode==='mirror'?'':`<circle cx="${x1}" cy="${y1}" r="3.5" class="${col}d" opacity="${op}"/>`}`;
+  }).join('');
+  kb.innerHTML=keys+`<svg id="ar" width="${23*u}" height="${5*u+top}"><defs>
+    <marker id="hmv" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff7a45"/></marker>
+    <marker id="hact" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#9fb4ff"/></marker></defs>
+    <style>.mv{stroke:#ff7a45}.act{stroke:#9fb4ff}.mvd{fill:#ff7a45}.actd{fill:#9fb4ff}</style>${arcs}</svg>`;
+}
+
+function describe(c){
+  const r=byDst[c],s=bySrc[c],n=x=>x.name?`« ${esc(x.name)} »`:`envoie ${esc(labL(x.src))}`;
+  let t=`<b>${esc(labL(c))}</b> : `;
+  if(r&&r.src!==r.dst)t+=`${n(r)}, avant sur ${esc(labL(r.src))}`;
+  else if(r)t+=r.name?`« ${esc(r.name)} », reste en place`:'reste en place';
+  else if(s)t+=`libérée, ${s.name?`« ${esc(s.name)} »`:'sa fonction'} part sur ${esc(labL(s.dst))}`;
+  else t+='libre';
+  return t;
+}
+function renderInfo(){
+  let t=note;
+  if(!t&&hov&&KM[hov])t=describe(hov);
+  if(!t&&sel){const r=bySrc[sel];t=`« ${esc(r?r.name:'')} » sélectionnée : cliquez la touche où la poser (échange si elle est prise).`;}
+  if(!t&&pick&&S.mode==='move')t=`Choisissez la touche <b>${DIRN[pick]}</b> : cliquez-la ou appuyez dessus.`;
+  if(!t)t=S.mode==='mirror'?'Survolez une touche pour voir son échange.':'Survolez une touche pour le détail. Cliquez une touche bleue, puis une autre, pour la déplacer.';
+  $('#info').innerHTML=t;
+}
+
+function renderSide(){
+  const tm=target(),cl=DIRS.map(d=>lab(tm[d])).join(' ');
+  let h='';
+  if(S.mode==='auto'){
+    h=`<h2>Proposition automatique</h2>
+    <p>${['KeyW','KeyA','KeyS','KeyD'].map(c=>lab(c)).join('')} devient <span class="kc mv">${esc(cl)}</span> : la même forme, posée sous l'index, le majeur et l'annulaire droits.</p>
+    <p class="mute">Le reste est placé en miroir autour : ce que faisait l'auriculaire gauche (Maj, Ctrl, Tab, Verr.) revient à l'auriculaire droit, l'index garde ses voisins, le pouce garde Espace.</p>
+    <button class="btn" data-go="move">Partir de mes propres touches</button>`;
+  }else if(S.mode==='move'){
+    const slot=d=>`<button data-slot="${d}" aria-pressed="${pick===d}" style="grid-column:${{up:2,left:1,down:2,right:3}[d]};grid-row:${d==='up'?1:2}"><small>${DIRN[d]}</small><strong>${esc(lab(S.move[d]))}</strong></button>`;
+    h=`<h2>Mes touches de déplacement</h2>
+    <p class="mute">Cliquez un sens, puis la touche voulue sur le clavier ou sur votre vrai clavier.</p>
+    <div class="dpad">${DIRS.map(slot).join('')}</div>
+    <div class="chips">${Object.entries(PRESETS).map(([id,p])=>`<button class="btn" data-pre="${id}">${esc(p.n||DIRS.map(d=>lab(p.m[d])).join(''))}</button>`).join('')}</div>
+    <label class="opt"><input type="checkbox" id="opt-mirror" ${S.mirror?'checked':''}><span>Placer les actions en miroir (main droite). Décochez pour une simple translation.</span></label>
+    <label class="opt"><input type="checkbox" id="opt-keep" ${S.keep?'checked':''}><span>Garder Espace sous le pouce</span></label>`;
+  }else{
+    h=`<h2>Miroir complet</h2>
+    <p>Chaque rangée est retournée autour du centre : ${[['KeyQ','KeyP'],['KeyA','Semicolon'],['KeyZ','Slash'],['Digit1','Digit0']].map(([a,b])=>`${kc(a)} ↔ ${kc(b)}`).join(', ')}. Chaque raccourci pensé pour la main gauche tombe sous le même doigt de la main droite.</p>
+    <label class="opt"><input type="checkbox" id="opt-mods" ${S.mods?'checked':''}><span>Inverser aussi Maj et Ctrl gauche / droite</span></label>
+    <p class="mute">Pour écrire du texte, ce mode oblige à réapprendre la frappe : réservez-le au jeu (ligne #HotIf du script).</p>`;
+  }
+  h+=`<div class="legend"><span><i style="background:var(--mv)"></i>Déplacement</span><span><i style="background:var(--act)"></i>Action déplacée</span>${S.mode==='mirror'?'<span><i style="background:#b9c8ff"></i>Touche échangée</span>':'<span><i style="border:2px solid #6b7180"></i>Ancienne touche libérée</span>'}</div>
+  <div class="row"><button class="btn" id="undo" ${U.length?'':'disabled'}>Annuler</button><button class="btn" id="reset">Réinitialiser</button></div>`;
+  $('#side').innerHTML=h;
+}
+
+function renderTable(){
+  if(S.mode==='mirror'){
+    const ps=R.filter(r=>KM[r.src].cx<KM[r.dst].cx);
+    $('#tbl').innerHTML=`<h2>${ps.length} paires échangées</h2><div class="pairs">${ps.map(r=>`<div>${kc(r.src,r.mv?'mv':r.name?'act':'')} ↔ ${kc(r.dst,bySrc[r.dst]&&bySrc[r.dst].name?'act':'')}</div>`).join('')}</div>`;
+    return;
+  }
+  const moved=R.filter(r=>r.src!==r.dst).length;
+  $('#tbl').innerHTML=`<h2>Vos actions · ${moved} touches déplacées</h2>
+  <p class="mute">Renommez les actions selon votre jeu, décochez celles qui ne servent pas. Exemple de jeu de tir, à adapter.</p>
+  <table><thead><tr><th style="width:44px"><span class="sr">Actif</span></th><th>Action</th><th>Avant</th><th>Après</th></tr></thead><tbody>
+  ${S.acts.map((a,i)=>{const r=bySrc[a.src],mv=MVS.includes(a.src);return `<tr class="${a.on?'':'off'} ${sel===a.src?'cur':''}">
+    <td><input type="checkbox" data-on="${i}" aria-label="Activer ${esc(a.name)}" ${a.on?'checked':''} ${mv?'disabled':''}></td>
+    <td><input type="text" id="act-${i}" data-name="${i}" value="${esc(a.name)}" aria-label="Nom de l'action"></td>
+    <td>${kc(a.src)}</td><td>${r&&a.on?kc(r.dst,mv?'mv':'act'):'<span class="mute">—</span>'}</td></tr>`;}).join('')}
+  </tbody></table>`;
+}
+
+function exportText(){
+  const rows=R.filter(r=>r.src!==r.dst),mode={auto:'proposition auto',move:'touches choisies',mirror:'miroir complet'}[S.mode];
+  const cmt=r=>`${r.name?r.name+' : ':''}${labL(r.dst)} envoie ${labL(r.src)}`;
+  if(S.fmt==='ahk')return [`#Requires AutoHotkey v2.0`,`; Clavier gaucher, ${mode} (${S.layout.toUpperCase()})`,`; Appuyer sur la nouvelle touche envoie l'ancienne : le jeu n'y voit que du feu.`,`; #HotIf WinActive("ahk_exe VotreJeu.exe")  ; décommentez pour limiter au jeu`,'',...rows.map(r=>`SC${SC[r.dst]}::SC${SC[r.src]}  ; ${cmt(r)}`)].join('\n');
+  if(S.fmt==='keyd')return [`# Clavier gaucher, ${mode} (${S.layout.toUpperCase()})`,'[ids]','*','','[main]',...rows.map(r=>`${kd(r.dst)} = ${kd(r.src)}  # ${cmt(r)}`)].join('\n');
+  return JSON.stringify({disposition:S.layout,mode:S.mode,remappage:rows.map(r=>({action:r.name||null,nouvelle_touche:r.dst,envoie:r.src,libelle:`${labL(r.dst)} → ${labL(r.src)}`}))},null,2);
+}
+
+function render(){
+  R=compute();byDst={};bySrc={};R.forEach(r=>{byDst[r.dst]=r;bySrc[r.src]=r;});
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+  document.querySelectorAll('[data-lay]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lay===S.layout));
+  document.querySelectorAll('[data-fmt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fmt===S.fmt));
+  renderKb();renderInfo();renderSide();renderTable();$('#out').textContent=exportText();
+}
+
+function setPick(c){
+  const i=DIRS.indexOf(pick),p=pick;
+  pick=DIRS[i+1]||null;
+  commit(()=>{const o=DIRS.find(d=>d!==p&&S.move[d]===c);if(o)S.move[o]=S.move[p];S.move[p]=c;S.ov={};});
+}
+function keyClick(c){
+  note='';
+  if(S.mode==='move'&&pick){if(BAN.has(c)){note='Évitez les touches Windows et Verr. num.';renderInfo();return;}setPick(c);return;}
+  if(S.mode==='mirror'){hov=c;render();return;}
+  const at=byDst[c];
+  if(!sel){if(at&&!at.mv)sel=at.src;else if(at)note='Les touches de déplacement se règlent dans « Mes touches ».';else note=describe(c);render();return;}
+  if(at&&at.src===sel){sel=null;render();return;}
+  if((at&&at.mv)||BAN.has(c)){note='Cette touche n\'est pas disponible.';renderInfo();return;}
+  const cur=bySrc[sel],s=sel;sel=null;
+  commit(()=>{S.ov[s]=c;if(at)S.ov[at.src]=cur.dst;});
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-k]');if(!t)return;const d=t.dataset;
+  if(d.k)return keyClick(d.k);
+  note='';
+  if(d.mode&&d.mode!==S.mode){sel=null;pick=null;commit(()=>{S.mode=d.mode;S.ov={};});}
+  else if(d.go){sel=null;commit(()=>{S.mode='move';S.move={...PRESETS.oklm.m};S.ov={};});}
+  else if(d.lay)commit(()=>S.layout=d.lay);
+  else if(d.fmt)commit(()=>S.fmt=d.fmt);
+  else if(d.slot){pick=pick===d.slot?null:d.slot;sel=null;render();}
+  else if(d.pre){pick=null;commit(()=>{S.move={...PRESETS[d.pre].m};S.ov={};});}
+  else if(t.id==='undo'&&U.length){S=JSON.parse(U.pop());sel=null;save();render();}
+  else if(t.id==='reset'){const m=S.mode,l=S.layout;commit(()=>{S=Object.assign(def(),{mode:m,layout:l});});sel=null;}
+  else if(t.id==='copy'){const txt=$('#out').textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{t.textContent='Copié';setTimeout(()=>t.textContent='Copier',1500);}).catch(()=>{const r=document.createRange();r.selectNodeContents($('#out'));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent='Sélectionné : Ctrl+C';});}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.on)commit(()=>S.acts[+d.on].on=t.checked);
+  else if(t.id==='opt-mirror')commit(()=>{S.mirror=t.checked;S.ov={};});
+  else if(t.id==='opt-keep')commit(()=>S.keep=t.checked);
+  else if(t.id==='opt-mods')commit(()=>S.mods=t.checked);
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.name){S.acts[+d.name].name=e.target.value;save();R=compute();byDst={};bySrc={};R.forEach(r=>{byDst[r.dst]=r;bySrc[r.src]=r;});$('#out').textContent=exportText();renderKb();}});
+$('#kb').addEventListener('mouseover',e=>{const k=e.target.closest('[data-k]');const c=k?k.dataset.k:null;if(c!==hov){hov=c;note='';renderKb();renderInfo();}});
+$('#kb').addEventListener('mouseleave',()=>{hov=null;renderKb();renderInfo();});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input'))return;
+  if(S.mode==='move'&&pick&&KM[e.code]&&!BAN.has(e.code)){e.preventDefault();setPick(e.code);}
+  else if(e.key==='Escape'){sel=null;pick=null;note='';render();}
+});
+
+function start(d){
+  let st=d&&d.S;
+  if(!st){try{st=JSON.parse(localStorage.getItem(STORE))}catch(e){}}
+  S=Object.assign(def(),st&&Array.isArray(st.acts)?st:{});
+  if(!LAY[S.layout])S.layout='azerty';
+  render();
+  const ro=new ResizeObserver(()=>renderKb());ro.observe($('#wrap'));
+}
+window.claude?.hot?.snapshot?.(()=>({S}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
