@@ -31,6 +31,7 @@ Une application Windows installable. Elle propose le remappage comme l'outil web
 ```
 sinistra/
 ├─ web/                     # outil web actuel, conservé (aperçu en ligne, export AutoHotkey)
+├─ prototype/               # phase 0 : prototype console du moteur (voir phase-0.md)
 ├─ crates/
 │  ├─ sinistra-core/        # modèle du clavier, algorithme, profils, sans accès au système
 │  └─ sinistra-engine/      # moteur clavier Windows
@@ -64,7 +65,7 @@ Chaque étape fait l'objet d'au moins une pull request vers `main`.
 
 | Phase | Contenu | Livrable | Durée estimée* |
 |---|---|---|---|
-| **0. Prototype du moteur** | Petit programme Rust en console : hook et `SendInput`, remappage O → Z, raccourci d'urgence, mesure du délai ajouté. Tests sur la grille ci-dessous. | Preuve que la méthode marche, résultats des tests dans `docs/` | 1 semaine |
+| **0. Prototype du moteur** | Petit programme Rust en console : hook et `SendInput`, remappage O → Z, raccourci d'urgence, mesure du délai ajouté. Tests sur la grille ci-dessous. | Preuve que la méthode marche, résultats des tests dans [phase-0.md](phase-0.md) | 1 semaine |
 | **1. Bibliothèque commune** | Traduire en Rust le modèle du clavier et l'algorithme de `compute()` ([algorithme.md](algorithme.md)). Format de profil versionné. Tests qui comparent le résultat Rust à celui de l'outil web pour tous les modes et préréglages. | `sinistra-core` testé | 1 à 2 semaines |
 | **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, détection des programmes en administrateur, changement de profil selon la fenêtre active. | `sinistra-engine` | 2 semaines |
 | **3. Application v0.1** | Interface Tauri reprise de l'outil web, profils, icône, démarrage avec Windows, installeur NSIS. | Première version installable | 2 à 3 semaines |

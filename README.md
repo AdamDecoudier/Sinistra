@@ -25,6 +25,7 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 - [docs/export.md](docs/export.md) : les formats AutoHotkey v2 et JSON, et comment utiliser le script.
 - [docs/architecture.md](docs/architecture.md) : l'organisation du code de `web/index.html` et les pistes d'évolution.
 - [docs/plan-application.md](docs/plan-application.md) : le plan de l'application Windows (Tauri).
+- [docs/phase-0.md](docs/phase-0.md) : le prototype du moteur clavier (`prototype/`), comment le récupérer et les tests à faire.
 
 ## Démarrage rapide
 
