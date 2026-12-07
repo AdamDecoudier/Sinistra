@@ -66,10 +66,12 @@ Chaque étape fait l'objet d'au moins une pull request vers `main`.
 | Phase | Contenu | Livrable | Durée estimée* |
 |---|---|---|---|
 | **0. Prototype du moteur** | Petit programme Rust en console : hook et `SendInput`, remappage O → Z, raccourci d'urgence, mesure du délai ajouté. Tests sur la grille ci-dessous. | Preuve que la méthode marche, résultats des tests dans [phase-0.md](phase-0.md) | 1 semaine |
-| **1. Bibliothèque commune** | Traduire en Rust le modèle du clavier et l'algorithme de `compute()` ([algorithme.md](algorithme.md)). Format de profil versionné. Tests qui comparent le résultat Rust à celui de l'outil web pour tous les modes et préréglages. | `sinistra-core` testé | 1 à 2 semaines |
+| **1. Bibliothèque commune** | Traduire en Rust le modèle du clavier et l'algorithme de `compute()` ([algorithme.md](algorithme.md)). Format de profil versionné. Tests qui comparent le résultat Rust à celui de l'outil web pour tous les modes et préréglages. | `sinistra-core` testé, voir [phase-1.md](phase-1.md) | 1 à 2 semaines |
 | **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, détection des programmes en administrateur, changement de profil selon la fenêtre active. | `sinistra-engine` | 2 semaines |
 | **3. Application v0.1** | Interface Tauri reprise de l'outil web, profils, icône, démarrage avec Windows, installeur NSIS. | Première version installable | 2 à 3 semaines |
 | **4. Publication v1.0** | Compilation automatique sur GitHub Actions, publication sur GitHub Releases avec empreinte SHA-256, mises à jour automatiques, guide d'installation (avec l'avertissement SmartScreen), demande à SignPath Foundation (facultatif). | Version 1.0 publique | 1 semaine |
+
+**Avancement :** phase 0 livrée (tests sur PC Windows à faire), phase 1 livrée.
 
 *Estimations pour une personne bénévole à temps partiel, avec l'aide de Claude pour le code.
 

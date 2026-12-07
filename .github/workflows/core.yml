@@ -1,0 +1,44 @@
+name: Cœur (sinistra-core)
+
+on:
+  push:
+    branches: [main]
+    paths: ["crates/**", "Cargo.toml", "Cargo.lock", "web/index.html", "tools/**", ".github/workflows/core.yml"]
+  pull_request:
+    paths: ["crates/**", "Cargo.toml", "Cargo.lock", "web/index.html", "tools/**", ".github/workflows/core.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Tests Rust (Windows)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la mise en forme
+        run: cargo fmt --all --check
+      - name: Analyse (clippy)
+        run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test --locked --workspace
+
+  reference-web:
+    name: Référence à jour avec l'outil web
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Installer Playwright et Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Régénérer le fichier de référence
+        run: node tools/golden.js
+      - name: Vérifier qu'il n'a pas changé
+        run: |
+          git diff --exit-code -- crates/sinistra-core/tests/fixtures/web-golden.json \
+            || { echo "::error::web/index.html a changé : lancez 'node tools/golden.js' et commitez le résultat."; exit 1; }

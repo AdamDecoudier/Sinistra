@@ -1,0 +1,163 @@
+//! Profils : le format JSON des remappages, lu et écrit par l'application.
+//!
+//! Le format v1 est **compatible avec l'export JSON de l'outil web** : un export sans champ
+//! `version` est lu comme un profil v1.
+
+use std::collections::HashSet;
+
+use serde::{Deserialize, Serialize};
+
+use crate::keyboard::{scancode, Sc};
+use crate::layout::{compute, Mode, Settings};
+use crate::Error;
+
+/// Version actuelle du format.
+pub const VERSION: u32 = 1;
+
+fn v1() -> u32 {
+    1
+}
+fn azerty() -> String {
+    "azerty".into()
+}
+
+/// Une ligne : appuyer sur `nouvelle_touche` envoie `envoie`.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Row {
+    #[serde(default)]
+    pub action: Option<String>,
+    pub nouvelle_touche: String,
+    pub envoie: String,
+    /// Libellé lisible, fourni par l'outil web ; ignoré à la lecture.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub libelle: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Profile {
+    #[serde(default = "v1")]
+    pub version: u32,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub nom: String,
+    #[serde(default = "azerty")]
+    pub disposition: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mode: Option<Mode>,
+    /// Programmes (`jeu.exe`) pour lesquels le profil s'active ; vide = partout.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub programmes: Vec<String>,
+    pub remappage: Vec<Row>,
+    /// Réglages qui ont produit ce profil, pour pouvoir le modifier ensuite.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reglages: Option<Settings>,
+}
+
+impl Profile {
+    /// Construit un profil à partir de réglages. Les touches qui ne bougent pas ne sont pas incluses.
+    pub fn from_settings(nom: &str, disposition: &str, s: &Settings) -> Result<Profile, Error> {
+        let remappage = compute(s)?
+            .into_iter()
+            .filter(|r| r.src != r.dst)
+            .map(|r| Row {
+                action: (!r.name.is_empty()).then_some(r.name),
+                nouvelle_touche: r.dst,
+                envoie: r.src,
+                libelle: None,
+            })
+            .collect();
+        let p = Profile {
+            version: VERSION,
+            nom: nom.into(),
+            disposition: disposition.into(),
+            mode: Some(s.mode),
+            programmes: Vec::new(),
+            remappage,
+            reglages: Some(s.clone()),
+        };
+        p.validate()?;
+        Ok(p)
+    }
+
+    /// Lit et vérifie un profil JSON (profil v1 ou export de l'outil web).
+    pub fn parse(json: &str) -> Result<Profile, Error> {
+        let p: Profile =
+            serde_json::from_str(json).map_err(|e| Error(format!("profil JSON invalide : {e}")))?;
+        p.validate()?;
+        Ok(p)
+    }
+
+    pub fn to_json(&self) -> String {
+        serde_json::to_string_pretty(self).expect("un profil se sérialise toujours")
+    }
+
+    /// Vérifie la version, les touches et l'absence de doublon.
+    pub fn validate(&self) -> Result<(), Error> {
+        if self.version != VERSION {
+            return Err(Error(format!(
+                "version de profil {} non prise en charge (attendu : {VERSION})",
+                self.version
+            )));
+        }
+        if !matches!(self.disposition.as_str(), "azerty" | "qwerty") {
+            return Err(Error(format!(
+                "disposition inconnue : « {} »",
+                self.disposition
+            )));
+        }
+        let mut seen = HashSet::new();
+        for (i, r) in self.remappage.iter().enumerate() {
+            for c in [&r.nouvelle_touche, &r.envoie] {
+                if scancode(c).is_none() {
+                    return Err(Error(format!("ligne {} : touche inconnue « {c} »", i + 1)));
+                }
+            }
+            if !seen.insert(&r.nouvelle_touche) {
+                return Err(Error(format!(
+                    "ligne {} : la touche {} est remappée deux fois",
+                    i + 1,
+                    r.nouvelle_touche
+                )));
+            }
+        }
+        Ok(())
+    }
+
+    /// Paires (touche appuyée → touche envoyée) en scancodes, pour le moteur clavier.
+    pub fn scancodes(&self) -> Vec<(Sc, Sc)> {
+        self.remappage
+            .iter()
+            .filter_map(|r| Some((scancode(&r.nouvelle_touche)?, scancode(&r.envoie)?)))
+            .collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn aller_retour_json() {
+        let p = Profile::from_settings("FPS", "azerty", &Settings::default()).unwrap();
+        assert_eq!(p.remappage.len(), 24); // 26 actions, moins Espace et B qui ne bougent pas
+        let back = Profile::parse(&p.to_json()).unwrap();
+        assert_eq!(back, p);
+        assert_eq!(back.scancodes()[0], (0x018, 0x011)); // O envoie Z
+    }
+
+    #[test]
+    fn refus() {
+        let ok = r#"{"remappage":[{"nouvelle_touche":"KeyO","envoie":"KeyW"}]}"#;
+        assert!(Profile::parse(ok).is_ok());
+        let bad = [
+            r#"{"version":2,"remappage":[]}"#,
+            r#"{"disposition":"bepo","remappage":[]}"#,
+            r#"{"remappage":[{"nouvelle_touche":"Toto","envoie":"KeyW"}]}"#,
+            r#"{"remappage":[{"nouvelle_touche":"KeyO","envoie":"KeyW"},{"nouvelle_touche":"KeyO","envoie":"KeyA"}]}"#,
+            r#"{"remappage":"non"}"#,
+            "pas du json",
+        ];
+        for b in bad {
+            assert!(Profile::parse(b).is_err(), "{b}");
+        }
+    }
+}
