@@ -56,7 +56,7 @@ sinistra/
 - **Activation par jeu** : quand la fenêtre au premier plan change (`SetWinEventHook(EVENT_SYSTEM_FOREGROUND)`), l'application retrouve le nom du programme (`QueryFullProcessImageNameW`) et active le profil associé, ou aucun.
 - **Icône près de l'horloge** : activer ou désactiver, changer de profil, ouvrir la fenêtre, quitter.
 - **Démarrage avec Windows** : option désactivée par défaut.
-- **Mode administrateur** : Windows interdit à un programme normal d'envoyer des touches à un programme lancé en administrateur (protection UIPI). Si le jeu au premier plan tourne en administrateur, l'application le signale et propose de se relancer en administrateur. Pour qu'elle démarre avec Windows en administrateur, il faut passer par le Planificateur de tâches, et non par la simple clé de démarrage du registre.
+- **Mode administrateur** : d'après la documentation de Microsoft, un programme normal ne peut pas envoyer de touches à un programme lancé en administrateur (protection UIPI). Le test 10 de la phase 0 montre pourtant que le remappage fonctionne avec le Bloc-notes lancé en administrateur sur Windows 11 (voir [phase-0.md](phase-0.md)). La détection et l'option « relancer en administrateur » ne seront donc ajoutées que si un cas réel le demande, par exemple un jeu lancé en administrateur où le remappage ne passe pas. Le cas échéant, le démarrage avec Windows en administrateur passera par le Planificateur de tâches.
 - **Confidentialité** : aucune frappe n'est enregistrée, aucune connexion réseau à part la vérification des mises à jour (désactivable). Ces points sont écrits dans le README.
 
 ## Étapes
@@ -67,11 +67,11 @@ Chaque étape fait l'objet d'au moins une pull request vers `main`.
 |---|---|---|---|
 | **0. Prototype du moteur** | Petit programme Rust en console : hook et `SendInput`, remappage O → Z, raccourci d'urgence, mesure du délai ajouté. Tests sur la grille ci-dessous. | Preuve que la méthode marche, résultats des tests dans [phase-0.md](phase-0.md) | 1 semaine |
 | **1. Bibliothèque commune** | Traduire en Rust le modèle du clavier et l'algorithme de `compute()` ([algorithme.md](algorithme.md)). Format de profil versionné. Tests qui comparent le résultat Rust à celui de l'outil web pour tous les modes et préréglages. | `sinistra-core` testé, voir [phase-1.md](phase-1.md) | 1 à 2 semaines |
-| **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, détection des programmes en administrateur, changement de profil selon la fenêtre active. | `sinistra-engine` | 2 semaines |
+| **2. Moteur complet** | Toutes les touches du modèle, y compris les étendues. Répétition des touches maintenues, appuis et relâchements par paire, tout relâcher, réinstallation du hook, changement de profil selon la fenêtre active, lecture des profils « UTF-8 avec BOM ». Nouveau test avec un jeu lancé en administrateur. | `sinistra-engine` | 2 semaines |
 | **3. Application v0.1** | Interface Tauri reprise de l'outil web, profils, icône, démarrage avec Windows, installeur NSIS. | Première version installable | 2 à 3 semaines |
 | **4. Publication v1.0** | Compilation automatique sur GitHub Actions, publication sur GitHub Releases avec empreinte SHA-256, mises à jour automatiques, guide d'installation (avec l'avertissement SmartScreen), demande à SignPath Foundation (facultatif). | Version 1.0 publique | 1 semaine |
 
-**Avancement :** phase 0 livrée (tests sur PC Windows à faire), phase 1 livrée.
+**Avancement :** phase 0 validée sur Windows 11 (voir [phase-0.md](phase-0.md)), phase 1 livrée. Prochaine étape : phase 2.
 
 *Estimations pour une personne bénévole à temps partiel, avec l'aide de Claude pour le code.
 
@@ -84,7 +84,7 @@ Chaque version est testée sur ces catégories :
 | Application classique | Bloc-notes | Le remappage marche, pas de doublon, pas de touche bloquée |
 | Page web de test clavier | N'importe quel testeur de clavier en ligne | Le bon code de touche arrive, en appui comme en relâchement |
 | Jeu ou moteur qui lit le clavier en « raw input » ou DirectInput | Un jeu gratuit sans anti-triche | Le remappage arrive dans le jeu |
-| Programme lancé en administrateur | Bloc-notes lancé en administrateur | L'application prévient, et le mode administrateur règle le problème |
+| Programme lancé en administrateur | Bloc-notes, puis un jeu, lancés en administrateur | Le remappage fonctionne (déjà vérifié avec le Bloc-notes en phase 0) |
 | Jeu avec anti-triche | Si disponible | Noter le résultat : marche, ignoré ou bloqué. Rien d'autre à faire. |
 
 ## Risques et parades
@@ -96,7 +96,7 @@ Chaque version est testée sur ces catégories :
 | **Anti-triche** : certains jeux ignorent ou bloquent les touches envoyées par un logiciel | Pas de pilote système (plus souvent banni). Le tableau « avant / après » reste disponible comme fiche pour réassigner les touches dans les options du jeu. Les résultats connus sont listés dans la doc. |
 | **Touche bloquée** | Appui et relâchement par paire, tout relâcher, raccourci d'urgence (voir le moteur). |
 | **Hook retiré par Windows** après une réponse trop lente | Traitement immédiat dans le hook, vérification régulière et réinstallation automatique. |
-| **Jeu en administrateur** (UIPI) | Détection et option « relancer en administrateur ». |
+| **Jeu en administrateur** (UIPI) | Non observé en phase 0 avec le Bloc-notes. À retester avec un jeu ; détection et option « relancer en administrateur » seulement si nécessaire. |
 
 ## Ce qui reste de l'outil web
 
