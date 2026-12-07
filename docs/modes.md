@@ -83,6 +83,16 @@ Pour qui : quelqu'un qui veut retourner tout le clavier, par exemple pour utilis
 - Changer de mode ou de touches de déplacement efface les retouches manuelles. Le bouton Annuler permet de les récupérer.
 - La touche Échap annule la sélection en cours.
 
+## Remapper tout le clavier (modes 1 et 2)
+
+Les 26 actions proposées ne sont qu'un exemple. **Toutes les touches** du clavier peuvent être remappées, y compris Échap et F1 à F12 :
+- **cliquer une touche grise** (sans action) l'ajoute comme action : elle est placée automatiquement, et reste sélectionnée pour la déplacer d'un second clic ;
+- ou, sous le tableau des actions, choisir une touche dans **« Remapper une autre touche »** puis **Ajouter** ;
+- **« Tout le clavier »** ajoute d'un coup toutes les touches restantes : chaque touche du clavier trouve alors sa place, en miroir ou en décalage selon le mode ;
+- une touche ajoutée se retire avec **✕**, ou toutes à la fois avec **« Retirer les touches ajoutées »**. Son nom est facultatif.
+
+Les touches Windows et Verr. num. ne sont jamais remappées. Lors du placement automatique, Échap et F1 à F12 restent entre elles : une action venue de cette rangée y reste, les autres n'y vont jamais. Une retouche manuelle peut tout de même les mélanger. Impr. écran, Arrêt défil. et Pause ne font pas partie du modèle.
+
 ## Lire le clavier
 
 | Couleur | Sens |

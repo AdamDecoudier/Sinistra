@@ -1,7 +1,8 @@
 //! Modèle physique du clavier : la même grille que l'outil web (`web/index.html`).
 //!
-//! Unités : 1 = largeur d'une touche de lettre. Clavier ISO 105 touches sans rangée F :
-//! bloc principal (x 0 → 15), navigation et flèches (x 15,5 → 18,5), pavé numérique (x 19 → 23).
+//! Unités : 1 = largeur d'une touche de lettre. Clavier ISO 105 touches : bloc principal
+//! (x 0 → 15), navigation et flèches (x 15,5 → 18,5), pavé numérique (x 19 → 23), et la rangée
+//! Échap / F1-F12 au-dessus (y = -1,25). Impr. écran, Arrêt défil. et Pause n'en font pas partie.
 
 use std::sync::OnceLock;
 
@@ -54,6 +55,9 @@ const SCANCODES: &[(&str, Sc)] = &[
     ("PageUp", 0x149), ("ArrowLeft", 0x14B), ("ArrowRight", 0x14D), ("End", 0x14F),
     ("ArrowDown", 0x150), ("PageDown", 0x151), ("Insert", 0x152), ("Delete", 0x153),
     ("MetaLeft", 0x15B), ("MetaRight", 0x15C), ("ContextMenu", 0x15D),
+    ("Escape", 0x001), ("F1", 0x03B), ("F2", 0x03C), ("F3", 0x03D), ("F4", 0x03E),
+    ("F5", 0x03F), ("F6", 0x040), ("F7", 0x041), ("F8", 0x042), ("F9", 0x043), ("F10", 0x044),
+    ("F11", 0x057), ("F12", 0x058),
 ];
 
 /// Une entrée de rangée : (code, largeur, hauteur).
@@ -89,6 +93,11 @@ const ROWS: &[(f64, f64, &[Item])] = &[
     (2.0, 19.0, &[k("Numpad4"), k("Numpad5"), k("Numpad6")]),
     (3.0, 19.0, &[k("Numpad1"), k("Numpad2"), k("Numpad3"), ("NumpadEnter", 1.0, 2.0)]),
     (4.0, 19.0, &[("Numpad0", 2.0, 1.0), k("NumpadDecimal")]),
+    // Rangée Échap / F1-F12, en dernier pour garder l'ordre des autres touches.
+    (-1.25, 0.0, &[k("Escape")]),
+    (-1.25, 2.0, &[k("F1"), k("F2"), k("F3"), k("F4")]),
+    (-1.25, 6.5, &[k("F5"), k("F6"), k("F7"), k("F8")]),
+    (-1.25, 11.0, &[k("F9"), k("F10"), k("F11"), k("F12")]),
 ];
 
 /// Toutes les touches, dans le même ordre que l'outil web (cet ordre départage les égalités).
@@ -139,6 +148,16 @@ pub fn is_banned(code: &str) -> bool {
     matches!(code, "MetaLeft" | "MetaRight" | "NumLock")
 }
 
+/// Rangée du haut : Échap et F1 à F12. Le placement automatique ne les mélange pas avec les
+/// autres touches.
+pub fn is_function_row(code: &str) -> bool {
+    code == "Escape"
+        || code
+            .strip_prefix('F')
+            .and_then(|n| n.parse::<u8>().ok())
+            .is_some_and(|n| (1..=12).contains(&n))
+}
+
 /// Modificateurs : Maj, Ctrl, Alt (gauche et droite).
 pub fn is_modifier(code: &str) -> bool {
     matches!(
@@ -153,8 +172,11 @@ mod tests {
 
     #[test]
     fn rangees_completes() {
-        assert_eq!(keys().len(), 89);
-        assert_eq!(SCANCODES.len(), 89);
+        assert_eq!(keys().len(), 102);
+        assert_eq!(SCANCODES.len(), 102);
+        // La rangée F se termine à 15, comme le bloc principal.
+        let f12 = key("F12").unwrap();
+        assert_eq!((f12.x + f12.w, f12.y), (15.0, -1.25));
         // Chaque rangée du bloc principal fait 15 unités (Entrée occupe la fin des rangées 1 et 2).
         for y in [0.0, 1.0, 3.0, 4.0] {
             let end = keys()
@@ -180,5 +202,15 @@ mod tests {
         assert_eq!(scancode("Inconnue"), None);
         assert!(is_banned("MetaLeft") && !is_banned("KeyA"));
         assert!(is_modifier("AltRight") && !is_modifier("CapsLock"));
+        assert_eq!(scancode("Escape"), Some(0x001));
+        assert_eq!(scancode("F10"), Some(0x044));
+        assert_eq!(scancode("F11"), Some(0x057));
+        assert!(is_function_row("F1") && is_function_row("F12") && is_function_row("Escape"));
+        assert!(!is_function_row("F13") && !is_function_row("F") && !is_function_row("KeyF"));
+        // Chaque scancode correspond à une seule touche.
+        let mut scs: Vec<_> = keys().iter().map(|k| k.sc).collect();
+        scs.sort();
+        scs.dedup();
+        assert_eq!(scs.len(), keys().len());
     }
 }

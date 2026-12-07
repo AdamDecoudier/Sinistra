@@ -36,6 +36,12 @@ const CASES = [
   ['miroir', { mode: 'mirror' }],
   ['miroir-sans-modificateurs', { mode: 'mirror', mods: false }],
   ['miroir-actions-desactivees', { mode: 'mirror', ...actsWithout(['KeyE', 'KeyQ']) }],
+  ['auto-touches-ajoutees', { mode: 'auto', actsAdd: ['KeyP', 'Enter', 'F5', 'Escape', 'KeyH', 'Numpad5', 'ArrowUp'] }],
+  ['auto-touche-ajoutee-retouchee', { mode: 'auto', actsAdd: ['F1', 'KeyY'], ov: { F1: 'KeyU', KeyY: 'F2' } }],
+  ['auto-clavier-complet', { mode: 'auto', actsAdd: 'tout' }],
+  ['move-ijkl-clavier-complet', { mode: 'move', move: { up: 'KeyI', left: 'KeyJ', down: 'KeyK', right: 'KeyL' }, actsAdd: 'tout' }],
+  ['move-fleches-sans-miroir-clavier-complet', { mode: 'move', mirror: false, move: { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight' }, actsAdd: 'tout' }],
+  ['miroir-touches-ajoutees', { mode: 'mirror', actsAdd: ['F5', 'KeyP'] }],
 ];
 
 (async () => {
@@ -45,6 +51,8 @@ const CASES = [
   html = html.replace(hook,
     'globalThis.__web={sc:SC,keys:K.map(k=>({code:k.c,x:k.x,y:k.y,w:k.w,h:k.h})),acts:ACT0,' +
     'run:st=>{S=Object.assign(def(),st);if(st.actsOff)S.acts=S.acts.map(a=>({...a,on:!st.actsOff.includes(a.src)}));' +
+    'if(st.actsAdd){const add=st.actsAdd==="tout"?K.map(k=>k.c).filter(c=>!BAN.has(c)&&!S.acts.some(a=>a.src===c)):st.actsAdd;' +
+    'S.acts=S.acts.concat(add.map(src=>({src,name:"",on:true})));}delete S.actsAdd;' +
     'delete S.actsOff;return {etat:{mode:S.mode,move:S.move,mirror:S.mirror,keep:S.keep,mods:S.mods,acts:S.acts,ov:S.ov},attendu:compute()};},' +
     'exportAuto:()=>{S=def();S.fmt="json";R=compute();return JSON.parse(exportText());}};\n' + hook);
 

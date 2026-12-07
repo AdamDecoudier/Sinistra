@@ -5,7 +5,7 @@ use std::collections::{HashMap, HashSet};
 
 use serde::{Deserialize, Serialize};
 
-use crate::keyboard::{is_banned, is_modifier, key, keys, Key};
+use crate::keyboard::{is_banned, is_function_row, is_modifier, key, keys, Key};
 use crate::Error;
 
 /// Mode de calcul.
@@ -317,7 +317,11 @@ pub fn compute(s: &Settings) -> Result<Vec<Remap>, Error> {
         let mut best: Option<&str> = None;
         let mut best_cost = 1e9;
         for q in keys() {
-            if used.contains(q.code) || is_banned(q.code) {
+            // Échap et F1-F12 restent entre elles lors du placement automatique.
+            if used.contains(q.code)
+                || is_banned(q.code)
+                || is_function_row(q.code) != is_function_row(&a.src)
+            {
                 continue;
             }
             let mut cost = (q.cx() - wx).hypot((q.cy() - wy) * 1.3);
