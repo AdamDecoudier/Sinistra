@@ -4,7 +4,9 @@
 //!   affiche en plus la gestion des profils et l'état du moteur ;
 //! - moteur clavier (`sinistra-engine`), démarré au lancement, avec les profils enregistrés ;
 //! - icône près de l'horloge : couper / réactiver, ouvrir, quitter. Fermer la fenêtre la cache ;
-//! - démarrage avec Windows (option), une seule instance à la fois.
+//! - démarrage avec Windows (option), une seule instance à la fois ;
+//! - mises à jour : l'interface compare la version à la dernière publiée sur GitHub (option),
+//!   et le bouton « Télécharger » ouvre la page de téléchargement dans le navigateur.
 
 mod store;
 
@@ -20,6 +22,10 @@ use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
 
 /// Argument passé par le démarrage automatique : l'application démarre cachée.
 const HIDDEN_ARG: &str = "--minimise";
+
+/// Page de téléchargement de la dernière version. Adresse fixe : l'interface ne peut pas
+/// faire ouvrir une autre adresse.
+const PAGE_TELECHARGEMENT: &str = "https://github.com/AdamDecoudier/Sinistra/releases/latest";
 
 /// État affiché par l'interface.
 #[derive(Debug, Clone, Serialize, Default)]
@@ -284,6 +290,25 @@ fn regler_demarrage_auto(app: AppHandle, actif: bool) -> Result<bool, String> {
     Ok(a.is_enabled().unwrap_or(actif))
 }
 
+/// Ouvre la page de téléchargement dans le navigateur par défaut.
+#[tauri::command]
+fn ouvrir_telechargement() -> Result<(), String> {
+    #[cfg(windows)]
+    {
+        std::process::Command::new("rundll32.exe")
+            .args(["url.dll,FileProtocolHandler", PAGE_TELECHARGEMENT])
+            .spawn()
+            .map(|_| ())
+            .map_err(|e| format!("impossible d'ouvrir le navigateur : {e}"))
+    }
+    #[cfg(not(windows))]
+    {
+        Err(format!(
+            "ouvrez {PAGE_TELECHARGEMENT} dans votre navigateur"
+        ))
+    }
+}
+
 // ---------- Lancement ----------
 
 fn build_tray(app: &AppHandle) -> tauri::Result<()> {
@@ -358,7 +383,8 @@ pub fn run() {
             supprimer_profil,
             activer,
             demarrage_auto,
-            regler_demarrage_auto
+            regler_demarrage_auto,
+            ouvrir_telechargement
         ])
         .setup(|app| {
             let dir = app.path().app_data_dir()?.join("profils");

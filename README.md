@@ -6,7 +6,7 @@ Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavie
 
 - Démo en ligne : https://claude.ai/artifact/51NZBsUJyzucb4sRXMXxai
 - Code de l'outil : [`web/index.html`](web/index.html). C'est une seule page HTML, sans dépendance ni compilation. Ouvrez-la dans un navigateur.
-- **Application Windows** (version 0.1, en test) : elle applique le remappage elle-même, sans AutoHotkey, avec des profils par programme. Installation et tests : [docs/phase-3.md](docs/phase-3.md). Plan : [docs/plan-application.md](docs/plan-application.md).
+- **Application Windows** : elle applique le remappage elle-même, sans AutoHotkey, avec des profils par programme. Téléchargement : https://github.com/AdamDecoudier/Sinistra/releases/latest (guide : [docs/installation.md](docs/installation.md)). Plan : [docs/plan-application.md](docs/plan-application.md).
 
 ## Les trois modes
 
@@ -29,6 +29,8 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 - [docs/phase-1.md](docs/phase-1.md) : la bibliothèque `sinistra-core` (calcul du remappage en Rust, format des profils).
 - [docs/phase-2.md](docs/phase-2.md) : le moteur clavier complet `sinistra-engine` et l'outil de test `sinistra-cli`.
 - [docs/phase-3.md](docs/phase-3.md) : l'application Windows (`app/`), son installation et les tests à faire.
+- [docs/phase-4.md](docs/phase-4.md) : la publication des versions, la vérification des mises à jour et la signature gratuite.
+- [docs/installation.md](docs/installation.md) : le guide d'installation pour les utilisateurs.
 
 ## Démarrage rapide
 
@@ -39,6 +41,10 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 5. Dans « Exporter », choisissez « AutoHotkey v2 », cliquez « Copier », puis suivez [docs/export.md](docs/export.md).
 
 > Le plus sûr est de réassigner les touches dans les options du jeu, en vous servant du tableau comme référence. Certains anti-triche de jeux compétitifs n'acceptent pas les outils de remappage comme AutoHotkey.
+
+## Confidentialité
+
+L'application n'enregistre aucune frappe et n'en envoie aucune. Sa seule connexion à Internet est la vérification des mises à jour au lancement (désactivable), qui lit le numéro de la dernière version sur GitHub. Les profils restent sur l'ordinateur. L'outil web fonctionne aussi hors ligne ; ouvert dans un navigateur, il charge seulement ses polices depuis Google Fonts.
 
 ## Licence
 
