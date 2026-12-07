@@ -44,6 +44,17 @@ const CASES = [
   ['miroir-touches-ajoutees', { mode: 'mirror', actsAdd: ['F5', 'KeyP'] }],
 ];
 
+// Exports JSON complets (avec l'option « Jeu en QWERTY ») : comparés à Profile::from_settings.
+const EXPORTS = [
+  ['auto-azerty-jeu-qwerty', { mode: 'auto', layout: 'azerty', jeu: 'qwerty' }],
+  ['auto-qwerty-jeu-qwerty-sans-effet', { mode: 'auto', layout: 'qwerty', jeu: 'qwerty' }],
+  ['move-ijkl-azerty-jeu-qwerty', { mode: 'move', layout: 'azerty', jeu: 'qwerty', move: { up: 'KeyI', left: 'KeyJ', down: 'KeyK', right: 'KeyL' } }],
+  ['move-zqsd-sur-place-jeu-qwerty', { mode: 'move', layout: 'azerty', jeu: 'qwerty', mirror: false, move: { up: 'KeyW', left: 'KeyA', down: 'KeyS', right: 'KeyD' } }],
+  ['miroir-azerty-jeu-qwerty', { mode: 'mirror', layout: 'azerty', jeu: 'qwerty' }],
+  ['auto-clavier-complet-jeu-qwerty', { mode: 'auto', layout: 'azerty', jeu: 'qwerty', actsAdd: 'tout' }],
+  ['auto-azerty-jeu-clavier', { mode: 'auto', layout: 'azerty', jeu: 'clavier' }],
+];
+
 (async () => {
   let html = fs.readFileSync(path.join(root, 'web/index.html'), 'utf8');
   const hook = 'function start(d){';
@@ -54,6 +65,8 @@ const CASES = [
     'if(st.actsAdd){const add=st.actsAdd==="tout"?K.map(k=>k.c).filter(c=>!BAN.has(c)&&!S.acts.some(a=>a.src===c)):st.actsAdd;' +
     'S.acts=S.acts.concat(add.map(src=>({src,name:"",on:true})));}delete S.actsAdd;' +
     'delete S.actsOff;return {etat:{mode:S.mode,move:S.move,mirror:S.mirror,keep:S.keep,mods:S.mods,acts:S.acts,ov:S.ov},attendu:compute()};},' +
+    'exportCase:st=>{globalThis.__web.run(st);S.layout=st.layout;S.jeu=st.jeu;S.fmt="json";R=compute();' +
+    'return {etat:{mode:S.mode,move:S.move,mirror:S.mirror,keep:S.keep,mods:S.mods,acts:S.acts,ov:S.ov,jeu:S.jeu},disposition:S.layout,attendu:JSON.parse(exportText())};},' +
     'exportAuto:()=>{S=def();S.fmt="json";R=compute();return JSON.parse(exportText());}};\n' + hook);
 
   const browser = await chromium.launch();
@@ -62,7 +75,7 @@ const CASES = [
   page.on('pageerror', e => errors.push(e.message));
   await page.setContent(html);
   await page.waitForFunction(() => globalThis.__web);
-  const data = await page.evaluate(cases => {
+  const data = await page.evaluate(([cases, exps]) => {
     const w = globalThis.__web;
     return {
       scancodes: Object.fromEntries(Object.entries(w.sc).map(([c, s]) => [c, parseInt(s, 16)])),
@@ -70,12 +83,13 @@ const CASES = [
       actions_par_defaut: w.acts.map(([src, nom]) => ({ src, nom })),
       cas: cases.map(([nom, st]) => ({ nom, ...w.run(st) })),
       export_json_auto: w.exportAuto(),
+      exports: exps.map(([nom, st]) => ({ nom, ...w.exportCase(st) })),
     };
-  }, CASES);
+  }, [CASES, EXPORTS]);
   await browser.close();
   if (errors.length) throw new Error('erreurs JavaScript : ' + errors.join(' | '));
 
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + '\n');
-  console.log(`${data.cas.length} cas, ${data.touches.length} touches -> ${path.relative(root, OUT)}`);
+  console.log(`${data.exports.length} exports, ${data.cas.length} cas, ${data.touches.length} touches -> ${path.relative(root, OUT)}`);
 })().catch(e => { console.error(e); process.exit(1); });

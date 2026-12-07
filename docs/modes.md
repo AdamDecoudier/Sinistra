@@ -93,6 +93,18 @@ Les 26 actions proposées ne sont qu'un exemple. **Toutes les touches** du clavi
 
 Les touches Windows et Verr. num. ne sont jamais remappées. Lors du placement automatique, Échap et F1 à F12 restent entre elles : une action venue de cette rangée y reste, les autres n'y vont jamais. Une retouche manuelle peut tout de même les mélanger. Impr. écran, Arrêt défil. et Pause ne font pas partie du modèle.
 
+## Jeu en QWERTY sur un clavier AZERTY
+
+Beaucoup de jeux sont pensés pour un clavier QWERTY : avancer avec **W**, aller à gauche avec **A**, etc.
+- Les jeux qui lisent la **position** des touches (la plupart des jeux récents) n'ont besoin de rien : sur un clavier AZERTY, leur WASD devient ZQSD tout seul. Laissez l'option décochée.
+- Les jeux qui lisent la **lettre** attendent la vraie lettre W, qui est en bas à gauche d'un clavier AZERTY. Pour eux, cochez **« Jeu en QWERTY »** (visible quand la disposition est AZERTY).
+
+Avec l'option, le placement est calculé comme sur un clavier QWERTY : le tableau donne les touches du jeu en QWERTY (colonne « Touche du jeu (QWERTY) »), les nouvelles touches restent en AZERTY. Sinistra envoie ensuite au jeu la lettre QWERTY qu'il attend. Par exemple, en proposition automatique, la touche O envoie **W** et la touche K envoie **A**.
+
+Seules les touches qui diffèrent entre les deux dispositions sont traduites : **A ↔ Q**, **Z ↔ W** et **M ↔ ;** (le M est à droite du L en AZERTY). Les chiffres et les autres lettres sont identiques. Le reste de la ponctuation n'est pas traduit.
+
+Si vous ne savez pas comment votre jeu lit les touches : essayez sans l'option ; si le personnage n'avance pas avec la touche O, cochez-la.
+
 ## Lire le clavier
 
 | Couleur | Sens |

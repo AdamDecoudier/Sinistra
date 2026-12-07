@@ -28,12 +28,21 @@ struct Case {
 }
 
 #[derive(Deserialize)]
+struct ExportCase {
+    nom: String,
+    etat: Settings,
+    disposition: String,
+    attendu: serde_json::Value,
+}
+
+#[derive(Deserialize)]
 struct Golden {
     scancodes: HashMap<String, u16>,
     touches: Vec<WebKey>,
     actions_par_defaut: Vec<WebAct>,
     cas: Vec<Case>,
     export_json_auto: serde_json::Value,
+    exports: Vec<ExportCase>,
 }
 
 fn golden() -> Golden {
@@ -102,4 +111,33 @@ fn lit_l_export_json_de_l_outil_web() {
     let attendu = Profile::from_settings("", "azerty", &Settings::default()).unwrap();
     assert_eq!(p.scancodes(), attendu.scancodes());
     assert_eq!(p.remappage.len(), 24);
+}
+
+#[test]
+fn memes_exports_que_l_outil_web_dont_jeu_en_qwerty() {
+    let g = golden();
+    assert!(g.exports.len() >= 7);
+    for e in &g.exports {
+        let p = Profile::from_settings("", &e.disposition, &e.etat).expect(&e.nom);
+        let ours: Vec<(&str, &str)> = p
+            .remappage
+            .iter()
+            .map(|r| (r.nouvelle_touche.as_str(), r.envoie.as_str()))
+            .collect();
+        let web: Vec<(&str, &str)> = e.attendu["remappage"]
+            .as_array()
+            .expect("remappage")
+            .iter()
+            .map(|r| {
+                (
+                    r["nouvelle_touche"].as_str().unwrap(),
+                    r["envoie"].as_str().unwrap(),
+                )
+            })
+            .collect();
+        assert_eq!(ours, web, "export {}", e.nom);
+        // L'export de l'outil web se relit aussi tel quel.
+        let relu = Profile::parse(&e.attendu.to_string()).expect(&e.nom);
+        assert_eq!(relu.scancodes(), p.scancodes(), "relecture {}", e.nom);
+    }
 }

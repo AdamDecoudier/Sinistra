@@ -86,3 +86,9 @@ Chaque ligne du résultat est `{ src, dst, name }` :
 - `dst` : la nouvelle touche, celle sur laquelle l'utilisateur appuie.
 
 Les exports produisent **« appuyer sur `dst` envoie `src` »**. Le jeu voit donc toujours ses touches d'origine et n'a pas besoin d'être reconfiguré. Les lignes où `src = dst` (par exemple Espace) ne sont pas exportées.
+
+### Jeu en QWERTY sur un clavier AZERTY
+
+Avec l'option « Jeu en QWERTY » et la disposition AZERTY, le calcul ci-dessus ne change pas : il se fait sur les positions, que l'on lit alors comme un clavier QWERTY (`KeyW` est la touche W du jeu). Seule la touche envoyée change : `src` est remplacée par la touche AZERTY qui produit la même lettre, avec la table `KeyA ↔ KeyQ`, `KeyW ↔ KeyZ`, `KeyM ↔ Semicolon` (une bijection, pour que chaque touche reste accessible). La traduction a lieu **avant** de retirer les lignes `src = dst` : une action restée sur sa touche A doit quand même envoyer Q.
+
+Cette étape est faite à l'export dans l'outil web (`exportText`) et dans `Profile::from_settings` côté Rust (`game_key`). Les deux sont comparées par 7 cas d'export dans le fichier de référence (`tools/golden.js`).

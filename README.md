@@ -25,7 +25,7 @@ Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavie
 | **Mes touches de déplacement** | Les 4 touches Haut, Gauche, Bas, Droite | Les actions sont placées autour de vos touches, en miroir ou en simple décalage. |
 | **Miroir complet** | Inverser Maj et Ctrl (option) | Chaque rangée du clavier est inversée autour de son centre (A ↔ P, Q ↔ M, 1 ↔ 0…). |
 
-Ensuite, cliquez une touche puis une autre pour déplacer une action à la main. Toutes les touches du clavier peuvent être remappées, y compris Échap et F1 à F12 (bouton « Tout le clavier »). Le détail est dans [docs/modes.md](docs/modes.md).
+Ensuite, cliquez une touche puis une autre pour déplacer une action à la main. Toutes les touches du clavier peuvent être remappées, y compris Échap et F1 à F12 (bouton « Tout le clavier »). Pour un jeu en QWERTY qui lit les lettres (W pour avancer) avec un clavier AZERTY, cochez « Jeu en QWERTY ». Le détail est dans [docs/modes.md](docs/modes.md).
 
 ## Démarrage rapide
 
