@@ -25,14 +25,14 @@ Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavie
 | **Mes touches de déplacement** | Les 4 touches Haut, Gauche, Bas, Droite | Les actions sont placées autour de vos touches, en miroir ou en simple décalage. |
 | **Miroir complet** | Inverser Maj et Ctrl (option) | Chaque rangée du clavier est inversée autour de son centre (A ↔ P, Q ↔ M, 1 ↔ 0…). |
 
-Ensuite, cliquez une touche puis une autre pour déplacer une action à la main. Le détail est dans [docs/modes.md](docs/modes.md).
+Ensuite, cliquez une touche puis une autre pour déplacer une action à la main. Toutes les touches du clavier peuvent être remappées, y compris Échap et F1 à F12 (bouton « Tout le clavier »). Le détail est dans [docs/modes.md](docs/modes.md).
 
 ## Démarrage rapide
 
 **Application Windows**
 1. Téléchargez et lancez l'installeur. Si Windows affiche « Windows a protégé votre ordinateur », cliquez « Informations complémentaires », puis « Exécuter quand même » (voir [docs/installation.md](docs/installation.md)).
 2. Choisissez la disposition (AZERTY ou QWERTY) et un mode.
-3. Dans **Mes profils**, nommez le profil, ajoutez le programme du jeu (bouton « Ajouter » après être passé par le jeu), puis **Enregistrer le profil**. C'est actif tout de suite.
+3. Dans **Mes profils**, nommez le profil, ajoutez le programme du jeu (choisissez-le dans « Programmes récents » après être passé par le jeu), puis **Enregistrer le profil**. C'est actif tout de suite.
 4. **Ctrl+Alt+F12** coupe ou réactive le remappage à tout moment.
 
 **Outil web**

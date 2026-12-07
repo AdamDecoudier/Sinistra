@@ -13,7 +13,7 @@ Le code est dans deux dossiers :
 | Remappage | Hook clavier de bas niveau et `SendInput` en scancodes, la méthode validée en phase 0. Toutes les touches du modèle sont prises en charge, y compris les touches étendues (Ctrl droite, Alt Gr, flèches, pavé…). |
 | Profils par programme | À chaque changement de fenêtre au premier plan, le moteur choisit le profil (voir ci-dessous) et l'applique immédiatement. |
 | Pas de touche bloquée | Un relâchement est toujours envoyé pour la même touche que l'appui, même si le profil change ou si le remappage est coupé entre les deux. La répétition d'une touche maintenue garde aussi la touche de l'appui. |
-| Raccourci d'urgence | **Ctrl+Alt+F12** coupe ou réactive le remappage. Il est détecté dans le hook lui-même, donc il marche même si l'application ne répond plus. Les touches envoyées encore enfoncées sont relâchées. |
+| Raccourci d'urgence | **Ctrl+Alt+F12** coupe ou réactive le remappage. Il est détecté dans le hook lui-même, donc il marche même si l'application ne répond plus, et il lit les touches Ctrl et Alt **physiques** : il marche même si elles sont remappées. Les touches envoyées encore enfoncées sont relâchées. |
 | Chien de garde | Windows retire silencieusement un hook trop lent. Toutes les 2 s, si une saisie a eu lieu sans que le hook soit appelé, il est réinstallé sans interruption. La souris déclenche aussi ces réinstallations préventives, qui sont sans effet visible. |
 | Profils « UTF-8 avec BOM » | Désormais acceptés (corrigé dans `sinistra-core`). |
 | Mesures | Frappes traitées, frappes remplacées, temps moyen et maximum dans le hook, réinstallations. |

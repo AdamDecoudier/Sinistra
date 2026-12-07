@@ -4,7 +4,7 @@ Cet algorithme existe en deux versions qui donnent exactement les mêmes résult
 
 ## Modèle du clavier
 
-Le clavier est une grille physique en **unités de touche** (1 u = largeur d'une touche de lettre). Elle reprend un clavier ISO 105 touches sans rangée F : bloc principal, bloc de navigation et flèches, pavé numérique.
+Le clavier est une grille physique en **unités de touche** (1 u = largeur d'une touche de lettre). Elle reprend un clavier ISO 105 touches : bloc principal, bloc de navigation et flèches, pavé numérique, et la rangée Échap / F1-F12 au-dessus (102 touches ; Impr. écran, Arrêt défil. et Pause n'en font pas partie).
 
 Chaque touche a :
 - `c` : son code physique (`KeyboardEvent.code`, par exemple `KeyW`, `Semicolon`, `Numpad8`) ;
@@ -52,6 +52,7 @@ Entrées :
    - Le facteur 1,3 sur l'axe vertical favorise la même rangée : changer de rangée coûte plus aux doigts que glisser sur la même.
    - Le bonus des modificateurs envoie Maj gauche sur Maj droite et Ctrl gauche sur Ctrl droite quand elles sont assez proches.
    - Touches interdites : Windows gauche et droite, Verr. num.
+   - Échap et F1 à F12 restent entre elles : une action venue de cette rangée ne peut aller que sur cette rangée, et les autres actions jamais. Les résultats des réglages sans touche ajoutée sont donc identiques à ceux d'avant l'ajout de cette rangée.
 8. La touche choisie est réservée, puis on passe à l'action suivante.
 
 ### Exemple : ZQSD → OKLM

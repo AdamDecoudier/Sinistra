@@ -40,8 +40,10 @@ struct Status {
     programme: String,
     /// Profil appliqué, s'il y en a un.
     profil: Option<String>,
-    /// Dernier programme au premier plan autre que Sinistra, pour l'associer à un profil.
-    dernier_programme: String,
+    /// Derniers programmes passés au premier plan, du plus récent au plus ancien, sans
+    /// Sinistra ni les programmes du système (barre des tâches, menu Démarrer…), pour les
+    /// associer à un profil.
+    programmes_recents: Vec<String>,
 }
 
 struct AppState {
@@ -66,6 +68,36 @@ fn own_exe() -> String {
         .ok()
         .and_then(|p| p.file_name().map(|n| n.to_string_lossy().to_lowercase()))
         .unwrap_or_default()
+}
+
+/// Nombre de programmes récents gardés.
+const RECENT_MAX: usize = 12;
+
+/// Programmes de Windows qui passent au premier plan quand on change de fenêtre (barre des
+/// tâches, Alt+Tab, menu Démarrer, recherche…) : jamais proposés pour un profil.
+const SYSTEM_PROGRAMS: &[&str] = &[
+    "explorer.exe",
+    "searchhost.exe",
+    "searchapp.exe",
+    "searchui.exe",
+    "startmenuexperiencehost.exe",
+    "shellexperiencehost.exe",
+    "shellhost.exe",
+    "applicationframehost.exe",
+    "textinputhost.exe",
+    "lockapp.exe",
+    "dwm.exe",
+];
+
+/// Ajoute un programme en tête des programmes récents (`exe` est déjà en minuscules).
+#[cfg_attr(not(windows), allow(dead_code))]
+fn remember(recents: &mut Vec<String>, exe: &str, me: &str) {
+    if exe.is_empty() || exe == me || SYSTEM_PROGRAMS.contains(&exe) {
+        return;
+    }
+    recents.retain(|x| x != exe);
+    recents.insert(0, exe.to_string());
+    recents.truncate(RECENT_MAX);
 }
 
 /// Met à jour l'état, l'icône et l'interface.
@@ -150,9 +182,7 @@ fn start_engine(app: &AppHandle) {
                 for event in rx {
                     match event {
                         Event::Foreground { exe, profile } => publish(&app, |s| {
-                            if !exe.is_empty() && exe != me {
-                                s.dernier_programme = exe.clone();
-                            }
+                            remember(&mut s.programmes_recents, &exe, &me);
                             s.programme = exe;
                             s.profil = profile;
                         }),
@@ -422,7 +452,29 @@ pub fn run() {
 
 #[cfg(test)]
 mod tests {
-    use super::clean_programs;
+    use super::{clean_programs, remember, RECENT_MAX};
+
+    #[test]
+    fn programmes_recents() {
+        let mut r = Vec::new();
+        for exe in [
+            "monjeu.exe",
+            "explorer.exe",
+            "sinistra.exe",
+            "",
+            "chrome.exe",
+        ] {
+            remember(&mut r, exe, "sinistra.exe");
+        }
+        assert_eq!(r, ["chrome.exe", "monjeu.exe"]);
+        remember(&mut r, "monjeu.exe", "sinistra.exe"); // revient en tête, sans doublon
+        assert_eq!(r, ["monjeu.exe", "chrome.exe"]);
+        for i in 0..20 {
+            remember(&mut r, &format!("p{i}.exe"), "sinistra.exe");
+        }
+        assert_eq!(r.len(), RECENT_MAX);
+        assert_eq!(r[0], "p19.exe");
+    }
 
     #[test]
     fn programmes() {

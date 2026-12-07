@@ -8,7 +8,7 @@ Le code est dans [`crates/sinistra-core/`](../crates/sinistra-core).
 
 | Module | Rôle |
 |---|---|
-| `keyboard` | Les 89 touches du modèle (position, taille, scancode), dans le même ordre que l'outil web. Fonctions `keys()`, `key(code)`, `scancode(code)`, `code_of(sc)`, `is_banned`, `is_modifier`. |
+| `keyboard` | Les 102 touches du modèle (89 à l'origine, plus Échap et F1-F12) (position, taille, scancode), dans le même ordre que l'outil web. Fonctions `keys()`, `key(code)`, `scancode(code)`, `code_of(sc)`, `is_banned`, `is_modifier`. |
 | `layout` | Les réglages (`Settings`, mêmes champs que l'état de l'outil web), les 26 actions par défaut, les préréglages (`Movement::oklm()`, `ijkl()`, `arrows()`, `numpad()`) et `compute()`, la traduction exacte de l'algorithme décrit dans [algorithme.md](algorithme.md). |
 | `profile` | Le format JSON des profils, sa lecture, sa vérification et sa conversion en scancodes pour le moteur. |
 

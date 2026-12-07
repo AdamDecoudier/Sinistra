@@ -27,14 +27,14 @@ The app and the web tool are in French.
 | **My movement keys** ("Mes touches de déplacement") | The 4 keys for Up, Left, Down, Right | The actions are placed around your keys, mirrored or simply shifted. |
 | **Full mirror** ("Miroir complet") | Swap Shift and Ctrl (option) | Each keyboard row is flipped around its centre (Q ↔ P, A ↔ ;, 1 ↔ 0…). |
 
-You can then click a key, then another, to move an action by hand. Details (French): [docs/modes.md](docs/modes.md).
+You can then click a key, then another, to move an action by hand. Every key can be remapped, including Esc and F1 to F12 ("Tout le clavier", Whole keyboard, button). Details (French): [docs/modes.md](docs/modes.md).
 
 ## Quick start
 
 **Windows app**
 1. Download and run the installer. If Windows shows "Windows protected your PC", click "More info", then "Run anyway". The installer is not code-signed: a certificate costs money every year and the project has no budget.
 2. Choose the layout (AZERTY or QWERTY) and a mode.
-3. Under **Mes profils** (My profiles), name the profile, add the game's program (switch to the game, come back, then click "Ajouter"), then **Enregistrer le profil** (Save profile). It is active immediately.
+3. Under **Mes profils** (My profiles), name the profile, add the game's program (switch to the game, come back, then pick it under "Programmes récents", Recent programs), then **Enregistrer le profil** (Save profile). It is active immediately.
 4. **Ctrl+Alt+F12** turns the remapping off or on at any time.
 
 **Web tool**

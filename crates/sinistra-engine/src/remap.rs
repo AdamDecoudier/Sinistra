@@ -130,6 +130,36 @@ impl Stats {
     }
 }
 
+/// État des touches Ctrl et Alt **physiques**, pour le raccourci d'urgence.
+///
+/// Windows ne peut pas servir ici : si Ctrl ou Alt sont remappées, la touche physique envoie
+/// autre chose et Windows ne les voit plus enfoncées. Alt Gr compte comme Ctrl + Alt, comme
+/// sous Windows.
+#[derive(Debug, Default, Clone, Copy)]
+pub struct PhysicalMods {
+    ctrl: [bool; 2],
+    alt: [bool; 2],
+}
+
+impl PhysicalMods {
+    /// À appeler pour chaque frappe physique, avant le remappage.
+    pub fn update(&mut self, sc: Sc, up: bool) {
+        let down = !up;
+        match sc {
+            0x01D => self.ctrl[0] = down,
+            0x11D => self.ctrl[1] = down,
+            0x038 => self.alt[0] = down,
+            0x138 => self.alt[1] = down, // Alt Gr : vaut Ctrl + Alt à elle seule
+            _ => {}
+        }
+    }
+
+    /// Ctrl et Alt sont enfoncées (Alt Gr suffit).
+    pub fn ctrl_alt(&self) -> bool {
+        (self.ctrl.contains(&true) && self.alt.contains(&true)) || self.alt[1]
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -204,5 +234,27 @@ mod tests {
         assert_eq!((s.keys, s.replaced), (2, 1));
         assert_eq!(s.max, Duration::from_micros(80));
         assert!((s.mean_us() - 60.0).abs() < 1e-9);
+    }
+
+    #[test]
+    fn modificateurs_physiques() {
+        let mut m = PhysicalMods::default();
+        assert!(!m.ctrl_alt());
+        m.update(0x01D, false); // Ctrl gauche
+        assert!(!m.ctrl_alt());
+        m.update(0x038, false); // Alt gauche
+        assert!(m.ctrl_alt());
+        m.update(0x01D, true);
+        assert!(!m.ctrl_alt());
+        m.update(0x11D, false); // Ctrl droite
+        assert!(m.ctrl_alt());
+        m.update(0x038, true);
+        m.update(0x11D, true);
+        assert!(!m.ctrl_alt());
+        m.update(0x138, false); // Alt Gr seule
+        assert!(m.ctrl_alt());
+        m.update(0x138, true);
+        m.update(0x021, false); // autre touche : sans effet
+        assert!(!m.ctrl_alt());
     }
 }

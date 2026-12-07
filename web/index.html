@@ -94,6 +94,8 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
 .pgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px 48px;align-items:start}
 .field{display:block;margin:0 0 14px}
 .field span{display:block;font-weight:600;margin-bottom:4px}
+.btn.mini{min-height:32px;padding:0 10px}.addk{align-items:flex-end;margin-top:14px}
+.field select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:44px}
 .field input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
 .plist{display:grid;gap:10px}
 .pcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
@@ -192,22 +194,29 @@ row(3,0,[['ShiftLeft',1.25],'IntlBackslash',...L('Z X C V B N M'),'Comma','Perio
 row(4,0,[['ControlLeft',1.25],['MetaLeft',1.25],['AltLeft',1.25],['Space',6.25],['AltRight',1.25],['MetaRight',1.25],['ContextMenu',1.25],['ControlRight',1.25]]);
 row(0,15.5,['Insert','Home','PageUp']);row(1,15.5,['Delete','End','PageDown']);row(3,16.5,['ArrowUp']);row(4,15.5,['ArrowLeft','ArrowDown','ArrowRight']);
 row(0,19,['NumLock','NumpadDivide','NumpadMultiply','NumpadSubtract']);row(1,19,['Numpad7','Numpad8','Numpad9',['NumpadAdd',1,2]]);row(2,19,['Numpad4','Numpad5','Numpad6']);row(3,19,['Numpad1','Numpad2','Numpad3',['NumpadEnter',1,2]]);row(4,19,[['Numpad0',2],'NumpadDecimal']);
+// Rangée Échap / F1-F12 : ajoutée en dernier pour garder l'ordre des autres touches (il départage les égalités).
+row(-1.25,0,['Escape']);row(-1.25,2,['F1','F2','F3','F4']);row(-1.25,6.5,['F5','F6','F7','F8']);row(-1.25,11,['F9','F10','F11','F12']);
 
-const NAMES={Backspace:'⌫',Tab:'Tab',Enter:'Entrée',CapsLock:'Verr.',ShiftLeft:'Maj',ShiftRight:'Maj',ControlLeft:'Ctrl',ControlRight:'Ctrl',MetaLeft:'Win',MetaRight:'Win',AltLeft:'Alt',AltRight:'Alt Gr',Space:'Espace',ContextMenu:'Menu',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Insert:'Inser',Home:'Début',PageUp:'Pg↑',Delete:'Suppr',End:'Fin',PageDown:'Pg↓',NumLock:'Num',NumpadDivide:'/',NumpadMultiply:'*',NumpadSubtract:'−',NumpadAdd:'+',NumpadEnter:'Entr',NumpadDecimal:'.'};
+const NAMES={Escape:'Échap',Backspace:'⌫',Tab:'Tab',Enter:'Entrée',CapsLock:'Verr.',ShiftLeft:'Maj',ShiftRight:'Maj',ControlLeft:'Ctrl',ControlRight:'Ctrl',MetaLeft:'Win',MetaRight:'Win',AltLeft:'Alt',AltRight:'Alt Gr',Space:'Espace',ContextMenu:'Menu',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Insert:'Inser',Home:'Début',PageUp:'Pg↑',Delete:'Suppr',End:'Fin',PageDown:'Pg↓',NumLock:'Num',NumpadDivide:'/',NumpadMultiply:'*',NumpadSubtract:'−',NumpadAdd:'+',NumpadEnter:'Entr',NumpadDecimal:'.'};
 const LAY={azerty:{Backquote:'²',Minus:')',Equal:'=',KeyQ:'A',KeyW:'Z',KeyA:'Q',KeyZ:'W',Semicolon:'M',KeyM:',',Comma:';',Period:':',Slash:'!',BracketLeft:'^',BracketRight:'$',Quote:'ù',Backslash:'*',IntlBackslash:'<'},
   qwerty:{Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Backslash:'\\',Comma:',',Period:'.',Slash:'/',IntlBackslash:'\\'}};
 const SC={Backquote:'029',Minus:'00C',Equal:'00D',Backspace:'00E',Tab:'00F',BracketLeft:'01A',BracketRight:'01B',Enter:'01C',ControlLeft:'01D',Semicolon:'027',Quote:'028',ShiftLeft:'02A',Backslash:'02B',Comma:'033',Period:'034',Slash:'035',ShiftRight:'036',NumpadMultiply:'037',AltLeft:'038',Space:'039',CapsLock:'03A',NumLock:'145',NumpadDivide:'135',NumpadSubtract:'04A',NumpadAdd:'04E',NumpadDecimal:'053',IntlBackslash:'056',NumpadEnter:'11C',ControlRight:'11D',AltRight:'138',Home:'147',ArrowUp:'148',PageUp:'149',ArrowLeft:'14B',ArrowRight:'14D',End:'14F',ArrowDown:'150',PageDown:'151',Insert:'152',Delete:'153',MetaLeft:'15B',MetaRight:'15C',ContextMenu:'15D'};
 const hx=n=>n.toString(16).toUpperCase().padStart(3,'0');
 DIG.forEach((c,i)=>SC[c]=hx(i+2));
 [['QWERTYUIOP',0x10],['ASDFGHJKL',0x1E],['ZXCVBNM',0x2C]].forEach(([s,b])=>s.split('').forEach((ch,i)=>SC['Key'+ch]=hx(b+i)));
+SC.Escape='001';for(let i=1;i<=12;i++)SC['F'+i]=hx(i<=10?0x3A+i:0x4C+i);
 Object.entries({7:0x47,8:0x48,9:0x49,4:0x4B,5:0x4C,6:0x4D,1:0x4F,2:0x50,3:0x51,0:0x52}).forEach(([d,v])=>SC['Numpad'+d]=hx(v));
 
 const ACT0=[['KeyW','Avancer'],['KeyA','Aller à gauche'],['KeyS','Reculer'],['KeyD','Aller à droite'],['Space','Sauter'],['ShiftLeft','Courir'],['ControlLeft',"S'accroupir"],['KeyE','Interagir'],['KeyR','Recharger'],['KeyQ','Capacité 1'],['KeyF','Capacité 2'],['KeyC','Glissade'],['KeyG','Grenade'],['KeyV','Mêlée'],['KeyX','Marqueur (ping)'],['KeyZ','Émote'],['KeyT','Chat'],['KeyB','Boutique'],['Tab','Carte / scores'],['CapsLock','Micro (push-to-talk)'],['Digit1','Arme 1'],['Digit2','Arme 2'],['Digit3','Arme 3'],['Digit4','Objet 4'],['Digit5','Objet 5'],['AltLeft','Marcher']];
+const ACT_DEF=new Set(ACT0.map(a=>a[0]));
 const DIRS=['up','left','down','right'],DIRN={up:'Haut',left:'Gauche',down:'Bas',right:'Droite'};
 const SRC_MV={up:'KeyW',left:'KeyA',down:'KeyS',right:'KeyD'},MVS=Object.values(SRC_MV);
 const PRESETS={oklm:{m:{up:'KeyO',left:'KeyK',down:'KeyL',right:'Semicolon'}},ijkl:{m:{up:'KeyI',left:'KeyJ',down:'KeyK',right:'KeyL'}},arrows:{n:'Flèches',m:{up:'ArrowUp',left:'ArrowLeft',down:'ArrowDown',right:'ArrowRight'}},pad:{n:'Pavé 8 4 5 6',m:{up:'Numpad8',left:'Numpad4',down:'Numpad5',right:'Numpad6'}}};
 const MROWS=[DIG,L('Q W E R T Y U I O P'),[...L('A S D F G H J K L'),'Semicolon'],[...L('Z X C V B N M'),'Comma','Period','Slash']];
 const BAN=new Set(['MetaLeft','MetaRight','NumLock']);
+// Placement automatique : Échap et F1-F12 restent entre elles (une action de cette rangée va sur cette rangée,
+// les autres jamais). Une retouche manuelle peut tout de même les mélanger.
+const FROW=new Set(['Escape',...Array.from({length:12},(_,i)=>'F'+(i+1))]);
 const MOD=new Set(['ShiftLeft','ShiftRight','ControlLeft','ControlRight','AltLeft','AltRight']);
 const STORE='clavier-gaucher-v1';
 const def=()=>({mode:'auto',layout:'azerty',move:{...PRESETS.ijkl.m},mirror:true,keep:true,mods:true,acts:ACT0.map(([src,name])=>({src,name,on:true})),ov:{},fmt:'ahk'});
@@ -238,7 +247,7 @@ function compute(){
   const dd=c=>Math.hypot(KM[c].cx-cs.x,KM[c].cy-cs.y);
   rest.filter(a=>!res[a.src]).sort((a,b)=>dd(a.src)-dd(b.src)).forEach(a=>{
     const k=KM[a.src],dx=k.cx-cs.x,dy=k.cy-cs.y,wx=ct.x+(mir?-dx:dx),wy=ct.y+dy;let best=null,bc=1e9;
-    for(const q of K){if(used.has(q.c)||BAN.has(q.c))continue;let c=Math.hypot(q.cx-wx,(q.cy-wy)*1.3);
+    for(const q of K){if(used.has(q.c)||BAN.has(q.c)||FROW.has(q.c)!==FROW.has(a.src))continue;let c=Math.hypot(q.cx-wx,(q.cy-wy)*1.3);
       if(MOD.has(q.c)&&MOD.has(a.src))c-=1.2;else if(MOD.has(q.c)!==MOD.has(a.src))c+=.4;
       if(c<bc){bc=c;best=q.c;}}
     if(best){res[a.src]=best;used.add(best);}
@@ -247,12 +256,15 @@ function compute(){
   return out;
 }
 
+// Touches qu'on peut encore ajouter comme action : tout le clavier sauf Windows, Verr. num. et les touches déjà listées.
+const addable=()=>K.map(k=>k.c).filter(c=>!BAN.has(c)&&!S.acts.some(a=>a.src===c));
+function addKeys(list){commit(()=>{for(const c of list)if(!BAN.has(c)&&!S.acts.some(a=>a.src===c))S.acts.push({src:c,name:'',on:true});});}
 function save(){try{localStorage.setItem(STORE,JSON.stringify(S))}catch(e){}}
 function commit(fn){U.push(JSON.stringify(S));if(U.length>60)U.shift();fn();save();render();}
 let R=[],byDst={},bySrc={};
 
 function renderKb(){
-  const wrap=$('#wrap'),kb=$('#kb'),u=Math.max(30,Math.min(54,Math.floor(wrap.clientWidth/23))),top=.9*u;
+  const wrap=$('#wrap'),kb=$('#kb'),u=Math.max(30,Math.min(54,Math.floor(wrap.clientWidth/23))),top=(.9+1.25)*u;
   kb.style.width=23*u+'px';kb.style.height=5*u+top+'px';
   const tm=target(),focus=hov&&(byDst[hov]||bySrc[hov]);
   const keys=K.map(k=>{
@@ -294,7 +306,7 @@ function describe(c){
 function renderInfo(){
   let t=note;
   if(!t&&hov&&KM[hov])t=describe(hov);
-  if(!t&&sel){const r=bySrc[sel];t=`« ${esc(r?r.name:'')} » sélectionnée : cliquez la touche où la poser (échange si elle est prise).`;}
+  if(!t&&sel){const r=bySrc[sel];t=`« ${esc(r?(r.name||labL(r.src)):'')} » sélectionnée : cliquez la touche où la poser (échange si elle est prise).`;}
   if(!t&&pick&&S.mode==='move')t=`Choisissez la touche <b>${DIRN[pick]}</b> : cliquez-la ou appuyez dessus.`;
   if(!t)t=S.mode==='mirror'?'Survolez une touche pour voir son échange.':'Survolez une touche pour le détail. Cliquez une touche bleue, puis une autre, pour la déplacer.';
   $('#info').innerHTML=t;
@@ -336,12 +348,18 @@ function renderTable(){
   const moved=R.filter(r=>r.src!==r.dst).length;
   $('#tbl').innerHTML=`<h2>Vos actions · ${moved} touches déplacées</h2>
   <p class="mute">Renommez les actions selon votre jeu, décochez celles qui ne servent pas. Exemple de jeu de tir, à adapter.</p>
-  <table><thead><tr><th style="width:44px"><span class="sr">Actif</span></th><th>Action</th><th>Avant</th><th>Après</th></tr></thead><tbody>
+  <table><thead><tr><th style="width:44px"><span class="sr">Actif</span></th><th>Action</th><th>Avant</th><th>Après</th><th style="width:44px"><span class="sr">Retirer</span></th></tr></thead><tbody>
   ${S.acts.map((a,i)=>{const r=bySrc[a.src],mv=MVS.includes(a.src);return `<tr class="${a.on?'':'off'} ${sel===a.src?'cur':''}">
     <td><input type="checkbox" data-on="${i}" aria-label="Activer ${esc(a.name)}" ${a.on?'checked':''} ${mv?'disabled':''}></td>
-    <td><input type="text" id="act-${i}" data-name="${i}" value="${esc(a.name)}" aria-label="Nom de l'action"></td>
-    <td>${kc(a.src)}</td><td>${r&&a.on?kc(r.dst,mv?'mv':'act'):'<span class="mute">—</span>'}</td></tr>`;}).join('')}
-  </tbody></table>`;
+    <td><input type="text" id="act-${i}" data-name="${i}" value="${esc(a.name)}" placeholder="${esc('Touche '+labL(a.src))}" aria-label="Nom de l'action"></td>
+    <td>${kc(a.src)}</td><td>${r&&a.on?kc(r.dst,mv?'mv':'act'):'<span class="mute">—</span>'}</td>
+    <td>${ACT_DEF.has(a.src)?'':`<button class="btn mini" data-del="${i}" aria-label="Retirer ${esc(labL(a.src))}" title="Retirer">✕</button>`}</td></tr>`;}).join('')}
+  </tbody></table>
+  ${(()=>{const av=addable(),added=S.acts.filter(a=>!ACT_DEF.has(a.src)).length,lost=S.acts.filter(a=>a.on&&!bySrc[a.src]).length;
+    return `<div class="row addk">${av.length?`<label class="field" style="margin:0"><span>Remapper une autre touche</span><select id="add-key">${av.map(c=>`<option value="${c}">${esc(labL(c))}</option>`).join('')}</select></label>
+    <button class="btn" id="add-one">Ajouter</button><button class="btn" id="add-all">Tout le clavier (${av.length} touches)</button>`:'<span class="mute">Tout le clavier est remappé.</span>'}
+    ${added?`<button class="btn" id="add-clear">${added>1?`Retirer les ${added} touches ajoutées`:'Retirer la touche ajoutée'}</button>`:''}</div>
+    <p class="mute" style="font-size:14px">Vous pouvez aussi cliquer une touche grise du clavier pour l'ajouter. Windows et Verr. num. ne sont jamais remappées.${lost?` <b>${lost>1?lost+' touches':'1 touche'} sans place libre</b> (marquées —) : déplacez ou décochez d'autres actions.`:''}</p>`;})()}`;
 }
 
 function exportText(){
@@ -369,7 +387,18 @@ function keyClick(c){
   if(S.mode==='move'&&pick){if(BAN.has(c)){note='Évitez les touches Windows et Verr. num.';renderInfo();return;}setPick(c);return;}
   if(S.mode==='mirror'){hov=c;render();return;}
   const at=byDst[c];
-  if(!sel){if(at&&!at.mv)sel=at.src;else if(at)note='Les touches de déplacement se règlent dans « Mes touches ».';else note=describe(c);render();return;}
+  if(!sel){
+    if(at&&!at.mv)sel=at.src;
+    else if(at)note='Les touches de déplacement se règlent dans « Mes touches ».';
+    else if(!BAN.has(c)&&!bySrc[c]){
+      const ex=S.acts.find(a=>a.src===c);
+      commit(()=>{if(ex)ex.on=true;else S.acts.push({src:c,name:'',on:true});});
+      const r=bySrc[c];if(r){sel=c;note=`${esc(labL(c))} ajoutée : elle est maintenant sur <b>${esc(labL(r.dst))}</b>. Cliquez une autre touche pour la déplacer, ou Échap.`;}
+      else note=`${esc(labL(c))} ajoutée, mais aucune touche libre ne reste pour elle.`;
+      render();return;
+    }
+    else note=describe(c);
+    render();return;}
   if(at&&at.src===sel){sel=null;render();return;}
   if((at&&at.mv)||BAN.has(c)){note='Cette touche n\'est pas disponible.';renderInfo();return;}
   const cur=bySrc[sel],s=sel;sel=null;
@@ -386,6 +415,10 @@ document.addEventListener('click',e=>{
   else if(d.fmt)commit(()=>S.fmt=d.fmt);
   else if(d.slot){pick=pick===d.slot?null:d.slot;sel=null;render();}
   else if(d.pre){pick=null;commit(()=>{S.move={...PRESETS[d.pre].m};S.ov={};});}
+  else if(d.del){const i=+d.del;sel=null;commit(()=>S.acts.splice(i,1));}
+  else if(t.id==='add-one'){const c=$('#add-key').value;sel=null;addKeys([c]);}
+  else if(t.id==='add-all'){sel=null;addKeys(addable());}
+  else if(t.id==='add-clear'){sel=null;commit(()=>{S.acts=S.acts.filter(a=>ACT_DEF.has(a.src));for(const k of Object.keys(S.ov))if(!ACT_DEF.has(k))delete S.ov[k];});}
   else if(t.id==='undo'&&U.length){S=JSON.parse(U.pop());sel=null;save();render();}
   else if(t.id==='reset'){const m=S.mode,l=S.layout;commit(()=>{S=Object.assign(def(),{mode:m,layout:l});});sel=null;}
   else if(t.id==='copy'){const txt=$('#out').textContent;Promise.resolve().then(()=>navigator.clipboard.writeText(txt)).then(()=>{t.textContent='Copié';setTimeout(()=>t.textContent='Copier',1500);}).catch(()=>{const r=document.createRange();r.selectNodeContents($('#out'));const s=getSelection();s.removeAllRanges();s.addRange(r);t.textContent='Sélectionné : Ctrl+C';});}
@@ -402,15 +435,15 @@ $('#kb').addEventListener('mouseover',e=>{const k=e.target.closest('[data-k]');c
 $('#kb').addEventListener('mouseleave',()=>{hov=null;renderKb();renderInfo();});
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input'))return;
-  if(S.mode==='move'&&pick&&KM[e.code]&&!BAN.has(e.code)){e.preventDefault();setPick(e.code);}
-  else if(e.key==='Escape'){sel=null;pick=null;note='';render();}
+  if(e.key==='Escape'){sel=null;pick=null;note='';render();}
+  else if(S.mode==='move'&&pick&&KM[e.code]&&!BAN.has(e.code)){e.preventDefault();setPick(e.code);}
 });
 
 // ---------- Application Windows (Tauri) : profils et état du moteur ----------
 const TA=window.__TAURI__;
-let cur=null,lastExe='',delArm=null,appStatus=null,appProfs=null;
+let cur=null,recents=[],delArm=null,appStatus=null,appProfs=null;
 function appMsg(t,err){const m=$('#prof-msg');m.textContent=t||'';m.classList.toggle('err',!!err);}
-function appWarn(){const p=$('#prof-progs').value.trim();$('#prof-warn').textContent=p?'':'Sans programme, ce profil s\'applique partout, y compris quand vous écrivez dans les autres logiciels.';}
+function appWarn(){const p=$('#prof-progs').value.trim();$('#prof-warn').textContent=p?'':'Sans programme, ce profil s\'applique partout, y compris quand vous écrivez dans les autres logiciels.';if(TA)appRecents();}
 // Profil qui s'applique à un programme, même règle que le moteur : le premier qui le cite,
 // sinon le premier sans programme, sinon aucun.
 function appProfileFor(exe){
@@ -419,7 +452,7 @@ function appProfileFor(exe){
 }
 function appShow(s){
   if(s)appStatus=s;s=appStatus;if(!s)return;
-  lastExe=s.dernier_programme||'';
+  recents=Array.isArray(s.programmes_recents)?s.programmes_recents:[];const lastExe=recents[0]||'';
   const none=appProfs&&!appProfs.length;
   const dot=$('#app-dot');dot.className='dot '+(s.erreur?'':!s.actif?'off':none?'warn':'on');
   $('#app-etat').textContent=s.erreur?'Moteur arrêté':!s.actif?'Remappage coupé':none?'Aucun profil enregistré : aucune touche n\'est remappée':'Remappage actif';
@@ -430,7 +463,17 @@ function appShow(s){
   $('#app-detail').textContent=detail;
   $('#app-toggle').textContent=s.actif?'Couper le remappage':'Réactiver le remappage';
   $('#app-toggle').disabled=!s.moteur;
-  $('#prof-last').innerHTML=lastExe?`Dernier programme détecté : <b>${esc(lastExe)}</b> <button class="btn" id="prof-add" style="min-height:36px;margin-left:6px">Ajouter</button>`:'Astuce : ouvrez votre jeu, puis revenez ici pour l\'ajouter en un clic.';
+  appRecents();
+}
+// Programmes récents : un bouton par programme pour l'ajouter au profil en cours.
+function appProgs(){return $('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);}
+function appRecents(){
+  const inField=new Set(appProgs().map(x=>x.toLowerCase()));
+  $('#prof-last').innerHTML=recents.length
+    ?`Programmes récents, du plus récent au plus ancien : <span class="row" style="margin-top:6px">${recents.map(x=>inField.has(x.toLowerCase())
+        ?`<button class="btn mini" disabled>✓ ${esc(x)}</button>`
+        :`<button class="btn mini" data-addexe="${esc(x)}" title="Ajouter ${esc(x)} au profil">+ ${esc(x)}</button>`).join('')}</span>`
+    :'Astuce : ouvrez votre jeu, puis revenez ici : il apparaîtra dans la liste des programmes récents.';
 }
 function appList(){
   TA.core.invoke('profils').then(r=>{
@@ -472,7 +515,7 @@ function appInit(){
     const t=e.target.closest('button');if(!t)return;
     if(t.id==='app-dl')inv('ouvrir_telechargement').catch(err=>appMsg(String(err),true));
     else if(t.id==='app-toggle'&&appStatus)inv('activer',{actif:!appStatus.actif});
-    else if(t.id==='prof-add'&&lastExe){const v=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.some(x=>x.toLowerCase()===lastExe.toLowerCase()))v.push(lastExe);$('#prof-progs').value=v.join(', ');appWarn();}
+    else if(t.dataset.addexe){const exe=t.dataset.addexe,v=appProgs();if(!v.some(x=>x.toLowerCase()===exe.toLowerCase()))v.push(exe);$('#prof-progs').value=v.join(', ');appWarn();}
     else if(t.id==='prof-new'){cur=null;delArm=null;$('#prof-nom').value='';$('#prof-progs').value='';appWarn();appMsg('Nouveau profil : réglez le clavier, puis enregistrez.');appList();}
     else if(t.id==='prof-save'){
       const programmes=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);

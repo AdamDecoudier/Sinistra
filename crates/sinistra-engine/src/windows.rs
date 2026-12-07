@@ -23,9 +23,8 @@ use windows_sys::Win32::System::Threading::{
 };
 use windows_sys::Win32::UI::Accessibility::{SetWinEventHook, UnhookWinEvent, HWINEVENTHOOK};
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
-    GetAsyncKeyState, GetLastInputInfo, SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT,
-    KEYEVENTF_EXTENDEDKEY, KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, LASTINPUTINFO, VK_CONTROL, VK_F12,
-    VK_MENU,
+    GetLastInputInfo, SendInput, INPUT, INPUT_0, INPUT_KEYBOARD, KEYBDINPUT, KEYEVENTF_EXTENDEDKEY,
+    KEYEVENTF_KEYUP, KEYEVENTF_SCANCODE, LASTINPUTINFO, VK_F12,
 };
 use windows_sys::Win32::UI::WindowsAndMessaging::{
     CallNextHookEx, DispatchMessageW, GetForegroundWindow, GetMessageW, GetWindowThreadProcessId,
@@ -35,7 +34,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     WM_USER,
 };
 
-use crate::remap::{Action, Remapper, Stats};
+use crate::remap::{Action, PhysicalMods, Remapper, Stats};
 use crate::select::{choose_profile, display_name, exe_name, mapping};
 use crate::{Command, Event};
 
@@ -48,6 +47,7 @@ const GRACE_MS: u32 = 500;
 
 struct Ctx {
     remap: Remapper,
+    mods: PhysicalMods,
     profiles: Vec<Profile>,
     excluded: Vec<String>,
     active: Option<usize>,
@@ -167,6 +167,7 @@ fn run(
         CTX.with(|c| {
             *c.borrow_mut() = Some(Ctx {
                 remap: Remapper::default(),
+                mods: PhysicalMods::default(),
                 profiles,
                 excluded: Vec::new(),
                 active: None,
@@ -338,6 +339,8 @@ fn watchdog() {
                     UnhookWindowsHookEx(ctx.hook);
                     ctx.hook = fresh;
                     ctx.stats.reinstalls += 1;
+                    // Des relâchements ont pu être manqués pendant que le hook était retiré.
+                    ctx.mods = PhysicalMods::default();
                 }
                 ctx.last_hook_tick = GetTickCount();
             }
@@ -368,11 +371,6 @@ fn send(sc: Sc, up: bool) {
     unsafe { SendInput(1, &input, std::mem::size_of::<INPUT>() as i32) };
 }
 
-fn is_down(vk: u16) -> bool {
-    let state = unsafe { GetAsyncKeyState(vk as i32) };
-    state < 0
-}
-
 /// Traite une frappe physique. Renvoie `true` pour la bloquer.
 fn handle_key(k: &KBDLLHOOKSTRUCT) -> bool {
     let start = Instant::now();
@@ -386,7 +384,9 @@ fn handle_key(k: &KBDLLHOOKSTRUCT) -> bool {
     with_ctx(|ctx| {
         ctx.last_hook_tick = unsafe { GetTickCount() };
 
-        if !up && k.vkCode == u32::from(VK_F12) && is_down(VK_CONTROL) && is_down(VK_MENU) {
+        ctx.mods.update(sc, up);
+        // Ctrl et Alt physiques : le raccourci marche même si elles sont remappées.
+        if !up && k.vkCode == u32::from(VK_F12) && ctx.mods.ctrl_alt() {
             let on = !ctx.remap.enabled();
             set_enabled(ctx, on);
             return true;

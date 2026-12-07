@@ -33,7 +33,7 @@ Un programme qui intercepte le clavier ressemble, pour un antivirus, à un enreg
 1. Choisissez la disposition (AZERTY ou QWERTY) et un mode : la proposition automatique place ZQSD sur **OKLM**.
 2. Dans **Mes profils**, donnez un nom au profil, puis cliquez **« Enregistrer le profil »**.
    - **Sans programme**, le profil s'applique partout, y compris quand vous écrivez un texte.
-   - **Avec un programme** (par exemple `MonJeu.exe`), il ne s'applique que dans ce programme. Le plus simple : ouvrez le jeu, revenez dans Sinistra, puis cliquez **« Ajouter »** à côté de « Dernier programme détecté ».
+   - **Avec un programme** (par exemple `MonJeu.exe`), il ne s'applique que dans ce programme. Le plus simple : ouvrez le jeu, revenez dans Sinistra, puis cliquez sur le jeu (**« + MonJeu.exe »**) dans la liste **« Programmes récents »**.
 3. Le profil est actif tout de suite. Vous pouvez fermer la fenêtre : Sinistra reste actif près de l'horloge.
 
 Tant qu'aucun profil n'est enregistré, aucune touche n'est remappée.
