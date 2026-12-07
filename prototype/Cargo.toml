@@ -1,0 +1,24 @@
+[package]
+name = "sinistra-proto"
+version = "0.0.1"
+edition = "2021"
+description = "Phase 0 de Sinistra : prototype console du moteur de remappage clavier pour Windows"
+license = "MIT"
+publish = false
+
+[dependencies]
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+  "Win32_Foundation",
+  "Win32_System_Console",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+opt-level = 3
+lto = true
