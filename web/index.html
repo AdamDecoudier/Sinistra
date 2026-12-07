@@ -90,7 +90,7 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
 .appbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;background:var(--panel);border-block:1px solid var(--line);padding-block:14px}
 .appbar p{margin:0}
 .dot{display:inline-block;width:12px;height:12px;border-radius:50%;background:#9aa0ad;margin-right:8px;vertical-align:0}
-.dot.on{background:#20b26b}.dot.off{background:var(--mv)}
+.dot.on{background:#20b26b}.dot.off{background:var(--mv)}.dot.warn{background:#e0a100}
 .pgrid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:24px 48px;align-items:start}
 .field{display:block;margin:0 0 14px}
 .field span{display:block;font-weight:600;margin-bottom:4px}
@@ -408,20 +408,33 @@ document.addEventListener('keydown',e=>{
 
 // ---------- Application Windows (Tauri) : profils et état du moteur ----------
 const TA=window.__TAURI__;
-let cur=null,lastExe='',delArm=null,appStatus=null;
+let cur=null,lastExe='',delArm=null,appStatus=null,appProfs=null;
 function appMsg(t,err){const m=$('#prof-msg');m.textContent=t||'';m.classList.toggle('err',!!err);}
 function appWarn(){const p=$('#prof-progs').value.trim();$('#prof-warn').textContent=p?'':'Sans programme, ce profil s\'applique partout, y compris quand vous écrivez dans les autres logiciels.';}
+// Profil qui s'applique à un programme, même règle que le moteur : le premier qui le cite,
+// sinon le premier sans programme, sinon aucun.
+function appProfileFor(exe){
+  const n=String(exe).toLowerCase();
+  return (appProfs||[]).find(p=>p.programmes.some(x=>x.toLowerCase()===n))||(appProfs||[]).find(p=>!p.programmes.length)||null;
+}
 function appShow(s){
-  appStatus=s;lastExe=s.dernier_programme||'';
-  const dot=$('#app-dot');dot.className='dot '+(s.erreur?'':s.actif?'on':'off');
-  $('#app-etat').textContent=s.erreur?'Moteur arrêté':s.actif?'Remappage actif':'Remappage coupé';
-  $('#app-detail').textContent=s.erreur?s.erreur:` · Premier plan : ${s.programme||'—'} · ${s.profil?'profil « '+s.profil+' »':'aucun profil'}`;
+  if(s)appStatus=s;s=appStatus;if(!s)return;
+  lastExe=s.dernier_programme||'';
+  const none=appProfs&&!appProfs.length;
+  const dot=$('#app-dot');dot.className='dot '+(s.erreur?'':!s.actif?'off':none?'warn':'on');
+  $('#app-etat').textContent=s.erreur?'Moteur arrêté':!s.actif?'Remappage coupé':none?'Aucun profil enregistré : aucune touche n\'est remappée':'Remappage actif';
+  let detail='';
+  if(s.erreur)detail=s.erreur;
+  else if(none)detail=' · Le clavier affiché est un aperçu. Pour l\'appliquer, cliquez « Enregistrer le profil » dans « Mes profils », plus bas.';
+  else if(lastExe&&appProfs){const p=appProfileFor(lastExe);detail=` · Dans ${lastExe} : ${p?'profil « '+p.nom+' »':'aucun profil, touches normales'}`;}
+  $('#app-detail').textContent=detail;
   $('#app-toggle').textContent=s.actif?'Couper le remappage':'Réactiver le remappage';
   $('#app-toggle').disabled=!s.moteur;
   $('#prof-last').innerHTML=lastExe?`Dernier programme détecté : <b>${esc(lastExe)}</b> <button class="btn" id="prof-add" style="min-height:36px;margin-left:6px">Ajouter</button>`:'Astuce : ouvrez votre jeu, puis revenez ici pour l\'ajouter en un clic.';
 }
 function appList(){
   TA.core.invoke('profils').then(r=>{
+    appProfs=r.profils;appShow();
     $('#prof-dir').textContent='Dossier des profils : '+r.dossier;
     const items=r.profils.map(p=>`<div class="pcard ${p.id===cur?'cur':''}"><div><b>${esc(p.nom)}</b><br><span class="mute">${p.programmes.length?'pour '+esc(p.programmes.join(', ')):'partout'} · ${p.touches} touches</span></div>
       <div class="row">${p.modifiable?`<button class="btn" data-pload="${esc(p.id)}">Modifier</button>`:''}<button class="btn" data-pdel="${esc(p.id)}">${delArm===p.id?'Confirmer la suppression':'Supprimer'}</button></div></div>`);
