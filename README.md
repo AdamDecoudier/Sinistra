@@ -1,0 +1,39 @@
+# Sinistra
+
+Outil de remappage de clavier pour gauchers.
+
+Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavier**. Les jeux et logiciels placent leurs touches pour la main gauche (ZQSD / WASD et leurs voisines). Sinistra propose un nouveau placement de ces touches sous la main droite et génère le script ou la configuration qui l'applique.
+
+- Démo en ligne : https://claude.ai/artifact/51NZBsUJyzucb4sRXMXxai
+- Code de l'outil : [`web/index.html`](web/index.html). C'est une seule page HTML, sans dépendance ni compilation. Ouvrez-la dans un navigateur.
+
+## Les trois modes
+
+| Mode | Ce que vous choisissez | Ce que l'outil fait |
+|---|---|---|
+| **Proposition automatique** | Rien | ZQSD devient **OKLM**. Les autres actions sont placées en miroir autour. |
+| **Mes touches de déplacement** | Les 4 touches Haut, Gauche, Bas, Droite | Les actions sont placées autour de vos touches, en miroir ou en simple décalage. |
+| **Miroir complet** | Inverser Maj et Ctrl (option) | Chaque rangée du clavier est inversée autour de son centre (A ↔ P, Q ↔ M, 1 ↔ 0…). |
+
+Le détail est dans [docs/modes.md](docs/modes.md).
+
+## Documentation
+
+- [docs/modes.md](docs/modes.md) : les trois modes, les préréglages, les options et la retouche manuelle.
+- [docs/algorithme.md](docs/algorithme.md) : comment les touches sont placées (modèle du clavier, calcul du miroir, ordre de placement).
+- [docs/export.md](docs/export.md) : les formats AutoHotkey v2, keyd et JSON, et comment les installer.
+- [docs/architecture.md](docs/architecture.md) : l'organisation du code de `web/index.html` et les pistes d'évolution.
+
+## Démarrage rapide
+
+1. Ouvrez `web/index.html` dans un navigateur.
+2. Choisissez la disposition (AZERTY ou QWERTY) et un mode.
+3. Renommez les actions selon votre jeu et décochez celles qui ne servent pas.
+4. Si besoin, cliquez une touche bleue puis une autre pour déplacer une action.
+5. Dans « Exporter », choisissez le format, puis cliquez « Copier ».
+
+> Le plus sûr est de réassigner les touches dans les options du jeu, en vous servant du tableau comme référence. Certains anti-triche de jeux compétitifs n'acceptent pas les outils de remappage comme AutoHotkey.
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
