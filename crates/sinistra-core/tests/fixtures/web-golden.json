@@ -1,0 +1,6752 @@
+{
+ "scancodes": {
+  "Backquote": 41,
+  "Minus": 12,
+  "Equal": 13,
+  "Backspace": 14,
+  "Tab": 15,
+  "BracketLeft": 26,
+  "BracketRight": 27,
+  "Enter": 28,
+  "ControlLeft": 29,
+  "Semicolon": 39,
+  "Quote": 40,
+  "ShiftLeft": 42,
+  "Backslash": 43,
+  "Comma": 51,
+  "Period": 52,
+  "Slash": 53,
+  "ShiftRight": 54,
+  "NumpadMultiply": 55,
+  "AltLeft": 56,
+  "Space": 57,
+  "CapsLock": 58,
+  "NumLock": 325,
+  "NumpadDivide": 309,
+  "NumpadSubtract": 74,
+  "NumpadAdd": 78,
+  "NumpadDecimal": 83,
+  "IntlBackslash": 86,
+  "NumpadEnter": 284,
+  "ControlRight": 285,
+  "AltRight": 312,
+  "Home": 327,
+  "ArrowUp": 328,
+  "PageUp": 329,
+  "ArrowLeft": 331,
+  "ArrowRight": 333,
+  "End": 335,
+  "ArrowDown": 336,
+  "PageDown": 337,
+  "Insert": 338,
+  "Delete": 339,
+  "MetaLeft": 347,
+  "MetaRight": 348,
+  "ContextMenu": 349,
+  "Digit1": 2,
+  "Digit2": 3,
+  "Digit3": 4,
+  "Digit4": 5,
+  "Digit5": 6,
+  "Digit6": 7,
+  "Digit7": 8,
+  "Digit8": 9,
+  "Digit9": 10,
+  "Digit0": 11,
+  "KeyQ": 16,
+  "KeyW": 17,
+  "KeyE": 18,
+  "KeyR": 19,
+  "KeyT": 20,
+  "KeyY": 21,
+  "KeyU": 22,
+  "KeyI": 23,
+  "KeyO": 24,
+  "KeyP": 25,
+  "KeyA": 30,
+  "KeyS": 31,
+  "KeyD": 32,
+  "KeyF": 33,
+  "KeyG": 34,
+  "KeyH": 35,
+  "KeyJ": 36,
+  "KeyK": 37,
+  "KeyL": 38,
+  "KeyZ": 44,
+  "KeyX": 45,
+  "KeyC": 46,
+  "KeyV": 47,
+  "KeyB": 48,
+  "KeyN": 49,
+  "KeyM": 50,
+  "Numpad0": 82,
+  "Numpad1": 79,
+  "Numpad2": 80,
+  "Numpad3": 81,
+  "Numpad4": 75,
+  "Numpad5": 76,
+  "Numpad6": 77,
+  "Numpad7": 71,
+  "Numpad8": 72,
+  "Numpad9": 73
+ },
+ "touches": [
+  {
+   "code": "Backquote",
+   "x": 0,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit1",
+   "x": 1,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit2",
+   "x": 2,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit3",
+   "x": 3,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit4",
+   "x": 4,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit5",
+   "x": 5,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit6",
+   "x": 6,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit7",
+   "x": 7,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit8",
+   "x": 8,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit9",
+   "x": 9,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Digit0",
+   "x": 10,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Minus",
+   "x": 11,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Equal",
+   "x": 12,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Backspace",
+   "x": 13,
+   "y": 0,
+   "w": 2,
+   "h": 1
+  },
+  {
+   "code": "Tab",
+   "x": 0,
+   "y": 1,
+   "w": 1.5,
+   "h": 1
+  },
+  {
+   "code": "KeyQ",
+   "x": 1.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyW",
+   "x": 2.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyE",
+   "x": 3.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyR",
+   "x": 4.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyT",
+   "x": 5.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyY",
+   "x": 6.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyU",
+   "x": 7.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyI",
+   "x": 8.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyO",
+   "x": 9.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyP",
+   "x": 10.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "BracketLeft",
+   "x": 11.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "BracketRight",
+   "x": 12.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Enter",
+   "x": 13.5,
+   "y": 1,
+   "w": 1.5,
+   "h": 2
+  },
+  {
+   "code": "CapsLock",
+   "x": 0,
+   "y": 2,
+   "w": 1.75,
+   "h": 1
+  },
+  {
+   "code": "KeyA",
+   "x": 1.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyS",
+   "x": 2.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyD",
+   "x": 3.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyF",
+   "x": 4.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyG",
+   "x": 5.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyH",
+   "x": 6.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyJ",
+   "x": 7.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyK",
+   "x": 8.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyL",
+   "x": 9.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Semicolon",
+   "x": 10.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Quote",
+   "x": 11.75,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Backslash",
+   "x": 12.75,
+   "y": 2,
+   "w": 0.75,
+   "h": 1
+  },
+  {
+   "code": "ShiftLeft",
+   "x": 0,
+   "y": 3,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "IntlBackslash",
+   "x": 1.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyZ",
+   "x": 2.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyX",
+   "x": 3.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyC",
+   "x": 4.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyV",
+   "x": 5.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyB",
+   "x": 6.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyN",
+   "x": 7.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "KeyM",
+   "x": 8.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Comma",
+   "x": 9.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Period",
+   "x": 10.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Slash",
+   "x": 11.25,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "ShiftRight",
+   "x": 12.25,
+   "y": 3,
+   "w": 2.75,
+   "h": 1
+  },
+  {
+   "code": "ControlLeft",
+   "x": 0,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "MetaLeft",
+   "x": 1.25,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "AltLeft",
+   "x": 2.5,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "Space",
+   "x": 3.75,
+   "y": 4,
+   "w": 6.25,
+   "h": 1
+  },
+  {
+   "code": "AltRight",
+   "x": 10,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "MetaRight",
+   "x": 11.25,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "ContextMenu",
+   "x": 12.5,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "ControlRight",
+   "x": 13.75,
+   "y": 4,
+   "w": 1.25,
+   "h": 1
+  },
+  {
+   "code": "Insert",
+   "x": 15.5,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Home",
+   "x": 16.5,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "PageUp",
+   "x": 17.5,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Delete",
+   "x": 15.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "End",
+   "x": 16.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "PageDown",
+   "x": 17.5,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "ArrowUp",
+   "x": 16.5,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "ArrowLeft",
+   "x": 15.5,
+   "y": 4,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "ArrowDown",
+   "x": 16.5,
+   "y": 4,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "ArrowRight",
+   "x": 17.5,
+   "y": 4,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "NumLock",
+   "x": 19,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "NumpadDivide",
+   "x": 20,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "NumpadMultiply",
+   "x": 21,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "NumpadSubtract",
+   "x": 22,
+   "y": 0,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad7",
+   "x": 19,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad8",
+   "x": 20,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad9",
+   "x": 21,
+   "y": 1,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "NumpadAdd",
+   "x": 22,
+   "y": 1,
+   "w": 1,
+   "h": 2
+  },
+  {
+   "code": "Numpad4",
+   "x": 19,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad5",
+   "x": 20,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad6",
+   "x": 21,
+   "y": 2,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad1",
+   "x": 19,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad2",
+   "x": 20,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "Numpad3",
+   "x": 21,
+   "y": 3,
+   "w": 1,
+   "h": 1
+  },
+  {
+   "code": "NumpadEnter",
+   "x": 22,
+   "y": 3,
+   "w": 1,
+   "h": 2
+  },
+  {
+   "code": "Numpad0",
+   "x": 19,
+   "y": 4,
+   "w": 2,
+   "h": 1
+  },
+  {
+   "code": "NumpadDecimal",
+   "x": 21,
+   "y": 4,
+   "w": 1,
+   "h": 1
+  }
+ ],
+ "actions_par_defaut": [
+  {
+   "src": "KeyW",
+   "nom": "Avancer"
+  },
+  {
+   "src": "KeyA",
+   "nom": "Aller à gauche"
+  },
+  {
+   "src": "KeyS",
+   "nom": "Reculer"
+  },
+  {
+   "src": "KeyD",
+   "nom": "Aller à droite"
+  },
+  {
+   "src": "Space",
+   "nom": "Sauter"
+  },
+  {
+   "src": "ShiftLeft",
+   "nom": "Courir"
+  },
+  {
+   "src": "ControlLeft",
+   "nom": "S'accroupir"
+  },
+  {
+   "src": "KeyE",
+   "nom": "Interagir"
+  },
+  {
+   "src": "KeyR",
+   "nom": "Recharger"
+  },
+  {
+   "src": "KeyQ",
+   "nom": "Capacité 1"
+  },
+  {
+   "src": "KeyF",
+   "nom": "Capacité 2"
+  },
+  {
+   "src": "KeyC",
+   "nom": "Glissade"
+  },
+  {
+   "src": "KeyG",
+   "nom": "Grenade"
+  },
+  {
+   "src": "KeyV",
+   "nom": "Mêlée"
+  },
+  {
+   "src": "KeyX",
+   "nom": "Marqueur (ping)"
+  },
+  {
+   "src": "KeyZ",
+   "nom": "Émote"
+  },
+  {
+   "src": "KeyT",
+   "nom": "Chat"
+  },
+  {
+   "src": "KeyB",
+   "nom": "Boutique"
+  },
+  {
+   "src": "Tab",
+   "nom": "Carte / scores"
+  },
+  {
+   "src": "CapsLock",
+   "nom": "Micro (push-to-talk)"
+  },
+  {
+   "src": "Digit1",
+   "nom": "Arme 1"
+  },
+  {
+   "src": "Digit2",
+   "nom": "Arme 2"
+  },
+  {
+   "src": "Digit3",
+   "nom": "Arme 3"
+  },
+  {
+   "src": "Digit4",
+   "nom": "Objet 4"
+  },
+  {
+   "src": "Digit5",
+   "nom": "Objet 5"
+  },
+  {
+   "src": "AltLeft",
+   "nom": "Marcher"
+  }
+ ],
+ "cas": [
+  {
+   "nom": "auto",
+   "etat": {
+    "mode": "auto",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyB",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketRight",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Minus",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit0",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit8",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit7",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-ijkl",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyI",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyJ",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyK",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyL",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "Slash",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ShiftRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyU",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyY",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyO",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyH",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyN",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyG",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyB",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "KeyM",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Comma",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyT",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyV",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketLeft",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Semicolon",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Digit0",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit9",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit8",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit7",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit6",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-oklm",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "KeyO",
+     "left": "KeyK",
+     "down": "KeyL",
+     "right": "Semicolon"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyB",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketRight",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Minus",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit0",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit8",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit7",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-fleches",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "ArrowUp",
+     "left": "ArrowLeft",
+     "down": "ArrowDown",
+     "right": "ArrowRight"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "ArrowUp",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "ArrowLeft",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "ArrowDown",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "ArrowRight",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "Numpad3",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "NumpadEnter",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "Delete",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "ShiftRight",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "Numpad1",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "Backslash",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "ContextMenu",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "Period",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "Slash",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "ControlRight",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Numpad0",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "Quote",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "AltRight",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "Numpad5",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Numpad2",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Numpad4",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "PageDown",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "End",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Enter",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "BracketRight",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "NumpadDecimal",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-pave",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "Numpad8",
+     "left": "Numpad4",
+     "down": "Numpad5",
+     "right": "Numpad6"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "Numpad8",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "Numpad4",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "Numpad5",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Numpad6",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "NumpadEnter",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "NumpadDecimal",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "Numpad7",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "PageDown",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "Numpad9",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "End",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "ArrowRight",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "ArrowDown",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "ArrowUp",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Numpad1",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Numpad2",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "Delete",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "ArrowLeft",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "Numpad3",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "NumpadAdd",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "NumpadSubtract",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "NumpadMultiply",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "NumpadDivide",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "PageUp",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Home",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "Numpad0",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-ijkl-sans-miroir",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": false,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyI",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyJ",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyK",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyL",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "KeyB",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "KeyV",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyO",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyP",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyU",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "Semicolon",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "Period",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "Quote",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "Slash",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "KeyM",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "BracketLeft",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "ShiftRight",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "KeyY",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "KeyH",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Digit7",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit8",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit0",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Minus",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-ijkl-sans-espace",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": false,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyI",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyJ",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyK",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyL",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "Slash",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ShiftRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyU",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyY",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyO",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyH",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyN",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyG",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyB",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "KeyM",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Comma",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyT",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyV",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketLeft",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Semicolon",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Digit0",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit9",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit8",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit7",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit6",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-fleches-sans-miroir-sans-espace",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "ArrowUp",
+     "left": "ArrowLeft",
+     "down": "ArrowDown",
+     "right": "ArrowRight"
+    },
+    "mirror": false,
+    "keep": false,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "ArrowUp",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "ArrowLeft",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "ArrowDown",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "ArrowRight",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Numpad8",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "AltRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "Slash",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "Numpad1",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "Numpad4",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "Enter",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "Numpad2",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "NumpadDecimal",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "NumpadEnter",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "Numpad3",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Numpad0",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "ControlRight",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "Numpad6",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "NumpadAdd",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "Quote",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "ContextMenu",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Backslash",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Delete",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "End",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "PageDown",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Numpad5",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "ShiftRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-tfgh-chevauchement",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "KeyT",
+     "left": "KeyF",
+     "down": "KeyG",
+     "right": "KeyH"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyT",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyF",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyG",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyH",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "KeyM",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "AltRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyR",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyE",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyY",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyD",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyC",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyS",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyX",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "KeyV",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "KeyB",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyW",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyZ",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "KeyI",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "KeyJ",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Digit7",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit6",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit5",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit4",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit3",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltLeft",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-mixte",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "ArrowUp",
+     "left": "Numpad4",
+     "down": "KeyB",
+     "right": "Enter"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "ArrowUp",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "Numpad4",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyB",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Enter",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ArrowLeft",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ArrowRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "Backslash",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "Quote",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "Delete",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "Semicolon",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "Slash",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyL",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "Period",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "ContextMenu",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "ControlRight",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyP",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "AltRight",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "PageDown",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "ArrowDown",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "End",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Insert",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Backspace",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "BracketRight",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "BracketLeft",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "ShiftRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "auto-retouches-echange",
+   "etat": {
+    "mode": "auto",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {
+     "KeyE": "KeyP",
+     "KeyQ": "KeyI"
+    }
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyP",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyI",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyB",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketRight",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Minus",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit0",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit8",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit7",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "auto-retouche-sur-deplacement-ignoree",
+   "etat": {
+    "mode": "auto",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {
+     "KeyE": "KeyO"
+    }
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyB",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketRight",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Minus",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit0",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit8",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit7",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "auto-espace-deplace",
+   "etat": {
+    "mode": "auto",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {
+     "Space": "KeyB"
+    }
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "KeyB",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyV",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketRight",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Minus",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit0",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit8",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit7",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "auto-actions-desactivees",
+   "etat": {
+    "mode": "auto",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": false
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": false
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": false
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": false
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": false
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": false
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": false
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ShiftRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyB",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "BracketRight",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "move-oklm-retouches",
+   "etat": {
+    "mode": "move",
+    "move": {
+     "up": "KeyO",
+     "left": "KeyK",
+     "down": "KeyL",
+     "right": "Semicolon"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {
+     "KeyR": "Numpad0",
+     "Tab": "Enter"
+    }
+   },
+   "attendu": [
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyA",
+     "dst": "KeyK",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "Semicolon",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "Space",
+     "dst": "Space",
+     "name": "Sauter",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "Numpad0",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "KeyM",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyN",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Comma",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Period",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyB",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "Tab",
+     "dst": "Enter",
+     "name": "Carte / scores",
+     "mv": false
+    },
+    {
+     "src": "CapsLock",
+     "dst": "Quote",
+     "name": "Micro (push-to-talk)",
+     "mv": false
+    },
+    {
+     "src": "Digit1",
+     "dst": "Minus",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit0",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit9",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit8",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit7",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "AltLeft",
+     "dst": "AltRight",
+     "name": "Marcher",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "miroir",
+   "etat": {
+    "mode": "mirror",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "Digit1",
+     "dst": "Digit0",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit9",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit8",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit7",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit6",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "Digit6",
+     "dst": "Digit5",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit7",
+     "dst": "Digit4",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit8",
+     "dst": "Digit3",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit9",
+     "dst": "Digit2",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit0",
+     "dst": "Digit1",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyY",
+     "dst": "KeyT",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyU",
+     "dst": "KeyR",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyI",
+     "dst": "KeyE",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyO",
+     "dst": "KeyW",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyP",
+     "dst": "KeyQ",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyA",
+     "dst": "Semicolon",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyK",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyH",
+     "dst": "KeyG",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyJ",
+     "dst": "KeyF",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyK",
+     "dst": "KeyD",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyL",
+     "dst": "KeyS",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Semicolon",
+     "dst": "KeyA",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Slash",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Period",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "Comma",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyM",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyN",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "KeyN",
+     "dst": "KeyB",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyM",
+     "dst": "KeyV",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Comma",
+     "dst": "KeyC",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Period",
+     "dst": "KeyX",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Slash",
+     "dst": "KeyZ",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ShiftRight",
+     "dst": "ShiftLeft",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "ControlRight",
+     "dst": "ControlLeft",
+     "name": "",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "miroir-sans-modificateurs",
+   "etat": {
+    "mode": "mirror",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": false,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": true
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": true
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "Digit1",
+     "dst": "Digit0",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit9",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit8",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit7",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit6",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "Digit6",
+     "dst": "Digit5",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit7",
+     "dst": "Digit4",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit8",
+     "dst": "Digit3",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit9",
+     "dst": "Digit2",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit0",
+     "dst": "Digit1",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "Capacité 1",
+     "mv": false
+    },
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "Interagir",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyY",
+     "dst": "KeyT",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyU",
+     "dst": "KeyR",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyI",
+     "dst": "KeyE",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyO",
+     "dst": "KeyW",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyP",
+     "dst": "KeyQ",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyA",
+     "dst": "Semicolon",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyK",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyH",
+     "dst": "KeyG",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyJ",
+     "dst": "KeyF",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyK",
+     "dst": "KeyD",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyL",
+     "dst": "KeyS",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Semicolon",
+     "dst": "KeyA",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Slash",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Period",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "Comma",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyM",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyN",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "KeyN",
+     "dst": "KeyB",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyM",
+     "dst": "KeyV",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Comma",
+     "dst": "KeyC",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Period",
+     "dst": "KeyX",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Slash",
+     "dst": "KeyZ",
+     "name": "",
+     "mv": false
+    }
+   ]
+  },
+  {
+   "nom": "miroir-actions-desactivees",
+   "etat": {
+    "mode": "mirror",
+    "move": {
+     "up": "KeyI",
+     "left": "KeyJ",
+     "down": "KeyK",
+     "right": "KeyL"
+    },
+    "mirror": true,
+    "keep": true,
+    "mods": true,
+    "acts": [
+     {
+      "src": "KeyW",
+      "name": "Avancer",
+      "on": true
+     },
+     {
+      "src": "KeyA",
+      "name": "Aller à gauche",
+      "on": true
+     },
+     {
+      "src": "KeyS",
+      "name": "Reculer",
+      "on": true
+     },
+     {
+      "src": "KeyD",
+      "name": "Aller à droite",
+      "on": true
+     },
+     {
+      "src": "Space",
+      "name": "Sauter",
+      "on": true
+     },
+     {
+      "src": "ShiftLeft",
+      "name": "Courir",
+      "on": true
+     },
+     {
+      "src": "ControlLeft",
+      "name": "S'accroupir",
+      "on": true
+     },
+     {
+      "src": "KeyE",
+      "name": "Interagir",
+      "on": false
+     },
+     {
+      "src": "KeyR",
+      "name": "Recharger",
+      "on": true
+     },
+     {
+      "src": "KeyQ",
+      "name": "Capacité 1",
+      "on": false
+     },
+     {
+      "src": "KeyF",
+      "name": "Capacité 2",
+      "on": true
+     },
+     {
+      "src": "KeyC",
+      "name": "Glissade",
+      "on": true
+     },
+     {
+      "src": "KeyG",
+      "name": "Grenade",
+      "on": true
+     },
+     {
+      "src": "KeyV",
+      "name": "Mêlée",
+      "on": true
+     },
+     {
+      "src": "KeyX",
+      "name": "Marqueur (ping)",
+      "on": true
+     },
+     {
+      "src": "KeyZ",
+      "name": "Émote",
+      "on": true
+     },
+     {
+      "src": "KeyT",
+      "name": "Chat",
+      "on": true
+     },
+     {
+      "src": "KeyB",
+      "name": "Boutique",
+      "on": true
+     },
+     {
+      "src": "Tab",
+      "name": "Carte / scores",
+      "on": true
+     },
+     {
+      "src": "CapsLock",
+      "name": "Micro (push-to-talk)",
+      "on": true
+     },
+     {
+      "src": "Digit1",
+      "name": "Arme 1",
+      "on": true
+     },
+     {
+      "src": "Digit2",
+      "name": "Arme 2",
+      "on": true
+     },
+     {
+      "src": "Digit3",
+      "name": "Arme 3",
+      "on": true
+     },
+     {
+      "src": "Digit4",
+      "name": "Objet 4",
+      "on": true
+     },
+     {
+      "src": "Digit5",
+      "name": "Objet 5",
+      "on": true
+     },
+     {
+      "src": "AltLeft",
+      "name": "Marcher",
+      "on": true
+     }
+    ],
+    "ov": {}
+   },
+   "attendu": [
+    {
+     "src": "Digit1",
+     "dst": "Digit0",
+     "name": "Arme 1",
+     "mv": false
+    },
+    {
+     "src": "Digit2",
+     "dst": "Digit9",
+     "name": "Arme 2",
+     "mv": false
+    },
+    {
+     "src": "Digit3",
+     "dst": "Digit8",
+     "name": "Arme 3",
+     "mv": false
+    },
+    {
+     "src": "Digit4",
+     "dst": "Digit7",
+     "name": "Objet 4",
+     "mv": false
+    },
+    {
+     "src": "Digit5",
+     "dst": "Digit6",
+     "name": "Objet 5",
+     "mv": false
+    },
+    {
+     "src": "Digit6",
+     "dst": "Digit5",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit7",
+     "dst": "Digit4",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit8",
+     "dst": "Digit3",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit9",
+     "dst": "Digit2",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Digit0",
+     "dst": "Digit1",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyQ",
+     "dst": "KeyP",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyW",
+     "dst": "KeyO",
+     "name": "Avancer",
+     "mv": true
+    },
+    {
+     "src": "KeyE",
+     "dst": "KeyI",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyR",
+     "dst": "KeyU",
+     "name": "Recharger",
+     "mv": false
+    },
+    {
+     "src": "KeyT",
+     "dst": "KeyY",
+     "name": "Chat",
+     "mv": false
+    },
+    {
+     "src": "KeyY",
+     "dst": "KeyT",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyU",
+     "dst": "KeyR",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyI",
+     "dst": "KeyE",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyO",
+     "dst": "KeyW",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyP",
+     "dst": "KeyQ",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyA",
+     "dst": "Semicolon",
+     "name": "Aller à gauche",
+     "mv": true
+    },
+    {
+     "src": "KeyS",
+     "dst": "KeyL",
+     "name": "Reculer",
+     "mv": true
+    },
+    {
+     "src": "KeyD",
+     "dst": "KeyK",
+     "name": "Aller à droite",
+     "mv": true
+    },
+    {
+     "src": "KeyF",
+     "dst": "KeyJ",
+     "name": "Capacité 2",
+     "mv": false
+    },
+    {
+     "src": "KeyG",
+     "dst": "KeyH",
+     "name": "Grenade",
+     "mv": false
+    },
+    {
+     "src": "KeyH",
+     "dst": "KeyG",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyJ",
+     "dst": "KeyF",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyK",
+     "dst": "KeyD",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyL",
+     "dst": "KeyS",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Semicolon",
+     "dst": "KeyA",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyZ",
+     "dst": "Slash",
+     "name": "Émote",
+     "mv": false
+    },
+    {
+     "src": "KeyX",
+     "dst": "Period",
+     "name": "Marqueur (ping)",
+     "mv": false
+    },
+    {
+     "src": "KeyC",
+     "dst": "Comma",
+     "name": "Glissade",
+     "mv": false
+    },
+    {
+     "src": "KeyV",
+     "dst": "KeyM",
+     "name": "Mêlée",
+     "mv": false
+    },
+    {
+     "src": "KeyB",
+     "dst": "KeyN",
+     "name": "Boutique",
+     "mv": false
+    },
+    {
+     "src": "KeyN",
+     "dst": "KeyB",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "KeyM",
+     "dst": "KeyV",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Comma",
+     "dst": "KeyC",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Period",
+     "dst": "KeyX",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "Slash",
+     "dst": "KeyZ",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "ShiftLeft",
+     "dst": "ShiftRight",
+     "name": "Courir",
+     "mv": false
+    },
+    {
+     "src": "ShiftRight",
+     "dst": "ShiftLeft",
+     "name": "",
+     "mv": false
+    },
+    {
+     "src": "ControlLeft",
+     "dst": "ControlRight",
+     "name": "S'accroupir",
+     "mv": false
+    },
+    {
+     "src": "ControlRight",
+     "dst": "ControlLeft",
+     "name": "",
+     "mv": false
+    }
+   ]
+  }
+ ],
+ "export_json_auto": {
+  "disposition": "azerty",
+  "mode": "auto",
+  "remappage": [
+   {
+    "action": "Avancer",
+    "nouvelle_touche": "KeyO",
+    "envoie": "KeyW",
+    "libelle": "O → Z"
+   },
+   {
+    "action": "Aller à gauche",
+    "nouvelle_touche": "KeyK",
+    "envoie": "KeyA",
+    "libelle": "K → Q"
+   },
+   {
+    "action": "Reculer",
+    "nouvelle_touche": "KeyL",
+    "envoie": "KeyS",
+    "libelle": "L → S"
+   },
+   {
+    "action": "Aller à droite",
+    "nouvelle_touche": "Semicolon",
+    "envoie": "KeyD",
+    "libelle": "M → D"
+   },
+   {
+    "action": "Courir",
+    "nouvelle_touche": "ShiftRight",
+    "envoie": "ShiftLeft",
+    "libelle": "Maj (droite) → Maj (gauche)"
+   },
+   {
+    "action": "S'accroupir",
+    "nouvelle_touche": "ControlRight",
+    "envoie": "ControlLeft",
+    "libelle": "Ctrl (droite) → Ctrl (gauche)"
+   },
+   {
+    "action": "Interagir",
+    "nouvelle_touche": "KeyI",
+    "envoie": "KeyE",
+    "libelle": "I → E"
+   },
+   {
+    "action": "Recharger",
+    "nouvelle_touche": "KeyU",
+    "envoie": "KeyR",
+    "libelle": "U → R"
+   },
+   {
+    "action": "Capacité 1",
+    "nouvelle_touche": "KeyP",
+    "envoie": "KeyQ",
+    "libelle": "P → A"
+   },
+   {
+    "action": "Capacité 2",
+    "nouvelle_touche": "KeyJ",
+    "envoie": "KeyF",
+    "libelle": "J → F"
+   },
+   {
+    "action": "Glissade",
+    "nouvelle_touche": "KeyM",
+    "envoie": "KeyC",
+    "libelle": ", → C"
+   },
+   {
+    "action": "Grenade",
+    "nouvelle_touche": "KeyH",
+    "envoie": "KeyG",
+    "libelle": "H → G"
+   },
+   {
+    "action": "Mêlée",
+    "nouvelle_touche": "KeyN",
+    "envoie": "KeyV",
+    "libelle": "N → V"
+   },
+   {
+    "action": "Marqueur (ping)",
+    "nouvelle_touche": "Comma",
+    "envoie": "KeyX",
+    "libelle": "; → X"
+   },
+   {
+    "action": "Émote",
+    "nouvelle_touche": "Period",
+    "envoie": "KeyZ",
+    "libelle": ": → W"
+   },
+   {
+    "action": "Chat",
+    "nouvelle_touche": "KeyY",
+    "envoie": "KeyT",
+    "libelle": "Y → T"
+   },
+   {
+    "action": "Carte / scores",
+    "nouvelle_touche": "BracketRight",
+    "envoie": "Tab",
+    "libelle": "$ → Tab"
+   },
+   {
+    "action": "Micro (push-to-talk)",
+    "nouvelle_touche": "Quote",
+    "envoie": "CapsLock",
+    "libelle": "ù → Verr."
+   },
+   {
+    "action": "Arme 1",
+    "nouvelle_touche": "Minus",
+    "envoie": "Digit1",
+    "libelle": ") → 1"
+   },
+   {
+    "action": "Arme 2",
+    "nouvelle_touche": "Digit0",
+    "envoie": "Digit2",
+    "libelle": "0 → 2"
+   },
+   {
+    "action": "Arme 3",
+    "nouvelle_touche": "Digit9",
+    "envoie": "Digit3",
+    "libelle": "9 → 3"
+   },
+   {
+    "action": "Objet 4",
+    "nouvelle_touche": "Digit8",
+    "envoie": "Digit4",
+    "libelle": "8 → 4"
+   },
+   {
+    "action": "Objet 5",
+    "nouvelle_touche": "Digit7",
+    "envoie": "Digit5",
+    "libelle": "7 → 5"
+   },
+   {
+    "action": "Marcher",
+    "nouvelle_touche": "AltRight",
+    "envoie": "AltLeft",
+    "libelle": "Alt Gr (droite) → Alt (gauche)"
+   }
+  ]
+ }
+}

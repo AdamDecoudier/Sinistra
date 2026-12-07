@@ -1,5 +1,7 @@
 # Algorithme de placement
 
+Cet algorithme existe en deux versions qui donnent exactement les mêmes résultats : `compute()` dans `web/index.html`, et `sinistra_core::compute` en Rust (voir [phase-1.md](phase-1.md)).
+
 ## Modèle du clavier
 
 Le clavier est une grille physique en **unités de touche** (1 u = largeur d'une touche de lettre). Elle reprend un clavier ISO 105 touches sans rangée F : bloc principal, bloc de navigation et flèches, pavé numérique.
