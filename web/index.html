@@ -120,7 +120,6 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
     <div class="row">
       <div class="seg" role="group" aria-label="Format">
         <button data-fmt="ahk">AutoHotkey v2</button>
-        <button data-fmt="keyd">keyd (Linux)</button>
         <button data-fmt="json">JSON</button>
       </div>
       <button class="btn" id="copy">Copier</button>
@@ -130,7 +129,7 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
   <div class="tips">
     <p><b>D'abord dans le jeu</b>Le tableau sert aussi de fiche : réassigner les touches dans les options du jeu est le plus sûr. Certains jeux compétitifs avec anti-triche n'aiment pas les outils de remappage.</p>
     <p><b>Windows</b>Installez AutoHotkey v2, collez le script dans un fichier .ahk et lancez-le. Décommentez la ligne #HotIf pour que le remappage ne vale que dans votre jeu.</p>
-    <p><b>Linux</b>Collez la config keyd dans /etc/keyd/default.conf puis lancez sudo keyd reload. Sur macOS, reportez le JSON dans Karabiner-Elements.</p>
+    <p><b>JSON</b>Le même remappage sous forme de données, avec les codes physiques des touches. C'est le format prévu pour les profils de la future application Windows.</p>
   </div>
 </section>
 <script>
@@ -157,8 +156,6 @@ const hx=n=>n.toString(16).toUpperCase().padStart(3,'0');
 DIG.forEach((c,i)=>SC[c]=hx(i+2));
 [['QWERTYUIOP',0x10],['ASDFGHJKL',0x1E],['ZXCVBNM',0x2C]].forEach(([s,b])=>s.split('').forEach((ch,i)=>SC['Key'+ch]=hx(b+i)));
 Object.entries({7:0x47,8:0x48,9:0x49,4:0x4B,5:0x4C,6:0x4D,1:0x4F,2:0x50,3:0x51,0:0x52}).forEach(([d,v])=>SC['Numpad'+d]=hx(v));
-const KD={Backquote:'grave',Minus:'minus',Equal:'equal',Backspace:'backspace',Tab:'tab',BracketLeft:'leftbrace',BracketRight:'rightbrace',Enter:'enter',ControlLeft:'leftcontrol',Semicolon:'semicolon',Quote:'apostrophe',ShiftLeft:'leftshift',Backslash:'backslash',Comma:'comma',Period:'dot',Slash:'slash',ShiftRight:'rightshift',AltLeft:'leftalt',Space:'space',CapsLock:'capslock',IntlBackslash:'102nd',ControlRight:'rightcontrol',AltRight:'rightalt',MetaLeft:'leftmeta',MetaRight:'rightmeta',ContextMenu:'compose',ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Insert:'insert',Delete:'delete',Home:'home',End:'end',PageUp:'pageup',PageDown:'pagedown',NumLock:'numlock',NumpadDivide:'kpslash',NumpadMultiply:'kpasterisk',NumpadSubtract:'kpminus',NumpadAdd:'kpplus',NumpadEnter:'kpenter',NumpadDecimal:'kpdot'};
-const kd=c=>KD[c]??(c.startsWith('Key')?c.slice(3).toLowerCase():c.startsWith('Digit')?c.slice(5):'kp'+c.slice(6));
 
 const ACT0=[['KeyW','Avancer'],['KeyA','Aller à gauche'],['KeyS','Reculer'],['KeyD','Aller à droite'],['Space','Sauter'],['ShiftLeft','Courir'],['ControlLeft',"S'accroupir"],['KeyE','Interagir'],['KeyR','Recharger'],['KeyQ','Capacité 1'],['KeyF','Capacité 2'],['KeyC','Glissade'],['KeyG','Grenade'],['KeyV','Mêlée'],['KeyX','Marqueur (ping)'],['KeyZ','Émote'],['KeyT','Chat'],['KeyB','Boutique'],['Tab','Carte / scores'],['CapsLock','Micro (push-to-talk)'],['Digit1','Arme 1'],['Digit2','Arme 2'],['Digit3','Arme 3'],['Digit4','Objet 4'],['Digit5','Objet 5'],['AltLeft','Marcher']];
 const DIRS=['up','left','down','right'],DIRN={up:'Haut',left:'Gauche',down:'Bas',right:'Droite'};
@@ -306,7 +303,6 @@ function exportText(){
   const rows=R.filter(r=>r.src!==r.dst),mode={auto:'proposition auto',move:'touches choisies',mirror:'miroir complet'}[S.mode];
   const cmt=r=>`${r.name?r.name+' : ':''}${labL(r.dst)} envoie ${labL(r.src)}`;
   if(S.fmt==='ahk')return [`#Requires AutoHotkey v2.0`,`; Clavier gaucher, ${mode} (${S.layout.toUpperCase()})`,`; Appuyer sur la nouvelle touche envoie l'ancienne : le jeu n'y voit que du feu.`,`; #HotIf WinActive("ahk_exe VotreJeu.exe")  ; décommentez pour limiter au jeu`,'',...rows.map(r=>`SC${SC[r.dst]}::SC${SC[r.src]}  ; ${cmt(r)}`)].join('\n');
-  if(S.fmt==='keyd')return [`# Clavier gaucher, ${mode} (${S.layout.toUpperCase()})`,'[ids]','*','','[main]',...rows.map(r=>`${kd(r.dst)} = ${kd(r.src)}  # ${cmt(r)}`)].join('\n');
   return JSON.stringify({disposition:S.layout,mode:S.mode,remappage:rows.map(r=>({action:r.name||null,nouvelle_touche:r.dst,envoie:r.src,libelle:`${labL(r.dst)} → ${labL(r.src)}`}))},null,2);
 }
 
@@ -370,6 +366,7 @@ function start(d){
   if(!st){try{st=JSON.parse(localStorage.getItem(STORE))}catch(e){}}
   S=Object.assign(def(),st&&Array.isArray(st.acts)?st:{});
   if(!LAY[S.layout])S.layout='azerty';
+  if(!['ahk','json'].includes(S.fmt))S.fmt='ahk';
   render();
   const ro=new ResizeObserver(()=>renderKb());ro.observe($('#wrap'));
 }

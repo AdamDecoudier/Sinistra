@@ -1,10 +1,10 @@
 # Exports
 
-L'outil génère trois formats. Le bouton « Copier » copie le texte. Si le navigateur refuse l'accès au presse-papiers, le texte est sélectionné et il suffit de faire Ctrl+C.
+L'outil génère deux formats : un script **AutoHotkey v2**, qui applique le remappage sur Windows dès aujourd'hui, et un fichier **JSON**. Le bouton « Copier » copie le texte. Si le navigateur refuse l'accès au presse-papiers, le texte est sélectionné et il suffit de faire Ctrl+C.
 
-Dans tous les formats, une ligne veut dire : **appuyer sur la nouvelle touche envoie l'ancienne**. Le jeu continue de recevoir ses touches habituelles.
+Dans les deux formats, une ligne veut dire : **appuyer sur la nouvelle touche envoie l'ancienne**. Le jeu continue de recevoir ses touches habituelles.
 
-## AutoHotkey v2 (Windows)
+## AutoHotkey v2
 
 ```ahk
 #Requires AutoHotkey v2.0
@@ -38,25 +38,6 @@ Scancodes utilisés (jeu 1), par exemple :
 | Rangée W–N (Z–M en QWERTY) | 02C à 032 | Espace | 039 |
 | Flèches ↑ ← → ↓ | 148 14B 14D 150 | Pavé 7 8 9 / 4 5 6 | 047–049 / 04B–04D |
 
-## keyd (Linux)
-
-```ini
-# Clavier gaucher, proposition auto (AZERTY)
-[ids]
-*
-
-[main]
-o = w  # Avancer : O envoie Z
-k = a  # Aller à gauche : K envoie Q
-...
-```
-
-- keyd nomme les touches selon leur **position QWERTY US**. La position de la lettre AZERTY « Z » s'appelle donc `w`.
-- Installation :
-  1. Copier le texte dans `/etc/keyd/default.conf`.
-  2. Lancer `sudo keyd reload`.
-- keyd agit sur tout le système. Pour revenir en arrière, supprimez le fichier ou retirez les lignes ajoutées, puis rechargez.
-
 ## JSON
 
 ```json
@@ -70,7 +51,8 @@ k = a  # Aller à gauche : K envoie Q
 ```
 
 - Les codes sont ceux de `KeyboardEvent.code`.
-- Ce format sert de référence pour d'autres outils : sur **macOS**, il faut reporter ces valeurs à la main dans Karabiner-Elements, car il n'y a pas d'export direct pour l'instant.
+- C'est le format prévu pour les profils de la future application Windows (voir [plan-application.md](plan-application.md)).
+- Il peut aussi servir de fiche de référence pour réassigner les touches dans les options d'un jeu.
 
 ## Conseil
 

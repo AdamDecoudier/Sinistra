@@ -1,11 +1,12 @@
 # Sinistra
 
-Outil de remappage de clavier pour gauchers.
+Outil de remappage de clavier pour gauchers, **pour Windows**. Projet bénévole et gratuit.
 
-Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavier**. Les jeux et logiciels placent leurs touches pour la main gauche (ZQSD / WASD et leurs voisines). Sinistra propose un nouveau placement de ces touches sous la main droite et génère le script ou la configuration qui l'applique.
+Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavier**. Les jeux et logiciels placent leurs touches pour la main gauche (ZQSD / WASD et leurs voisines). Sinistra propose un nouveau placement de ces touches sous la main droite et génère le script AutoHotkey qui l'applique.
 
 - Démo en ligne : https://claude.ai/artifact/51NZBsUJyzucb4sRXMXxai
 - Code de l'outil : [`web/index.html`](web/index.html). C'est une seule page HTML, sans dépendance ni compilation. Ouvrez-la dans un navigateur.
+- **En préparation** : une application Windows qui appliquera le remappage elle-même, sans AutoHotkey. Voir [docs/plan-application.md](docs/plan-application.md).
 
 ## Les trois modes
 
@@ -21,8 +22,9 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 
 - [docs/modes.md](docs/modes.md) : les trois modes, les préréglages, les options et la retouche manuelle.
 - [docs/algorithme.md](docs/algorithme.md) : comment les touches sont placées (modèle du clavier, calcul du miroir, ordre de placement).
-- [docs/export.md](docs/export.md) : les formats AutoHotkey v2, keyd et JSON, et comment les installer.
+- [docs/export.md](docs/export.md) : les formats AutoHotkey v2 et JSON, et comment utiliser le script.
 - [docs/architecture.md](docs/architecture.md) : l'organisation du code de `web/index.html` et les pistes d'évolution.
+- [docs/plan-application.md](docs/plan-application.md) : le plan de l'application Windows (Tauri).
 
 ## Démarrage rapide
 
@@ -30,7 +32,7 @@ Le détail est dans [docs/modes.md](docs/modes.md).
 2. Choisissez la disposition (AZERTY ou QWERTY) et un mode.
 3. Renommez les actions selon votre jeu et décochez celles qui ne servent pas.
 4. Si besoin, cliquez une touche bleue puis une autre pour déplacer une action.
-5. Dans « Exporter », choisissez le format, puis cliquez « Copier ».
+5. Dans « Exporter », choisissez « AutoHotkey v2 », cliquez « Copier », puis suivez [docs/export.md](docs/export.md).
 
 > Le plus sûr est de réassigner les touches dans les options du jeu, en vous servant du tableau comme référence. Certains anti-triche de jeux compétitifs n'acceptent pas les outils de remappage comme AutoHotkey.
 

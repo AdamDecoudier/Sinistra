@@ -1,4 +1,6 @@
-# Architecture
+# Architecture de l'outil web
+
+Sinistra vise **uniquement Windows**. Ce document décrit l'outil web actuel. L'architecture de la future application est décrite dans [plan-application.md](plan-application.md).
 
 Tout l'outil tient dans [`web/index.html`](../web/index.html) : HTML, CSS et JavaScript, sans dépendance. Seule la police Barlow est chargée depuis Google Fonts. Il suffit d'ouvrir le fichier dans un navigateur pour l'utiliser.
 
@@ -9,7 +11,6 @@ Tout l'outil tient dans [`web/index.html`](../web/index.html) : HTML, CSS et Jav
 | `K`, `KM` | Liste des touches `{c, x, y, w, h, cx, cy}`, et index par code. Construites par `row(y, x, liste)`. |
 | `NAMES`, `LAY` | Libellés affichés : touches spéciales, puis surcharges AZERTY et QWERTY. |
 | `SC` | Code de touche → scancode, pour AutoHotkey. |
-| `KD` / `kd()` | Code de touche → nom keyd. |
 | `ACT0` | Les 26 actions par défaut (`[code, nom]`). |
 | `SRC_MV`, `PRESETS` | Touches de déplacement d'origine (ZQSD) et préréglages (OKLM, IJKL, flèches, pavé). |
 | `MROWS` | Les 4 rangées inversées en mode miroir. |
@@ -25,7 +26,7 @@ Tout l'outil tient dans [`web/index.html`](../web/index.html) : HTML, CSS et Jav
   mirror: true, keep: true, mods: true,
   acts: [{ src, name, on }],
   ov: { [src]: dst },               // retouches manuelles
-  fmt: 'ahk' | 'keyd' | 'json'
+  fmt: 'ahk' | 'json'
 }
 ```
 
@@ -41,14 +42,12 @@ Tout l'outil tient dans [`web/index.html`](../web/index.html) : HTML, CSS et Jav
 | `renderKb()` | Dessine les touches (positionnées en absolu) et les arcs SVG. L'unité vaut `largeur / 23`, entre 30 et 54 px. Un `ResizeObserver` redessine quand la taille change. |
 | `renderSide()` | Panneau de réglages propre au mode. |
 | `renderTable()` | Tableau des actions, ou liste des paires en mode miroir. |
-| `exportText()` | Texte AutoHotkey, keyd ou JSON. |
+| `exportText()` | Texte AutoHotkey v2 ou JSON. |
 | `keyClick()`, `setPick()` | Choix des touches de déplacement et retouches manuelles. |
 
 ## Pistes d'évolution
 
-- **Application de bureau** : reprendre `compute()` dans Electron ou Tauri pour appliquer le remappage directement, sans passer par AutoHotkey ou keyd.
-- **Export Karabiner-Elements** (macOS) : générer le JSON des « complex modifications ».
-- **Profils par jeu** : enregistrer plusieurs listes d'actions, par exemple FPS, MOBA, MMO.
+- **Application Windows** : application Tauri qui applique le remappage elle-même, sans AutoHotkey, avec des profils par jeu. Voir [plan-application.md](plan-application.md).
 - **Autres dispositions** : QWERTZ, BÉPO.
 - **Clavier sans pavé numérique** (TKL ou 60 %) : retirer les blocs absents du modèle pour que l'algorithme ne les propose pas.
 - **Neutraliser les anciennes touches** : ajouter une option qui exporte `SCxxx::return` pour les touches libérées.
