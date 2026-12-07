@@ -128,7 +128,9 @@ pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-
   <div class="row">
     <button class="btn" id="app-toggle">Couper le remappage</button>
     <label class="opt" style="margin:0;align-items:center"><input type="checkbox" id="app-auto"><span>Démarrer avec Windows</span></label>
+    <label class="opt" style="margin:0;align-items:center"><input type="checkbox" id="app-maj"><span>Vérifier les mises à jour</span></label>
   </div>
+  <p id="app-new" hidden style="flex-basis:100%"><b>Nouvelle version disponible : <span id="app-new-v"></span>.</b> <button class="btn" id="app-dl">Télécharger</button> <span class="mute" id="app-ver"></span></p>
   <p class="mute" style="flex-basis:100%;font-size:14px">Fermer la fenêtre laisse Sinistra actif près de l'horloge. Ctrl+Alt+F12 coupe ou réactive le remappage à tout moment. Dans cette fenêtre, vous tapez toujours normalement.</p>
 </section>
 <section class="kbband" aria-label="Clavier">
@@ -427,6 +429,19 @@ function appList(){
     $('#prof-list').innerHTML=(items.join('')||'<p class="mute">Aucun profil enregistré : tant qu\'il n\'y en a pas, aucune touche n\'est remappée.</p>')+errs.join('');
   }).catch(e=>appMsg(String(e),true));
 }
+// Mises à jour : une seule requête au lancement vers GitHub (désactivable), aucune donnée envoyée.
+const MAJ_KEY='sinistra-maj',MAJ_URL='https://api.github.com/repos/AdamDecoudier/Sinistra/releases/latest';
+function verNum(v){return String(v).replace(/^v/i,'').split('-')[0].split('.').slice(0,3).map(x=>parseInt(x,10)||0).concat([0,0,0]).slice(0,3);}
+function verNewer(a,b){const x=verNum(a),y=verNum(b);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i];}return false;}
+function appMaj(){
+  $('#app-new').hidden=true;
+  if(localStorage.getItem(MAJ_KEY)==='non')return;
+  Promise.all([TA.app.getVersion(),fetch(MAJ_URL,{headers:{Accept:'application/vnd.github+json'}}).then(r=>r.ok?r.json():null)])
+    .then(([v,r])=>{
+      if(!r||typeof r.tag_name!=='string'||!verNewer(r.tag_name,v))return;
+      $('#app-new-v').textContent=r.tag_name.replace(/^v/i,'');$('#app-ver').textContent='(version installée : '+v+')';$('#app-new').hidden=false;
+    }).catch(()=>{}); // hors ligne : rien à signaler
+}
 function appInit(){
   if(!TA)return;
   document.querySelector('h1').textContent='Sinistra';document.title='Sinistra';
@@ -436,11 +451,14 @@ function appInit(){
   inv('etat').then(appShow);
   inv('demarrage_auto').then(v=>{$('#app-auto').checked=v;});
   appWarn();appList();
+  $('#app-maj').checked=localStorage.getItem(MAJ_KEY)!=='non';appMaj();
+  $('#app-maj').addEventListener('change',e=>{localStorage.setItem(MAJ_KEY,e.target.checked?'oui':'non');appMaj();});
   $('#prof-progs').addEventListener('input',appWarn);
   $('#app-auto').addEventListener('change',e=>inv('regler_demarrage_auto',{actif:e.target.checked}).then(v=>{e.target.checked=v;}).catch(err=>{e.target.checked=!e.target.checked;appMsg(String(err),true);}));
   document.addEventListener('click',e=>{
     const t=e.target.closest('button');if(!t)return;
-    if(t.id==='app-toggle'&&appStatus)inv('activer',{actif:!appStatus.actif});
+    if(t.id==='app-dl')inv('ouvrir_telechargement').catch(err=>appMsg(String(err),true));
+    else if(t.id==='app-toggle'&&appStatus)inv('activer',{actif:!appStatus.actif});
     else if(t.id==='prof-add'&&lastExe){const v=$('#prof-progs').value.split(',').map(x=>x.trim()).filter(Boolean);if(!v.some(x=>x.toLowerCase()===lastExe.toLowerCase()))v.push(lastExe);$('#prof-progs').value=v.join(', ');appWarn();}
     else if(t.id==='prof-new'){cur=null;delArm=null;$('#prof-nom').value='';$('#prof-progs').value='';appWarn();appMsg('Nouveau profil : réglez le clavier, puis enregistrez.');appList();}
     else if(t.id==='prof-save'){

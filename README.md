@@ -1,44 +1,67 @@
 # Sinistra
 
-Outil de remappage de clavier pour gauchers, **pour Windows**. Projet bénévole et gratuit.
+**Français** · [English](README.en.md)
 
-Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavier**. Les jeux et logiciels placent leurs touches pour la main gauche (ZQSD / WASD et leurs voisines). Sinistra propose un nouveau placement de ces touches sous la main droite et génère le script AutoHotkey qui l'applique.
+Remappage du clavier pour gauchers, **pour Windows**. Projet bénévole, gratuit et open source.
 
-- Démo en ligne : https://claude.ai/artifact/51NZBsUJyzucb4sRXMXxai
-- Code de l'outil : [`web/index.html`](web/index.html). C'est une seule page HTML, sans dépendance ni compilation. Ouvrez-la dans un navigateur.
-- **Application Windows** (version 0.1, en test) : elle applique le remappage elle-même, sans AutoHotkey, avec des profils par programme. Installation et tests : [docs/phase-3.md](docs/phase-3.md). Plan : [docs/plan-application.md](docs/plan-application.md).
+Le cas visé : la **souris dans la main gauche**, la **main droite sur le clavier**. Les jeux et logiciels placent leurs touches pour la main gauche (ZQSD / WASD et leurs voisines). Sinistra déplace ces touches sous la main droite : ZQSD devient par exemple **OKLM**, et les actions voisines suivent en miroir.
+
+## Deux façons de l'utiliser
+
+| | Application Windows (conseillée) | Outil web |
+|---|---|---|
+| Ce que c'est | Une application qui applique le remappage elle-même, près de l'horloge | Une page qui calcule le remappage et génère un script AutoHotkey v2 |
+| Installation | Installeur, sans droits administrateur | Aucune : une seule page HTML |
+| Profils par programme | Oui : un profil par jeu, appliqué automatiquement | Non |
+| Accès | [Télécharger](https://github.com/AdamDecoudier/Sinistra/releases/latest) · [guide d'installation](docs/installation.md) | [Démo en ligne](https://claude.ai/artifact/51NZBsUJyzucb4sRXMXxai) ou [`web/index.html`](web/index.html) à ouvrir dans un navigateur |
+
+> **État du projet :** l'application est en phase de test avant la version 1.0. Tant que la première version n'est pas publiée, l'installeur de test se récupère dans l'onglet **Actions** de GitHub (workflow « Application Windows », artifact `sinistra-installeur`), voir [docs/phase-3.md](docs/phase-3.md).
 
 ## Les trois modes
 
-| Mode | Ce que vous choisissez | Ce que l'outil fait |
+| Mode | Ce que vous choisissez | Ce que Sinistra fait |
 |---|---|---|
-| **Proposition automatique** | Rien | ZQSD devient **OKLM**. Les autres actions sont placées en miroir autour. |
+| **Proposition automatique** | Rien | ZQSD devient **OKLM** (O K L ; en QWERTY). Les autres actions sont placées en miroir autour. |
 | **Mes touches de déplacement** | Les 4 touches Haut, Gauche, Bas, Droite | Les actions sont placées autour de vos touches, en miroir ou en simple décalage. |
 | **Miroir complet** | Inverser Maj et Ctrl (option) | Chaque rangée du clavier est inversée autour de son centre (A ↔ P, Q ↔ M, 1 ↔ 0…). |
 
-Le détail est dans [docs/modes.md](docs/modes.md).
-
-## Documentation
-
-- [docs/modes.md](docs/modes.md) : les trois modes, les préréglages, les options et la retouche manuelle.
-- [docs/algorithme.md](docs/algorithme.md) : comment les touches sont placées (modèle du clavier, calcul du miroir, ordre de placement).
-- [docs/export.md](docs/export.md) : les formats AutoHotkey v2 et JSON, et comment utiliser le script.
-- [docs/architecture.md](docs/architecture.md) : l'organisation du code de `web/index.html` et les pistes d'évolution.
-- [docs/plan-application.md](docs/plan-application.md) : le plan de l'application Windows (Tauri).
-- [docs/phase-0.md](docs/phase-0.md) : le prototype du moteur clavier (`prototype/`), comment le récupérer et les tests à faire.
-- [docs/phase-1.md](docs/phase-1.md) : la bibliothèque `sinistra-core` (calcul du remappage en Rust, format des profils).
-- [docs/phase-2.md](docs/phase-2.md) : le moteur clavier complet `sinistra-engine` et l'outil de test `sinistra-cli`.
-- [docs/phase-3.md](docs/phase-3.md) : l'application Windows (`app/`), son installation et les tests à faire.
+Ensuite, cliquez une touche puis une autre pour déplacer une action à la main. Le détail est dans [docs/modes.md](docs/modes.md).
 
 ## Démarrage rapide
 
-1. Ouvrez `web/index.html` dans un navigateur.
+**Application Windows**
+1. Téléchargez et lancez l'installeur. Si Windows affiche « Windows a protégé votre ordinateur », cliquez « Informations complémentaires », puis « Exécuter quand même » (voir [docs/installation.md](docs/installation.md)).
 2. Choisissez la disposition (AZERTY ou QWERTY) et un mode.
-3. Renommez les actions selon votre jeu et décochez celles qui ne servent pas.
-4. Si besoin, cliquez une touche bleue puis une autre pour déplacer une action.
-5. Dans « Exporter », choisissez « AutoHotkey v2 », cliquez « Copier », puis suivez [docs/export.md](docs/export.md).
+3. Dans **Mes profils**, nommez le profil, ajoutez le programme du jeu (bouton « Ajouter » après être passé par le jeu), puis **Enregistrer le profil**. C'est actif tout de suite.
+4. **Ctrl+Alt+F12** coupe ou réactive le remappage à tout moment.
 
-> Le plus sûr est de réassigner les touches dans les options du jeu, en vous servant du tableau comme référence. Certains anti-triche de jeux compétitifs n'acceptent pas les outils de remappage comme AutoHotkey.
+**Outil web**
+1. Ouvrez la démo ou `web/index.html` dans un navigateur.
+2. Choisissez la disposition et un mode, renommez les actions selon votre jeu.
+3. Dans « Exporter », choisissez « AutoHotkey v2 », cliquez « Copier », puis suivez [docs/export.md](docs/export.md).
+
+> Avec un jeu compétitif, le plus sûr est de réassigner les touches dans les options du jeu, en vous servant du clavier affiché comme référence : certains anti-triche refusent les touches envoyées par un logiciel.
+
+## Confidentialité
+
+L'application n'enregistre aucune frappe et n'en envoie aucune. Sa seule connexion à Internet est la vérification des mises à jour au lancement (désactivable), qui lit le numéro de la dernière version sur GitHub. Les profils restent sur l'ordinateur. L'outil web n'envoie rien non plus ; ouvert dans un navigateur, il charge seulement ses polices depuis Google Fonts.
+
+## Documentation
+
+La documentation est en français.
+
+Pour les utilisateurs :
+- [docs/installation.md](docs/installation.md) : installer, utiliser, mettre à jour et désinstaller l'application.
+- [docs/modes.md](docs/modes.md) : les trois modes, les préréglages, les options et la retouche manuelle.
+- [docs/export.md](docs/export.md) : les formats AutoHotkey v2 et JSON (le JSON est aussi le format des profils de l'application).
+
+Pour le développement :
+- [docs/plan-application.md](docs/plan-application.md) : le plan de l'application Windows (Tauri), les choix techniques et les risques.
+- [docs/algorithme.md](docs/algorithme.md) : comment les touches sont placées.
+- [docs/architecture.md](docs/architecture.md) : l'organisation du code de `web/index.html`.
+- [docs/phase-0.md](docs/phase-0.md) à [docs/phase-4.md](docs/phase-4.md) : le prototype, la bibliothèque `sinistra-core`, le moteur `sinistra-engine`, l'application, la publication des versions. Chaque page contient les tests à faire sur PC.
+
+Organisation du dépôt : `web/` (outil web et interface de l'application), `crates/` (bibliothèque, moteur clavier, outil console), `app/` (application Tauri), `prototype/` (phase 0).
 
 ## Licence
 
