@@ -213,6 +213,7 @@ const ACT_DEF=new Set(ACT0.map(a=>a[0]));
 const DIRS=['up','left','down','right'],DIRN={up:'Haut',left:'Gauche',down:'Bas',right:'Droite'};
 const SRC_MV={up:'KeyW',left:'KeyA',down:'KeyS',right:'KeyD'},MVS=Object.values(SRC_MV);
 const PRESETS={oklm:{m:{up:'KeyO',left:'KeyK',down:'KeyL',right:'Semicolon'}},ijkl:{m:{up:'KeyI',left:'KeyJ',down:'KeyK',right:'KeyL'}},arrows:{n:'Flèches',m:{up:'ArrowUp',left:'ArrowLeft',down:'ArrowDown',right:'ArrowRight'}},pad:{n:'Pavé 8 4 5 6',m:{up:'Numpad8',left:'Numpad4',down:'Numpad5',right:'Numpad6'}}};
+const MIR_KEEP={KeyA:'KeyD',KeyD:'KeyA'};
 const MROWS=[DIG,L('Q W E R T Y U I O P'),[...L('A S D F G H J K L'),'Semicolon'],[...L('Z X C V B N M'),'Comma','Period','Slash']];
 const BAN=new Set(['MetaLeft','MetaRight','NumLock']);
 // Placement automatique : Échap et F1-F12 restent entre elles (une action de cette rangée va sur cette rangée,
@@ -229,6 +230,7 @@ const lab=c=>labIn(S.layout,c),labL=c=>labLIn(S.layout,c);
 // Jeu en QWERTY sur un clavier AZERTY : les touches du jeu (src) sont lues en QWERTY, et la touche
 // envoyée est celle qui produit cette lettre en AZERTY. Échanges A↔Q, Z↔W et M↔; (bijection).
 const GAME_QW={KeyA:'KeyQ',KeyQ:'KeyA',KeyW:'KeyZ',KeyZ:'KeyW',KeyM:'Semicolon',Semicolon:'KeyM'};
+const QW_ORDER=['KeyQ','KeyW','KeyA','Semicolon','KeyZ','KeyM']; // ordre des lignes ajoutées (même ordre côté Rust)
 const jeuQ=()=>S.layout==='azerty'&&S.jeu==='qwerty';
 const sendOf=c=>jeuQ()?(GAME_QW[c]||c):c;
 const labG=c=>jeuQ()?labIn('qwerty',c):lab(c),labGL=c=>jeuQ()?labLIn('qwerty',c):labL(c);
@@ -241,7 +243,9 @@ function compute(){
   const out=[];
   if(S.mode==='mirror'){
     const nm=Object.fromEntries(S.acts.filter(a=>a.on).map(a=>[a.src,a.name]));
-    const pairs=[];MROWS.forEach(r=>r.forEach((c,i)=>pairs.push([c,r[r.length-1-i]])));
+    // Le miroir inverserait gauche et droite : la touche « gauche » (KeyA) prend la place miroir
+    // de la touche « droite » (KeyD) et inversement, pour garder le sens du déplacement.
+    const pairs=[];MROWS.forEach(r=>r.forEach((c,i)=>{const k=MIR_KEEP[c]?r.indexOf(MIR_KEEP[c]):i;pairs.push([c,r[r.length-1-k]]);}));
     if(S.mods)[['ShiftLeft','ShiftRight'],['ControlLeft','ControlRight']].forEach(([a,b])=>pairs.push([a,b],[b,a]));
     pairs.forEach(([a,b])=>out.push({src:a,dst:b,name:nm[a]||'',mv:MVS.includes(a)}));
     return out;
@@ -287,15 +291,17 @@ function renderKb(){
     return `<div class="${cls}" data-k="${k.c}" title="${esc(tip)}" style="left:${k.x*u}px;top:${k.y*u+top}px;width:${k.w*u}px;height:${k.h*u}px"><span>${esc(lab(k.c))}</span></div>`;
   }).join('');
   const P=c=>[KM[c].cx*u,KM[c].cy*u+top];
-  const arcs=R.filter(r=>r.src!==r.dst&&(S.mode!=='mirror'||KM[r.src].cx<KM[r.dst].cx)).map(r=>{
+  // En miroir, un échange (A ↔ P) est dessiné une fois avec deux pointes ; un déplacement à sens unique, avec une seule.
+  const sym=r=>S.mode==='mirror'&&bySrc[r.dst]&&bySrc[r.dst].dst===r.src;
+  const arcs=R.filter(r=>r.src!==r.dst&&(!sym(r)||KM[r.src].cx<KM[r.dst].cx)).map(r=>{const two=sym(r);
     const [x1,y1]=P(r.src),[x2,y2]=P(r.dst),dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1;
     let nx=-dy/d,ny=dx/d;if(ny>0){nx=-nx;ny=-ny;}
     const lift=Math.min(1.6*u,.25*d),cx=(x1+x2)/2+nx*lift,cy=(y1+y2)/2+ny*lift;
     const tx=x2-cx,ty=y2-cy,tl=Math.hypot(tx,ty)||1,ex=x2-tx/tl*.3*u,ey=y2-ty/tl*.3*u;
     const on=focus?(focus.src===r.src):1,col=r.mv?'mv':'act';
     const op=focus?(on?1:.15):(r.mv?.95:S.mode==='mirror'?.4:.6);
-    const sx=S.mode==='mirror'?x1+(cx-x1)/Math.hypot(cx-x1,cy-y1)*.3*u:x1,sy=S.mode==='mirror'?y1+(cy-y1)/Math.hypot(cx-x1,cy-y1)*.3*u:y1;
-    return `<path d="M${sx},${sy}Q${cx},${cy} ${ex},${ey}" fill="none" class="${col}" stroke-width="${on&&focus?3:2}" opacity="${op}" marker-end="url(#h${col})" ${S.mode==='mirror'?`marker-start="url(#h${col})"`:''}/>${S.mode==='mirror'?'':`<circle cx="${x1}" cy="${y1}" r="3.5" class="${col}d" opacity="${op}"/>`}`;
+    const sx=two?x1+(cx-x1)/Math.hypot(cx-x1,cy-y1)*.3*u:x1,sy=two?y1+(cy-y1)/Math.hypot(cx-x1,cy-y1)*.3*u:y1;
+    return `<path d="M${sx},${sy}Q${cx},${cy} ${ex},${ey}" fill="none" class="${col}" stroke-width="${on&&focus?3:2}" opacity="${op}" marker-end="url(#h${col})" ${two?`marker-start="url(#h${col})"`:''}/>${two?'':`<circle cx="${x1}" cy="${y1}" r="3.5" class="${col}d" opacity="${op}"/>`}`;
   }).join('');
   kb.innerHTML=keys+`<svg id="ar" width="${23*u}" height="${5*u+top}"><defs>
     <marker id="hmv" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ff7a45"/></marker>
@@ -339,11 +345,12 @@ function renderSide(){
     <label class="opt"><input type="checkbox" id="opt-keep" ${S.keep?'checked':''}><span>Garder Espace sous le pouce</span></label>`;
   }else{
     h=`<h2>Miroir complet</h2>
-    <p>Chaque rangée est retournée autour du centre : ${[['KeyQ','KeyP'],['KeyA','Semicolon'],['KeyZ','Slash'],['Digit1','Digit0']].map(([a,b])=>`${kc(a)} ↔ ${kc(b)}`).join(', ')}. Chaque raccourci pensé pour la main gauche tombe sous le même doigt de la main droite.</p>
+    <p>Chaque rangée est retournée autour du centre : ${[['KeyQ','KeyP'],['KeyF','KeyJ'],['KeyZ','Slash'],['Digit1','Digit0']].map(([a,b])=>`${kc(a)} ↔ ${kc(b)}`).join(', ')}. Chaque raccourci pensé pour la main gauche tombe sous le même doigt de la main droite.</p>
+    <p>Le déplacement garde son sens : ${kcG('KeyW','mv')} ${kcG('KeyA','mv')} ${kcG('KeyS','mv')} ${kcG('KeyD','mv')} deviennent ${['KeyO','KeyK','KeyL','Semicolon'].map(c=>kc(c,'mv')).join(' ')} (haut, gauche, bas, droite), sans inverser la gauche et la droite.</p>
     <label class="opt"><input type="checkbox" id="opt-mods" ${S.mods?'checked':''}><span>Inverser aussi Maj et Ctrl gauche / droite</span></label>
     <p class="mute">Pour écrire du texte, ce mode oblige à réapprendre la frappe : réservez-le au jeu (ligne #HotIf du script).</p>`;
   }
-  if(jeuQ())h+=`<p class="mute"><b>Jeu en QWERTY :</b> le tableau donne les touches du jeu en QWERTY (${['KeyW','KeyA','KeyS','KeyD'].map(labG).join(' ')}…). Sinistra envoie au jeu les lettres qu'il attend, même si votre clavier est en AZERTY.</p>`;
+  if(jeuQ())h+=`<p class="mute"><b>Jeu en QWERTY :</b> le tableau donne les touches du jeu en QWERTY (${['KeyW','KeyA','KeyS','KeyD'].map(labG).join(' ')}…). Sinistra envoie au jeu les lettres qu'il attend, même si votre clavier est en AZERTY. Les touches ${['KeyQ','KeyW','KeyA','KeyZ','Semicolon','KeyM'].map(c=>lab(c)).join(' ')} restées à leur place envoient aussi leur lettre QWERTY.</p>`;
   h+=`<div class="legend"><span><i style="background:var(--mv)"></i>Déplacement</span><span><i style="background:var(--act)"></i>Action déplacée</span>${S.mode==='mirror'?'<span><i style="background:#b9c8ff"></i>Touche échangée</span>':'<span><i style="border:2px solid #6b7180"></i>Ancienne touche libérée</span>'}</div>
   <div class="row"><button class="btn" id="undo" ${U.length?'':'disabled'}>Annuler</button><button class="btn" id="reset">Réinitialiser</button></div>`;
   $('#side').innerHTML=h;
@@ -351,8 +358,10 @@ function renderSide(){
 
 function renderTable(){
   if(S.mode==='mirror'){
-    const ps=R.filter(r=>KM[r.src].cx<KM[r.dst].cx);
-    $('#tbl').innerHTML=`<h2>${ps.length} paires échangées</h2><div class="pairs">${ps.map(r=>`<div>${kc(r.src,r.mv?'mv':r.name?'act':'')} ↔ ${kc(r.dst,bySrc[r.dst]&&bySrc[r.dst].name?'act':'')}</div>`).join('')}</div>`;
+    const sym=r=>bySrc[r.dst]&&bySrc[r.dst].dst===r.src;
+    const ps=R.filter(r=>sym(r)&&KM[r.src].cx<KM[r.dst].cx),one=R.filter(r=>r.src!==r.dst&&!sym(r));
+    $('#tbl').innerHTML=`<h2>${ps.length} paires échangées</h2><div class="pairs">${ps.map(r=>`<div>${kc(r.src,r.mv?'mv':r.name?'act':'')} ↔ ${kc(r.dst,bySrc[r.dst]&&bySrc[r.dst].name?'act':'')}</div>`).join('')}</div>
+    ${one.length?`<h2 style="margin-top:18px">${one.length} touches déplacées sans échange</h2><p class="mute">Pour garder le sens gauche / droite du déplacement. Dans chaque case, appuyer sur la seconde touche envoie la première.</p><div class="pairs">${one.map(r=>`<div>${kcG(r.src,r.mv?'mv':r.name?'act':'')} → ${kc(r.dst,r.mv?'mv':'')}</div>`).join('')}</div>`:''}`;
     return;
   }
   const moved=R.filter(r=>r.src!==r.dst).length;
@@ -374,7 +383,10 @@ function renderTable(){
 
 function exportText(){
   // Touche envoyée = touche du jeu, traduite si le jeu est en QWERTY ; les lignes sans effet sont retirées.
-  const rows=R.map(r=>({...r,send:sendOf(r.src)})).filter(r=>r.send!==r.dst),mode={auto:'proposition auto',move:'touches choisies',mirror:'miroir complet'}[S.mode];
+  const rows=R.map(r=>({...r,send:sendOf(r.src)})).filter(r=>r.send!==r.dst);
+  // Jeu en QWERTY : les touches A Z Q W M ; restées à leur place envoient aussi leur lettre QWERTY.
+  if(jeuQ()){const d=new Set(rows.map(r=>r.dst));for(const c of QW_ORDER)if(!d.has(c))rows.push({src:c,dst:c,send:GAME_QW[c],name:'',mv:false});}
+  const mode={auto:'proposition auto',move:'touches choisies',mirror:'miroir complet'}[S.mode];
   const cmt=r=>`${r.name?r.name+' : ':''}${labL(r.dst)} envoie ${labGL(r.src)}`;
   if(S.fmt==='ahk')return [`#Requires AutoHotkey v2.0`,`; Clavier gaucher, ${mode} (${S.layout.toUpperCase()}${jeuQ()?', jeu en QWERTY':''})`,`; Appuyer sur la nouvelle touche envoie l'ancienne : le jeu n'y voit que du feu.`,`; #HotIf WinActive("ahk_exe VotreJeu.exe")  ; décommentez pour limiter au jeu`,'',...rows.map(r=>`SC${SC[r.dst]}::SC${SC[r.send]}  ; ${cmt(r)}`)].join('\n');
   return JSON.stringify({disposition:S.layout,mode:S.mode,remappage:rows.map(r=>({action:r.name||null,nouvelle_touche:r.dst,envoie:r.send,libelle:`${labL(r.dst)} → ${labGL(r.src)}`}))},null,2);

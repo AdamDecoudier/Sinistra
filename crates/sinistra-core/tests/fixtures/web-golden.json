@@ -5754,7 +5754,7 @@
     },
     {
      "src": "KeyA",
-     "dst": "Semicolon",
+     "dst": "KeyK",
      "name": "Aller à gauche",
      "mv": true
     },
@@ -5766,7 +5766,7 @@
     },
     {
      "src": "KeyD",
-     "dst": "KeyK",
+     "dst": "Semicolon",
      "name": "Aller à droite",
      "mv": true
     },
@@ -6168,7 +6168,7 @@
     },
     {
      "src": "KeyA",
-     "dst": "Semicolon",
+     "dst": "KeyK",
      "name": "Aller à gauche",
      "mv": true
     },
@@ -6180,7 +6180,7 @@
     },
     {
      "src": "KeyD",
-     "dst": "KeyK",
+     "dst": "Semicolon",
      "name": "Aller à droite",
      "mv": true
     },
@@ -6558,7 +6558,7 @@
     },
     {
      "src": "KeyA",
-     "dst": "Semicolon",
+     "dst": "KeyK",
      "name": "Aller à gauche",
      "mv": true
     },
@@ -6570,7 +6570,7 @@
     },
     {
      "src": "KeyD",
-     "dst": "KeyK",
+     "dst": "Semicolon",
      "name": "Aller à droite",
      "mv": true
     },
@@ -11023,7 +11023,7 @@
     },
     {
      "src": "KeyA",
-     "dst": "Semicolon",
+     "dst": "KeyK",
      "name": "Aller à gauche",
      "mv": true
     },
@@ -11035,7 +11035,7 @@
     },
     {
      "src": "KeyD",
-     "dst": "KeyK",
+     "dst": "Semicolon",
      "name": "Aller à droite",
      "mv": true
     },
@@ -11615,6 +11615,30 @@
       "nouvelle_touche": "AltRight",
       "envoie": "AltLeft",
       "libelle": "Alt Gr (droite) → Alt (gauche)"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyQ",
+      "envoie": "KeyA",
+      "libelle": "A → Q"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyW",
+      "envoie": "KeyZ",
+      "libelle": "Z → W"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyA",
+      "envoie": "KeyQ",
+      "libelle": "Q → A"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyZ",
+      "envoie": "KeyW",
+      "libelle": "W → Z"
      }
     ]
    }
@@ -12209,6 +12233,30 @@
       "nouvelle_touche": "AltRight",
       "envoie": "AltLeft",
       "libelle": "Alt Gr (droite) → Alt (gauche)"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyQ",
+      "envoie": "KeyA",
+      "libelle": "A → Q"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyW",
+      "envoie": "KeyZ",
+      "libelle": "Z → W"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyA",
+      "envoie": "KeyQ",
+      "libelle": "Q → A"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyZ",
+      "envoie": "KeyW",
+      "libelle": "W → Z"
      }
     ]
    }
@@ -12389,6 +12437,18 @@
       "nouvelle_touche": "KeyZ",
       "envoie": "KeyW",
       "libelle": "W → Z"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "Semicolon",
+      "envoie": "KeyM",
+      "libelle": "M → ;"
+     },
+     {
+      "action": null,
+      "nouvelle_touche": "KeyM",
+      "envoie": "Semicolon",
+      "libelle": ", → M"
      }
     ]
    }
@@ -12668,9 +12728,9 @@
      },
      {
       "action": "Aller à gauche",
-      "nouvelle_touche": "Semicolon",
+      "nouvelle_touche": "KeyK",
       "envoie": "KeyQ",
-      "libelle": "M → A"
+      "libelle": "K → A"
      },
      {
       "action": "Reculer",
@@ -12680,9 +12740,9 @@
      },
      {
       "action": "Aller à droite",
-      "nouvelle_touche": "KeyK",
+      "nouvelle_touche": "Semicolon",
       "envoie": "KeyD",
-      "libelle": "K → D"
+      "libelle": "M → D"
      },
      {
       "action": "Capacité 2",

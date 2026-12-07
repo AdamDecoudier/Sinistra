@@ -69,7 +69,8 @@ Fermez d'abord `sinistra-cli` s'il tourne encore (deux remappages en même temps
 | 13 | Programmes récents | Ouvrir le jeu, passer par la barre des tâches pour revenir dans Sinistra | Le jeu apparaît dans « Programmes récents », sans `explorer.exe` ; « + MonJeu.exe » l'ajoute au champ Programmes | |
 | 14 | Tout le clavier | Proposition automatique, « Tout le clavier », enregistrer le profil (programmes vides). Taper quelques touches dans le Bloc-notes, dont F5 et Échap | Chaque touche envoie celle indiquée dans le tableau | |
 | 15 | Raccourci avec Ctrl remappé | Avec le profil du test 14 (Ctrl et Alt gauches remappées), Ctrl+Alt+F12 | Le remappage se coupe quand même | |
-| 16 | Jeu en QWERTY | Clavier AZERTY, proposition automatique, cocher « Jeu en QWERTY », enregistrer un profil (programmes vides). Taper `okml` dans le Bloc-notes | `wasd` (sans l'option : `zqsd`) | |
+| 16 | Jeu en QWERTY | Clavier AZERTY, proposition automatique, cocher « Jeu en QWERTY », enregistrer un profil (programmes vides). Taper `okml` puis `zaqw` dans le Bloc-notes | `wasd` puis `wqaz` (sans l'option : `zqsd` puis `zaqw`) | |
+| 17 | Miroir et déplacement | Miroir complet, enregistrer un profil (programmes vides). Taper `okml` dans le Bloc-notes | `zqsd` : K va à gauche (Q), M à droite (D) | |
 
 ## Limites connues
 

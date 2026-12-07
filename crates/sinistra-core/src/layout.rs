@@ -131,6 +131,11 @@ pub fn game_key(code: &str) -> &str {
     }
 }
 
+/// Touches ajoutées, dans cet ordre, quand le jeu est en QWERTY sur un clavier AZERTY et
+/// qu'elles ne sont pas déjà remappées : elles envoient leur lettre QWERTY. Même ordre que
+/// `QW_ORDER` dans l'outil web.
+pub const QWERTY_GAME_KEYS: [&str; 6] = ["KeyQ", "KeyW", "KeyA", "Semicolon", "KeyZ", "KeyM"];
+
 /// Réglages : les mêmes champs que l'état de l'outil web.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -243,7 +248,14 @@ pub fn compute(s: &Settings) -> Result<Vec<Remap>, Error> {
         for row in MIRROR_ROWS {
             let n = row.len();
             for (i, &c) in row.iter().enumerate() {
-                pairs.push((c, row[n - 1 - i]));
+                // Le miroir inverserait gauche et droite : la touche « gauche » (KeyA) prend la
+                // place miroir de la touche « droite » (KeyD) et inversement.
+                let k = match c {
+                    "KeyA" => row.iter().position(|&x| x == "KeyD").unwrap_or(i),
+                    "KeyD" => row.iter().position(|&x| x == "KeyA").unwrap_or(i),
+                    _ => i,
+                };
+                pairs.push((c, row[n - 1 - k]));
             }
         }
         if s.mods {
@@ -388,6 +400,29 @@ pub fn compute(s: &Settings) -> Result<Vec<Remap>, Error> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn miroir_garde_gauche_et_droite() {
+        let s = Settings {
+            mode: Mode::Mirror,
+            ..Settings::default()
+        };
+        let r = compute(&s).unwrap();
+        let src_de = |dst: &str| r.iter().find(|x| x.dst == dst).map(|x| x.src.as_str());
+        // O haut, K gauche, L bas, ; droite : comme la proposition automatique.
+        assert_eq!(src_de("KeyO"), Some("KeyW"));
+        assert_eq!(src_de("KeyK"), Some("KeyA"));
+        assert_eq!(src_de("KeyL"), Some("KeyS"));
+        assert_eq!(src_de("Semicolon"), Some("KeyD"));
+        // Chaque touche reste accessible une seule fois.
+        let mut dst: Vec<_> = r.iter().map(|x| x.dst.as_str()).collect();
+        let mut src: Vec<_> = r.iter().map(|x| x.src.as_str()).collect();
+        dst.sort();
+        src.sort();
+        assert_eq!(dst, src);
+        dst.dedup();
+        assert_eq!(dst.len(), r.len());
+    }
 
     #[test]
     fn auto_place_oklm_et_le_miroir() {

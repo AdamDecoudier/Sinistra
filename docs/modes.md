@@ -68,8 +68,9 @@ Pour qui : quelqu'un qui veut retourner tout le clavier, par exemple pour utilis
 - Chaque rangée de caractères est inversée autour de son centre :
   - Chiffres : 1 ↔ 0, 2 ↔ 9, 3 ↔ 8, 4 ↔ 7, 5 ↔ 6
   - Rangée du haut : A ↔ P, Z ↔ O, E ↔ I, R ↔ U, T ↔ Y
-  - Rangée du milieu : Q ↔ M, S ↔ L, D ↔ K, F ↔ J, G ↔ H
+  - Rangée du milieu : S ↔ L, F ↔ J, G ↔ H (Q, D, K et M : voir ci-dessous)
   - Rangée du bas : W ↔ !, X ↔ :, C ↔ ;, V ↔ ,, B ↔ N
+- **Le déplacement garde son sens** : un miroir strict enverrait Q (gauche) sur M et D (droite) sur K, donc inverserait la gauche et la droite. Q va donc sur **K** et D sur **M** : ZQSD devient **OKLM** (haut, gauche, bas, droite), comme dans la proposition automatique. En contrepartie, ces quatre touches ne sont pas de simples échanges : K envoie Q, M envoie D, Q envoie M et D envoie K. Le tableau les liste à part.
 - Option : inverser aussi **Maj** et **Ctrl** gauche et droite.
 - Chaque raccourci pensé pour la main gauche tombe sous **le même doigt** de la main droite.
 - Pour écrire du texte, ce mode oblige à réapprendre la frappe. Limitez-le au jeu ou au logiciel visé avec la ligne `#HotIf` du script AutoHotkey.
@@ -102,6 +103,8 @@ Beaucoup de jeux sont pensés pour un clavier QWERTY : avancer avec **W**, aller
 Avec l'option, le placement est calculé comme sur un clavier QWERTY : le tableau donne les touches du jeu en QWERTY (colonne « Touche du jeu (QWERTY) »), les nouvelles touches restent en AZERTY. Sinistra envoie ensuite au jeu la lettre QWERTY qu'il attend. Par exemple, en proposition automatique, la touche O envoie **W** et la touche K envoie **A**.
 
 Seules les touches qui diffèrent entre les deux dispositions sont traduites : **A ↔ Q**, **Z ↔ W** et **M ↔ ;** (le M est à droite du L en AZERTY). Les chiffres et les autres lettres sont identiques. Le reste de la ponctuation n'est pas traduit.
+
+Ces six touches sont traduites **partout**, même celles que le remappage ne déplace pas : la touche Z de votre clavier envoie W, la touche A envoie Q, etc., comme sur un vrai clavier QWERTY.
 
 Si vous ne savez pas comment votre jeu lit les touches : essayez sans l'option ; si le personnage n'avance pas avec la touche O, cochez-la.
 
